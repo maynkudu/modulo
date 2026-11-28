@@ -345,8 +345,14 @@ export const eyeSpice = {
   ],
 } satisfies RegistryItem;
 
-function componentMedia({ name, alt, height = 630, duration = 4 }: { name: string; alt: string; height?: number; duration?: number }) {
-  const outputHeight = Math.round(height * .6 / 2) * 2;
+function componentMedia({ name, alt, height = 630, duration = 4, outputHeight: requestedHeight }: {
+  name: string;
+  alt: string;
+  height?: number;
+  duration?: number;
+  outputHeight?: number;
+}) {
+  const outputHeight = requestedHeight ?? Math.round(height * .6 / 2) * 2;
   return {
     thumbnail: { src: `/media/${name}.jpg`, alt, width: 720, height: outputHeight, type: "image/jpeg" },
     video: { src: `/media/${name}.mp4`, width: 720, height: outputHeight, type: "video/mp4", duration },
@@ -467,7 +473,7 @@ export const catalogItems = [{
   addedAt: "2026-11-28",
   keywords: ["glass", "liquid", "refraction", "reflection", "dispersion", "frost", "shader", "webgl", "lens", "typography", "image", "upload"],
   seoDescription: "A WebGL liquid glass lens for React. Refract, reflect, and soften rendered typography or images, with chromatic separation and subtle corner morphing. Preview four modes and install the component with an active Modulo key.",
-  media: componentMedia({ name: liquidGlass.name, alt: "Liquid Glass refracting the word Color on a pale background.", height: 1260, duration: 4 }),
+  media: componentMedia({ name: liquidGlass.name, alt: "A liquid glass lens and tracking crosshair over a red editorial photograph.", height: 1260, outputHeight: 720, duration: 9.6 }),
 }, {
   component: elasticSlider,
   addedAt: "2026-11-09",

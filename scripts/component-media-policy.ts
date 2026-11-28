@@ -11,20 +11,27 @@ export const componentMediaPolicy = {
   targetVideoBytes: 850_000,
 } as const;
 
+/** The approved Liquid Glass reel needs its full duration and original detail. */
+export function mediaLimitsFor(name: string) {
+  if (name === "liquid-glass") return { ...componentMediaPolicy, maxDuration: 9.6, maxVideoBytes: 3_000_000 };
+  return componentMediaPolicy;
+}
+
 type MediaEntry = Pick<CatalogItem, "component" | "media">;
 
 /** Checks catalog metadata before capture or build work starts. */
 export function verifyMediaMetadata({ component, media }: MediaEntry) {
   const { video, thumbnail } = media;
-  const frames = video.duration * componentMediaPolicy.fps;
+  const { fps, maxDuration } = mediaLimitsFor(component.name);
+  const frames = video.duration * fps;
   if (Object.keys(media).sort().join(",") !== "thumbnail,video"
     || video.src !== `/media/${component.name}.mp4` || video.type !== "video/mp4"
     || thumbnail.src !== `/media/${component.name}.jpg` || thumbnail.type !== "image/jpeg"
     || video.width !== componentMediaPolicy.width || !Number.isInteger(video.height) || video.height <= 0 || video.height % 2 !== 0
-    || !Number.isFinite(video.duration) || video.duration <= 0 || video.duration > componentMediaPolicy.maxDuration
+    || !Number.isFinite(video.duration) || video.duration <= 0 || video.duration > maxDuration
     || Math.abs(frames - Math.round(frames)) > 1e-6
     || thumbnail.width !== video.width || thumbnail.height !== video.height) {
-    throw new Error(`Invalid media metadata for ${component.name}. Use a matching 720 px MP4/JPG pair and a whole 60 fps frame count within six seconds.`);
+    throw new Error(`Invalid media metadata for ${component.name}. Use a matching 720 px MP4/JPG pair and a whole 60 fps frame count within ${maxDuration} seconds.`);
   }
 }
 
@@ -47,8 +54,10 @@ export async function verifyMediaFiles(entries: readonly MediaEntry[], directory
   for (const name of expected) {
     const asset = await stat(resolve(directory, name));
     if (!asset.isFile() || asset.size === 0) throw new Error(`Missing or empty component media: ${name}`);
-    if (name.endsWith(".mp4") && asset.size > componentMediaPolicy.maxVideoBytes) {
-      throw new Error(`Component video exceeds ${componentMediaPolicy.maxVideoBytes} bytes: ${name}`);
+    if (name.endsWith(".mp4")) {
+      const entry = entries.find(candidate => basename(candidate.media.video.src) === name);
+      const maxVideoBytes = entry ? mediaLimitsFor(entry.component.name).maxVideoBytes : componentMediaPolicy.maxVideoBytes;
+      if (asset.size > maxVideoBytes) throw new Error(`Component video exceeds ${maxVideoBytes} bytes: ${name}`);
     }
   }
 }
