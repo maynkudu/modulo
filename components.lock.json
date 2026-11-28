@@ -653,7 +653,7 @@
     {
       "name": "liquid-input",
       "repository": "maynkudu/modulo-liquid-input",
-      "revision": "54260f62f648e2a107d24d9070ecef09134b5ca4",
+      "revision": "5c7c09d2588d9edc649401820bc35e591a306394",
       "files": [
         {
           "path": "LiquidInput.tsx",
@@ -661,7 +661,7 @@
         },
         {
           "path": "liquid-input.css",
-          "sha256": "08e5687711499a2749dfd197b4cdcfd5ac0955d6c1f9e1c2950483411e97cc57"
+          "sha256": "212cdef9342d734a21b8a14842d8837a103ed73f337baa24ff2c8fb00fd06735"
         },
         {
           "path": "liquid-renderer.ts",
