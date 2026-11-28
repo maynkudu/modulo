@@ -5,7 +5,7 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { catalogItems } from "@/lib/catalog";
+import { catalogItems, getCatalogPath } from "@/lib/catalog";
 import styles from "./component-gallery.module.css";
 
 const items = catalogItems.toSorted((a, b) => b.addedAt.localeCompare(a.addedAt));
@@ -83,7 +83,7 @@ function ComponentTile({ item, canAnimate, eager }: {
         src={media.video.src} muted loop playsInline preload="none" aria-hidden="true"
         onPlaying={() => setVideoReady(true)} onError={() => setFailed(true)} />
     </div>
-    <Link className={styles.tileLink} href={`/components/${component.name}`} aria-label={`Open ${component.title}`} />
+    <Link className={styles.tileLink} href={getCatalogPath(component.name)} aria-label={`Open ${component.title}`} />
   </article>;
 }
 
