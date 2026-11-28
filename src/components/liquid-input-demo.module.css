@@ -1,0 +1,53 @@
+.artwork {
+  display: grid;
+  min-width: 0;
+  align-self: center;
+}
+
+.stage {
+  --liquid-demo-field: var(--surface);
+  --liquid-demo-text: var(--butter);
+  --liquid-placeholder: var(--quiet);
+  --focus: var(--liquid-demo-text);
+  display: grid;
+  align-content: center;
+  color: var(--liquid-demo-text);
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+  color-scheme: dark;
+}
+
+.stage[data-light="true"] {
+  --liquid-demo-field: var(--panel-surface);
+  --liquid-demo-text: var(--control-text);
+  --liquid-placeholder: var(--control-muted);
+  color-scheme: light;
+}
+
+.content {
+  width: 100%;
+  max-width: 740px;
+  min-width: 0;
+  margin: 0 auto;
+}
+
+.heroField {
+  border-radius: var(--radius);
+  background: var(--liquid-demo-field);
+  font-size: clamp(26px, 5vw, 38px);
+  letter-spacing: normal;
+}
+
+.heroField input {
+  padding: 16px 20px;
+  line-height: 1.3;
+}
+
+.toggles {
+  display: grid;
+}
+
+@media (max-width: 500px) {
+  .heroField input {
+    padding: 16px;
+  }
+}

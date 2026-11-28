@@ -649,6 +649,41 @@
         { "path": "liquid-glass-shaders.ts", "sha256": "e9d38a320e056766e05e96b7a3f884441afd0bafc1d2e83351ff8b6b16de0dff" },
         { "path": "liquid-glass.module.css", "sha256": "c04efe923c6653017d261fd981428c6e90a1d16a71d7ec0b1dd93e1513eeb117" }
       ]
+    },
+    {
+      "name": "liquid-input",
+      "repository": "maynkudu/modulo-liquid-input",
+      "revision": "54260f62f648e2a107d24d9070ecef09134b5ca4",
+      "files": [
+        {
+          "path": "LiquidInput.tsx",
+          "sha256": "8fc4e42368b6a16928ff57ea44a6df160efcfc286c918fe91cb96d0f23bf803c"
+        },
+        {
+          "path": "liquid-input.css",
+          "sha256": "08e5687711499a2749dfd197b4cdcfd5ac0955d6c1f9e1c2950483411e97cc57"
+        },
+        {
+          "path": "liquid-renderer.ts",
+          "sha256": "c58d9b94771be56bce9ad7ac98d4a6255df6323c4dfcdef3a46ab0ec8f037a88"
+        },
+        {
+          "path": "liquid-morph.ts",
+          "sha256": "10a2953eef2dc82e343b7b81cbc9794634c8640ab543a10058c30be009718b7f"
+        },
+        {
+          "path": "liquid-filaments.ts",
+          "sha256": "e1a5bd90bd26c53d0b768f240f922f4897298462abc0e88e147e2c3f4551c525"
+        },
+        {
+          "path": "ghost-trail.ts",
+          "sha256": "f897130914853a757ea08dd5589df8fc66b5f37ca8758865a8c6ace75355ca83"
+        },
+        {
+          "path": "glyph-contours.ts",
+          "sha256": "9a00766f67760200faa2ab32fa07456a438bb01e35a6dc338a24af7d3d313fb6"
+        }
+      ]
     }
   ]
 }
