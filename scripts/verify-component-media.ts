@@ -41,6 +41,25 @@ export async function verifyComponentMedia(entry: Pick<CatalogItem, "component" 
   const poster = probe(posterPath)[0];
   if (!poster || poster.width !== stream.width || poster.height !== stream.height) throw new Error(`Poster dimensions do not match: ${posterPath}`);
   execFileSync(process.env.FFMPEG_PATH ?? "ffmpeg", ["-hide_banner", "-loglevel", "error", "-xerror", "-i", videoPath, "-f", "null", "-"], { stdio: "pipe" });
+  if (entry.component.name === "liquid-glass") {
+    const sampleSize = 300;
+    const frameSize = sampleSize * sampleSize;
+    const pixels = execFileSync(process.env.FFMPEG_PATH ?? "ffmpeg", [
+      "-v", "error", "-i", videoPath, "-vf", `crop=${sampleSize}:${sampleSize}:210:160,format=gray`,
+      "-pix_fmt", "gray", "-f", "rawvideo", "-",
+    ], { maxBuffer: frameSize * expectedFrames + 1024 });
+    let movingFrames = 0;
+    for (let frame = 1; frame < expectedFrames; frame++) {
+      let difference = 0;
+      for (let pixel = 0; pixel < frameSize; pixel++) {
+        difference += Math.abs(pixels[frame * frameSize + pixel] - pixels[(frame - 1) * frameSize + pixel]);
+      }
+      if (difference / frameSize >= .2) movingFrames++;
+    }
+    if (movingFrames < (expectedFrames - 1) * .9) {
+      throw new Error(`Liquid Glass motion cadence failed: only ${movingFrames}/${expectedFrames - 1} decoded frames show visible lens movement.`);
+    }
+  }
   return { name: entry.component.name, bytes: videoBytes, posterBytes, frames: expectedFrames, fps, duration: expectedFrames / fps, width: stream.width, height: stream.height };
 }
 

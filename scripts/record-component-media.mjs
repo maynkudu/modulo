@@ -34,6 +34,7 @@ Recorder.prototype.captureLoop = async function (client) {
     while (this.running && this.frameCount < frameLimit) {
       this.timeline?.tick();
       await client.Runtime.evaluate({ expression: `window.advanceOfflineCapture(${this.frameCount * 1000 / this.fps})` });
+      await client.Runtime.evaluate({ expression: "window.waitForCapturePaint()", awaitPromise: true });
       const result = await this.raceStop(client.Page.captureScreenshot({ format: "jpeg", quality: 95, optimizeForSpeed: true }));
       if (!result) break;
       const bytes = Buffer.from(result.data, "base64");
