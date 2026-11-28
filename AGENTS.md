@@ -24,7 +24,7 @@ Add the module to exactly one category in `src/lib/catalog.ts`:
 
 Use `getCatalogPath(slug)` for documentation links. `previewCatalogItems` combines Components and Shaders for `/view`; `allCatalogItems` also includes Pages for media, registry generation, and source authorization. Keep these derived arrays intact.
 
-Keep documentation under `(site)` so it inherits the shared header, footer, fonts, and theme. Reuse `page.module.css`, `ComponentSection`, and the existing documentation components. Use `DemoSurface`, `DemoPanel`, and controls from `demo-controls.tsx` when the preview needs controls. Preserve accessible focus and reduced-motion behavior.
+Keep documentation under `(site)` so it inherits the shared header, footer, fonts, and theme. Use `ComponentDetail` for the module heading, preview, attribution, and collection navigation. Keep The idea and Interaction sections for the concept and how the preview behaves. Do not add coding examples, import or setup instructions, or API and prop-reference sections to public module pages. Use `DemoSurface`, `DemoPanel`, and controls from `demo-controls.tsx` when the preview needs controls. Preserve accessible focus and reduced-motion behavior.
 
 Category index pages use `WorkCollectionLayout`. Pages and Shaders use `ComponentLibrary`; Components uses `CatalogIndex`. Update the category's data instead of adding a separate gallery or navigation system. Page previews use `/play/<slug>` and can be embedded in their documentation. Add Components and Shaders to the `views` map in `src/components/full-view.tsx`.
 
