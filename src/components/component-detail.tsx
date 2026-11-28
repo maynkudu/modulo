@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { RegistryItem } from "shadcn/schema";
-import { allCatalogItems, getCatalogPath } from "@/lib/catalog";
+import { allCatalogItems, getCatalogPath, getCatalogSlug } from "@/lib/catalog";
 import { getComponentStructuredData } from "@/lib/seo";
 import { StructuredData } from "./structured-data";
 import { PreviewWorkbench, type PreviewLayout } from "./preview-workbench";
@@ -20,7 +20,7 @@ export function ComponentDetail({ item, layout, fullHref, idea, interaction, chi
   return <main className={styles.page} id="content">
     <StructuredData data={getComponentStructuredData(item)} />
     <Link className={styles.back} href="/">← The index</Link>
-    <PreviewWorkbench slug={item.name} title={item.title ?? item.name} description={item.description} layout={layout} fullHref={fullHref}>
+    <PreviewWorkbench slug={getCatalogSlug(item.name)} title={item.title ?? item.name} description={item.description} layout={layout} fullHref={fullHref}>
       {children}
     </PreviewWorkbench>
     <div className={styles.notes}>

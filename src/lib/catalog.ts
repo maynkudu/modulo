@@ -660,9 +660,21 @@ export const brickNoise = shaderCatalogItems[0].component;
 export const previewCatalogItems = [...catalogItems, ...shaderCatalogItems, ...renderCatalogItems];
 export const allCatalogItems = [...previewCatalogItems, ...pageCatalogItems];
 
+/** Derives a public URL slug from the display name, keeping source identifiers stable. */
+export function getCatalogSlug(name: string) {
+  const title = allCatalogItems.find(item => item.component.name === name)?.component.title ?? name;
+  return title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+}
+
+/** Returns the standalone preview URL for a catalog source identifier. */
+export function getPreviewPath(name: string) {
+  const category = pageCatalogItems.some(item => item.component.name === name) ? "/play" : "/view";
+  return `${category}/${getCatalogSlug(name)}`;
+}
+
 export function getCatalogPath(name: string) {
   const category = pageCatalogItems.some(item => item.component.name === name) ? "/pages"
     : shaderCatalogItems.some(item => item.component.name === name) ? "/shaders"
     : renderCatalogItems.some(item => item.component.name === name) ? "/renders" : "/components";
-  return `${category}/${name}`;
+  return `${category}/${getCatalogSlug(name)}`;
 }

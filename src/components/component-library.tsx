@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { getCatalogPath, type CatalogItem } from "@/lib/catalog";
+import { getCatalogPath, getCatalogSlug, type CatalogItem } from "@/lib/catalog";
 import styles from "./component-library.module.css";
 
 type ComponentLibraryProps = {
@@ -27,7 +27,7 @@ export function ComponentLibrary({ items }: ComponentLibraryProps) {
                 <p>{component.description}</p>
               </div>
               <div className={styles.cardFoot}>
-                <span>{component.name}</span>
+                <span>{getCatalogSlug(component.name)}</span>
                 <span>{addedAt.slice(0, 4)}</span>
               </div>
             </div>
