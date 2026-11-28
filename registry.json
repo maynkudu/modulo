@@ -96,8 +96,8 @@
     },
     {
       "name": "liquid-input",
-      "title": "Liquid input",
-      "description": "A native input whose cursor forms letters through five liquid motion effects.",
+      "title": "Aftertype",
+      "description": "A cursor that stretches, trails, and reshapes into the letters you type.",
       "dependencies": [],
       "registryDependencies": [],
       "files": [
