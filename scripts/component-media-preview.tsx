@@ -245,7 +245,7 @@ function LiquidGlassCapture() {
   return <section className="liquid-glass-media">
     <LiquidGlass
       className="media-scene"
-      mode="lucid"
+      mode="chroma"
       source={{ kind: "typography", lines: ["Color", "theory"], displayFont: "GlassDisplay", serifFont: "GlassSerif" }}
       reducedMotion={false}
       cornerMorph={.35}
