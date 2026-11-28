@@ -201,15 +201,12 @@ function ImageMosaicCapture() {
 
 function LiquidGlassCapture() {
   useEffect(() => {
-    void Promise.all([
-      document.fonts.load("700 140px GlassDisplay"),
-      document.fonts.load("italic 166px GlassSerif"),
-    ]).then(() => markReady(true));
+    let active = true;
+    let readyTimer: number | undefined;
 
-    function followCapturePointer(event: Event) {
-      const seconds: unknown = event instanceof CustomEvent ? event.detail : null;
+    function moveCapturePointer(seconds: number) {
       const canvas = document.querySelector<HTMLCanvasElement>(".liquid-glass-media canvas");
-      if (typeof seconds !== "number" || !canvas) return;
+      if (!canvas) return;
 
       const bounds = canvas.getBoundingClientRect();
       const angle = seconds / 4 * Math.PI * 2;
@@ -223,8 +220,26 @@ function LiquidGlassCapture() {
       }));
     }
 
+    function followCapturePointer(event: Event) {
+      const seconds: unknown = event instanceof CustomEvent ? event.detail : null;
+      if (typeof seconds === "number") moveCapturePointer(seconds);
+    }
+
     window.addEventListener("modulo-media-time", followCapturePointer);
-    return () => window.removeEventListener("modulo-media-time", followCapturePointer);
+    void Promise.all([
+      document.fonts.load("700 140px GlassDisplay"),
+      document.fonts.load("italic 166px GlassSerif"),
+    ]).then(() => {
+      if (!active) return;
+      moveCapturePointer(0);
+      readyTimer = window.setTimeout(() => markReady(true), 450);
+    });
+
+    return () => {
+      active = false;
+      if (readyTimer !== undefined) window.clearTimeout(readyTimer);
+      window.removeEventListener("modulo-media-time", followCapturePointer);
+    };
   }, []);
 
   return <section className="liquid-glass-media">

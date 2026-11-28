@@ -56,6 +56,9 @@
     if (nativeIds.has(key)) nativeCancel(nativeIds.get(key));
     nativeIds.delete(key);
   };
+  window.waitForCapturePaint = () => new Promise(resolve => {
+    nativeRaf(() => nativeRaf(resolve));
+  });
   Object.defineProperty(performance, "now", { value: () => time ?? realNow() });
   Date.now = () => time === null ? realDate() : epoch + time - animationStart;
   window.startOfflineCapture = () => {
@@ -76,10 +79,10 @@
       else timer.due += timer.interval;
       timer.callback();
     }
+    window.dispatchEvent(new CustomEvent("modulo-media-time", { detail: milliseconds / 1000 }));
     const callbacks = [...frames.values()];
     frames.clear();
     for (const callback of callbacks) callback(time);
-    window.dispatchEvent(new CustomEvent("modulo-media-time", { detail: milliseconds / 1000 }));
     for (const animation of document.getAnimations()) {
       if (!animations.has(animation)) {
         animations.set(animation, { time: animation.currentTime ?? 0, start: milliseconds });
