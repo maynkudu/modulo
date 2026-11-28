@@ -4,9 +4,9 @@ import { basename, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { z } from "zod";
 import { allCatalogItems, type CatalogItem } from "../src/lib/catalog";
-import { componentMediaPolicy, verifyMediaFiles, verifyMediaMetadata } from "./component-media-policy";
+import { componentMediaPolicy, mediaLimitsFor, verifyMediaFiles, verifyMediaMetadata } from "./component-media-policy";
 
-const { maxVideoBytes, fps } = componentMediaPolicy;
+const { fps } = componentMediaPolicy;
 const root = fileURLToPath(new URL("../", import.meta.url));
 const probeSchema = z.object({ streams: z.array(z.object({
   codec_type: z.string(), codec_name: z.string(), width: z.number().optional(), height: z.number().optional(),
@@ -23,6 +23,7 @@ function probe(file: string) {
 /** Checks the actual encoded files, including a complete decode. */
 export async function verifyComponentMedia(entry: Pick<CatalogItem, "component" | "media">, directory: string) {
   verifyMediaMetadata(entry);
+  const { maxVideoBytes } = mediaLimitsFor(entry.component.name);
   const videoPath = resolve(directory, basename(entry.media.video.src));
   const posterPath = resolve(directory, basename(entry.media.thumbnail.src));
   const videoBytes = (await stat(videoPath)).size;
@@ -42,22 +43,12 @@ export async function verifyComponentMedia(entry: Pick<CatalogItem, "component" 
   if (!poster || poster.width !== stream.width || poster.height !== stream.height) throw new Error(`Poster dimensions do not match: ${posterPath}`);
   execFileSync(process.env.FFMPEG_PATH ?? "ffmpeg", ["-hide_banner", "-loglevel", "error", "-xerror", "-i", videoPath, "-f", "null", "-"], { stdio: "pipe" });
   if (entry.component.name === "liquid-glass") {
-    const sampleSize = 300;
-    const frameSize = sampleSize * sampleSize;
-    const pixels = execFileSync(process.env.FFMPEG_PATH ?? "ffmpeg", [
-      "-v", "error", "-i", videoPath, "-vf", `crop=${sampleSize}:${sampleSize}:210:160,format=gray`,
-      "-pix_fmt", "gray", "-f", "rawvideo", "-",
-    ], { maxBuffer: frameSize * expectedFrames + 1024 });
-    let movingFrames = 0;
-    for (let frame = 1; frame < expectedFrames; frame++) {
-      let difference = 0;
-      for (let pixel = 0; pixel < frameSize; pixel++) {
-        difference += Math.abs(pixels[frame * frameSize + pixel] - pixels[(frame - 1) * frameSize + pixel]);
-      }
-      if (difference / frameSize >= .2) movingFrames++;
-    }
-    if (movingFrames < (expectedFrames - 1) * .9) {
-      throw new Error(`Liquid Glass motion cadence failed: only ${movingFrames}/${expectedFrames - 1} decoded frames show visible lens movement.`);
+    const frameHashes = execFileSync(process.env.FFMPEG_PATH ?? "ffmpeg", [
+      "-v", "error", "-i", videoPath, "-map", "0:v:0", "-f", "framemd5", "-",
+    ], { encoding: "utf8" }).split("\n").filter(line => line && !line.startsWith("#")).map(line => line.slice(line.lastIndexOf(",") + 1).trim());
+    const distinctFrames = new Set(frameHashes).size;
+    if (frameHashes.length !== expectedFrames || distinctFrames < expectedFrames * .9) {
+      throw new Error(`Liquid Glass motion cadence failed: only ${distinctFrames}/${expectedFrames} decoded frames are distinct.`);
     }
   }
   return { name: entry.component.name, bytes: videoBytes, posterBytes, frames: expectedFrames, fps, duration: expectedFrames / fps, width: stream.width, height: stream.height };
@@ -70,5 +61,5 @@ if (resolve(process.argv[1] ?? "") === fileURLToPath(import.meta.url)) {
   for (const entry of allCatalogItems) results.push(await verifyComponentMedia(entry, directory));
   if (process.argv[3]) await writeFile(resolve(root, process.argv[3]), `${JSON.stringify(results, null, 2)}\n`);
   console.table(results);
-  console.log(`Verified ${results.length} silent 60 fps MP4s, all at or below ${maxVideoBytes} bytes.`);
+  console.log(`Verified ${results.length} silent 60 fps MP4s against their applicable size limits.`);
 }

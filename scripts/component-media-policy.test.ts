@@ -31,6 +31,25 @@ test("accepts exactly one million bytes and rejects one byte more", async contex
   await assert.rejects(verifyMediaFiles([entry], directory), /exceeds 1000000 bytes/);
 });
 
+test("allows the approved Liquid Glass reel duration and size only for that module", async context => {
+  const glass = allCatalogItems.find(item => item.component.name === "liquid-glass");
+  assert.ok(glass);
+  const directory = await fixture(context);
+  await rm(join(directory, videoName));
+  await rm(join(directory, posterName));
+  const glassVideo = basename(glass.media.video.src);
+  const glassPoster = basename(glass.media.thumbnail.src);
+  const media = { ...glass.media, video: { ...glass.media.video, duration: 9.6 } };
+  verifyMediaMetadata({ ...glass, media });
+  await writeFile(join(directory, glassVideo), Buffer.alloc(2_750_000));
+  await writeFile(join(directory, glassPoster), "poster");
+  await verifyMediaFiles([{ ...glass, media }], directory);
+  await writeFile(join(directory, glassVideo), Buffer.alloc(3_000_001));
+  await assert.rejects(verifyMediaFiles([{ ...glass, media }], directory), /exceeds 3000000 bytes/);
+  assert.throws(() => verifyMediaMetadata({ ...entry, media: { ...entry.media, video: { ...entry.media.video, duration: 9.6 } } }), /Invalid media metadata/);
+  assert.throws(() => verifyMediaMetadata({ ...glass, media: { ...media, video: { ...media.video, duration: 9.7 } } }), /Invalid media metadata/);
+});
+
 test("rejects a module listed in more than one category", async context => {
   await assert.rejects(verifyMediaFiles([entry, entry], await fixture(context)), /Duplicate catalog module/);
 });

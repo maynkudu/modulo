@@ -140,7 +140,7 @@
       "meta": {
         "media": {
           "thumbnail": {
-            "alt": "Letters forming behind a liquid cursor with fading Ghost trails in a dark input.",
+            "alt": "Letters forming behind a fluid cursor in a dark input.",
             "width": 720,
             "height": 480,
             "type": "image/jpeg",
@@ -636,17 +636,17 @@
       "meta": {
         "media": {
           "thumbnail": {
-            "alt": "Liquid Glass refracting the word Color on a pale background.",
+            "alt": "A liquid glass lens and tracking crosshair over a red editorial photograph.",
             "width": 720,
-            "height": 756,
+            "height": 720,
             "type": "image/jpeg",
             "url": "https://modulo-maynkudu.vercel.app/media/liquid-glass.jpg"
           },
           "video": {
             "width": 720,
-            "height": 756,
+            "height": 720,
             "type": "video/mp4",
-            "duration": 4,
+            "duration": 9.6,
             "url": "https://modulo-maynkudu.vercel.app/media/liquid-glass.mp4"
           }
         }
