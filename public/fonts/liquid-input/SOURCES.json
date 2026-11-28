@@ -1,0 +1,74 @@
+{
+  "retrievedAt": "2026-11-28",
+  "purpose": "Self-hosted display fonts for the public Liquid Input demo only. The installable LiquidInput component does not require these fonts.",
+  "source": "https://fonts.googleapis.com/css2?family=Bungee+Shade&family=DynaPuff:wght@400&family=Jacquard+12&family=Monoton&family=Rubik+Glitch&display=swap",
+  "sourceResponse": "google-fonts-response.css",
+  "license": "SIL Open Font License 1.1",
+  "fonts": [
+    {
+      "family": "DynaPuff",
+      "file": "dynapuff-latin-400.woff2",
+      "weight": 400,
+      "style": "normal",
+      "subset": "latin",
+      "bytes": 21528,
+      "sha256": "ba9361061ef09e970a6e38c1a00518081deb4892d2ea5caa064ceaefb97d5569",
+      "fontUrl": "https://fonts.gstatic.com/s/dynapuff/v9/z7N5dRvsZDIVHbYPMhZJ3HQ83UaSu4uhr7-ZFeoYkgAr1x8RSxYu2Y_hSA.woff2",
+      "upstreamDirectory": "https://github.com/google/fonts/tree/main/ofl/dynapuff",
+      "licenseFile": "dynapuff-OFL.txt",
+      "licenseUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/dynapuff/OFL.txt"
+    },
+    {
+      "family": "Bungee Shade",
+      "file": "bungeeshade-latin-400.woff2",
+      "weight": 400,
+      "style": "normal",
+      "subset": "latin",
+      "bytes": 30368,
+      "sha256": "5ac7452cbe7996c88c84998b86227ffbee8afb7ab5bd0b2b2512229dcac7e315",
+      "fontUrl": "https://fonts.gstatic.com/s/bungeeshade/v17/DtVkJxarWL0t2KdzK3oI_jkc6SjT.woff2",
+      "upstreamDirectory": "https://github.com/google/fonts/tree/main/ofl/bungeeshade",
+      "licenseFile": "bungeeshade-OFL.txt",
+      "licenseUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/bungeeshade/OFL.txt"
+    },
+    {
+      "family": "Rubik Glitch",
+      "file": "rubikglitch-latin-400.woff2",
+      "weight": 400,
+      "style": "normal",
+      "subset": "latin",
+      "bytes": 72892,
+      "sha256": "ce7442b4b24dec89c46dee8926494d916d16c42ad038b9a14dceb96293773a5c",
+      "fontUrl": "https://fonts.gstatic.com/s/rubikglitch/v2/qkBSXv8b_srFRYQVYrDKh9ZfnyTG.woff2",
+      "upstreamDirectory": "https://github.com/google/fonts/tree/main/ofl/rubikglitch",
+      "licenseFile": "rubikglitch-OFL.txt",
+      "licenseUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/rubikglitch/OFL.txt"
+    },
+    {
+      "family": "Jacquard 12",
+      "file": "jacquard12-latin-400.woff2",
+      "weight": 400,
+      "style": "normal",
+      "subset": "latin",
+      "bytes": 18440,
+      "sha256": "41e240a6612fc41979467e614efb14ae2647a7cfb988cee032fdfcc3cd63cac5",
+      "fontUrl": "https://fonts.gstatic.com/s/jacquard12/v8/vm8ydRLuXETEweL79J4rGf3OWHs.woff2",
+      "upstreamDirectory": "https://github.com/google/fonts/tree/main/ofl/jacquard12",
+      "licenseFile": "jacquard12-OFL.txt",
+      "licenseUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/jacquard12/OFL.txt"
+    },
+    {
+      "family": "Monoton",
+      "file": "monoton-latin-400.woff2",
+      "weight": 400,
+      "style": "normal",
+      "subset": "latin",
+      "bytes": 16492,
+      "sha256": "54dd0ac1cf6c02e094ad114d3cc038baddc42e5d6ba1c0b74566cedaed765c4c",
+      "fontUrl": "https://fonts.gstatic.com/s/monoton/v22/5h1aiZUrOngCibe4TkHLQg.woff2",
+      "upstreamDirectory": "https://github.com/google/fonts/tree/main/ofl/monoton",
+      "licenseFile": "monoton-OFL.txt",
+      "licenseUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/monoton/OFL.txt"
+    }
+  ]
+}

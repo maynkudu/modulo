@@ -293,6 +293,24 @@ export const stateButtons = {
   ],
 } satisfies RegistryItem;
 
+export const liquidInput = {
+  name: "liquid-input" as const,
+  type: "registry:component",
+  title: "Liquid input",
+  description: "A native input whose cursor forms letters through five liquid motion effects.",
+  dependencies: [],
+  registryDependencies: [],
+  files: [
+    { path: "src/registry/liquid-input/LiquidInput.tsx", target: "components/liquid-input/LiquidInput.tsx", type: "registry:component" },
+    { path: "src/registry/liquid-input/liquid-renderer.ts", target: "components/liquid-input/liquid-renderer.ts", type: "registry:lib" },
+    { path: "src/registry/liquid-input/liquid-morph.ts", target: "components/liquid-input/liquid-morph.ts", type: "registry:lib" },
+    { path: "src/registry/liquid-input/liquid-filaments.ts", target: "components/liquid-input/liquid-filaments.ts", type: "registry:lib" },
+    { path: "src/registry/liquid-input/ghost-trail.ts", target: "components/liquid-input/ghost-trail.ts", type: "registry:lib" },
+    { path: "src/registry/liquid-input/glyph-contours.ts", target: "components/liquid-input/glyph-contours.ts", type: "registry:lib" },
+    { path: "src/registry/liquid-input/liquid-input.css", target: "components/liquid-input/liquid-input.css", type: "registry:file" },
+  ],
+} satisfies RegistryItem;
+
 /** Pill download button that carries its own progress readout. */
 export const inlineDownload = {
   name: "inline-download" as const,
@@ -396,6 +414,12 @@ export const catalogItems = [{
   keywords: ["button", "state", "status", "loading", "thinking", "pending", "success", "error", "animation", "canvas", "matrix"],
   seoDescription: "A controlled React button with loading, thinking, pending, success and error states. Choose six stationary light-matrix animations, accent color, size, speed and reduced motion. Preview it and install with an active Modulo key.",
   media: componentMedia({ name: stateButtons.name, alt: "A dark button labeled Thinking with a red light matrix rippling outward.", height: 800, duration: 5 }),
+}, {
+  component: liquidInput,
+  addedAt: "2026-11-28",
+  keywords: ["input", "typing", "cursor", "caret", "liquid", "morph", "ghost", "ribbon", "form", "text", "animation"],
+  seoDescription: "A native React input with Fluid, Ribbon, Elastic, Ghost and Droplet typing effects. Try fonts, viscosity and reduced motion. Install with an active Modulo key.",
+  media: componentMedia({ name: liquidInput.name, alt: "Letters forming behind a liquid cursor with fading Ghost trails in a dark input.", height: 800, duration: 6 }),
 }, {
   component: inlineDownload,
   addedAt: "2026-11-24",

@@ -81,6 +81,7 @@ next-env.d.ts
 /src/registry/solas-tf/
 /src/registry/cube-archive/
 /src/registry/liquid-glass/
+/src/registry/liquid-input/
 /.private-registry/
 /public/r/
 /.data/

@@ -3,7 +3,7 @@ import { ImageMosaic } from "../src/registry/image-mosaic/ImageMosaic";
 import { PortraitWave } from "../src/registry/portrait-wave/PortraitWave";
 import { EyeSpice, type EyeSpiceController } from "../src/registry/eyespice/EyeSpice";
 import { BrickNoise } from "../src/registry/brick-noise/BrickNoise";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { GardenCanvas } from "../src/registry/interactive-art/examples/GardenCanvas";
 import { Nilkamal } from "../src/registry/nilkamal/Nilkamal";
@@ -30,6 +30,7 @@ import { ThermalImage } from "../src/registry/thermal-image/thermal-image";
 import { CubeArchivePage } from "../src/registry/cube-archive/CubeArchivePage";
 import { cubeArchiveProjects } from "../src/lib/cube-archive-projects";
 import { LiquidGlass } from "../src/registry/liquid-glass/liquid-glass";
+import { LiquidInput } from "../src/registry/liquid-input/LiquidInput";
 
 const cubeArchiveCaptureSources = new Map([
   ["india-main.avif", "__CUBE_ARCHIVE_INDIA_MAIN__"],
@@ -183,6 +184,41 @@ function StateButtonsCapture() {
   </section>;
 }
 
+function LiquidInputCapture() {
+  const input = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    let active = true;
+    let previousLength = 0;
+    const text = "liquid ink";
+    void document.fonts.load('38px "ModuloLiquidDynaPuff"').then(() => {
+      if (!active) return;
+      input.current?.focus({ preventScroll: true });
+      requestAnimationFrame(() => { if (active) markReady(true); });
+    });
+    function update(event: Event) {
+      const seconds: unknown = event instanceof CustomEvent ? event.detail : null;
+      const field = input.current;
+      if (typeof seconds !== "number" || !field) return;
+      const length = seconds < .5 ? 0 : seconds < 3.2
+        ? Math.min(text.length, Math.floor((seconds - .5) / .18) + 1)
+        : Math.max(0, text.length - Math.floor((seconds - 3.2) / .18) - 1);
+      if (length === previousLength) return;
+      const inputType = length > previousLength ? "insertText" : "deleteContentBackward";
+      field.setRangeText(text.slice(0, length), 0, field.value.length, "end");
+      field.dispatchEvent(new InputEvent("input", { bubbles: true, inputType }));
+      previousLength = length;
+    }
+    window.addEventListener("modulo-media-time", update);
+    return () => {
+      active = false;
+      window.removeEventListener("modulo-media-time", update);
+    };
+  }, []);
+  return <section className="liquid-input-media">
+    <LiquidInput ref={input} aria-label="Type something" placeholder="Type something" autoComplete="off" spellCheck={false} effect="ghost" viscosity={.65} />
+  </section>;
+}
+
 function ImageMosaicCapture() {
   useEffect(() => {
     function checkReady() {
@@ -261,6 +297,7 @@ function MediaPreview() {
   if (name === "dot-orb") return <DotOrbCapture />;
   if (name === "image-mosaic") return <ImageMosaicCapture />;
   if (name === "liquid-glass") return <LiquidGlassCapture />;
+  if (name === "liquid-input") return <LiquidInputCapture />;
   if (name === "halftone") return <section className="halftone-media">
     <Halftone className="media-scene" onReady={markReady} />
     <span className="halftone-start" aria-hidden="true" /><span className="halftone-end" aria-hidden="true" />

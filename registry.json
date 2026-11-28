@@ -95,6 +95,69 @@
       "type": "registry:component"
     },
     {
+      "name": "liquid-input",
+      "title": "Liquid input",
+      "description": "A native input whose cursor forms letters through five liquid motion effects.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/liquid-input/LiquidInput.tsx",
+          "type": "registry:component",
+          "target": "components/liquid-input/LiquidInput.tsx"
+        },
+        {
+          "path": "src/registry/liquid-input/liquid-renderer.ts",
+          "type": "registry:lib",
+          "target": "components/liquid-input/liquid-renderer.ts"
+        },
+        {
+          "path": "src/registry/liquid-input/liquid-morph.ts",
+          "type": "registry:lib",
+          "target": "components/liquid-input/liquid-morph.ts"
+        },
+        {
+          "path": "src/registry/liquid-input/liquid-filaments.ts",
+          "type": "registry:lib",
+          "target": "components/liquid-input/liquid-filaments.ts"
+        },
+        {
+          "path": "src/registry/liquid-input/ghost-trail.ts",
+          "type": "registry:lib",
+          "target": "components/liquid-input/ghost-trail.ts"
+        },
+        {
+          "path": "src/registry/liquid-input/glyph-contours.ts",
+          "type": "registry:lib",
+          "target": "components/liquid-input/glyph-contours.ts"
+        },
+        {
+          "path": "src/registry/liquid-input/liquid-input.css",
+          "type": "registry:file",
+          "target": "components/liquid-input/liquid-input.css"
+        }
+      ],
+      "meta": {
+        "media": {
+          "thumbnail": {
+            "alt": "Letters forming behind a liquid cursor with fading Ghost trails in a dark input.",
+            "width": 720,
+            "height": 480,
+            "type": "image/jpeg",
+            "url": "https://modulo-maynkudu.vercel.app/media/liquid-input.jpg"
+          },
+          "video": {
+            "width": 720,
+            "height": 480,
+            "type": "video/mp4",
+            "duration": 6,
+            "url": "https://modulo-maynkudu.vercel.app/media/liquid-input.mp4"
+          }
+        }
+      },
+      "type": "registry:component"
+    },
+    {
       "name": "inline-download",
       "title": "Inline download",
       "description": "A download button that fills with progress, counts up, then offers Open.",
