@@ -419,7 +419,7 @@ export const catalogItems = [{
   addedAt: "2026-11-28",
   keywords: ["aftertype", "input", "typing", "cursor", "caret", "liquid", "morph", "ghost", "ribbon", "form", "text", "animation"],
   seoDescription: "Aftertype is a native React input with Fluid, Ribbon, Elastic, Ghost and Droplet typing effects. Try the live preview and install with an active Modulo key.",
-  media: componentMedia({ name: liquidInput.name, alt: "Letters forming behind a liquid cursor with fading Ghost trails in a dark input.", height: 800, duration: 6 }),
+  media: componentMedia({ name: liquidInput.name, alt: "Letters forming behind a fluid cursor in a dark input.", height: 800, duration: 6 }),
 }, {
   component: inlineDownload,
   addedAt: "2026-11-24",
