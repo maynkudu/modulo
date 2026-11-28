@@ -190,7 +190,7 @@ function LiquidInputCapture() {
     let active = true;
     let previousLength = 0;
     const text = "liquid ink";
-    void document.fonts.load('38px "ModuloLiquidDynaPuff"').then(() => {
+    void document.fonts.load('52px GeistSans').then(() => {
       if (!active) return;
       input.current?.focus({ preventScroll: true });
       requestAnimationFrame(() => { if (active) markReady(true); });
@@ -215,7 +215,7 @@ function LiquidInputCapture() {
     };
   }, []);
   return <section className="liquid-input-media">
-    <LiquidInput ref={input} aria-label="Type something" placeholder="Type something" autoComplete="off" spellCheck={false} effect="ghost" viscosity={.65} />
+    <LiquidInput ref={input} aria-label="Type something" placeholder="Type something" autoComplete="off" spellCheck={false} effect="fluid" viscosity={.65} />
   </section>;
 }
 

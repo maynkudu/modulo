@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { LiquidInput } from "@/registry/liquid-input/LiquidInput";
 import { liquidMotionNames, type LiquidEffect } from "@/registry/liquid-input/liquid-morph";
 import { DemoPanel, DemoRange, DemoSelect, DemoSurface, DemoToggle, type DemoMenuEntry } from "./demo-controls";
@@ -16,11 +16,9 @@ const effectOptions: { value: LiquidEffect; label: string }[] = [
 ];
 
 const fontOptions: { value: string; label: string; style: CSSProperties }[] = [
-  { value: "dynapuff", label: "DynaPuff", style: { fontFamily: '"ModuloLiquidDynaPuff", sans-serif' } },
-  { value: "bungee-shade", label: "Bungee Shade", style: { fontFamily: '"ModuloLiquidBungeeShade", sans-serif' } },
-  { value: "rubik-glitch", label: "Rubik Glitch", style: { fontFamily: '"ModuloLiquidRubikGlitch", sans-serif' } },
-  { value: "jacquard-12", label: "Jacquard 12", style: { fontFamily: '"ModuloLiquidJacquard12", serif' } },
-  { value: "monoton", label: "Monoton", style: { fontFamily: '"ModuloLiquidMonoton", monospace' } },
+  { value: "geist", label: "Geist", style: { fontFamily: "var(--font-geist-sans), sans-serif" } },
+  { value: "inter", label: "Inter", style: { fontFamily: "var(--font-inter), sans-serif" } },
+  { value: "manrope", label: "Manrope", style: { fontFamily: '"ModuloAftertypeManrope", sans-serif' } },
 ];
 
 const replaySteps = [
@@ -32,6 +30,9 @@ const replaySteps = [
 
 export function LiquidInputDemo() {
   const input = useRef<HTMLInputElement>(null);
+  const fullscreenDialog = useRef<HTMLDialogElement>(null);
+  const fullscreenInput = useRef<HTMLInputElement>(null);
+  const pageOverflow = useRef<string | null>(null);
   const replayTimer = useRef<number | null>(null);
   const [font, setFont] = useState(fontOptions[0]);
   const [effect, setEffect] = useState<LiquidEffect>("fluid");
@@ -41,14 +42,43 @@ export function LiquidInputDemo() {
   const [value, setValue] = useState("");
   const [replaying, setReplaying] = useState(false);
 
-  useEffect(() => () => {
-    if (replayTimer.current !== null) window.clearTimeout(replayTimer.current);
+  const restorePageScroll = useCallback(() => {
+    if (pageOverflow.current === null) return;
+    document.body.style.overflow = pageOverflow.current;
+    pageOverflow.current = null;
   }, []);
+
+  useEffect(() => {
+    function exitFullscreen(event: KeyboardEvent) {
+      const dialog = fullscreenDialog.current;
+      if (!dialog?.open || event.key !== "Escape") return;
+      event.preventDefault();
+      event.stopPropagation();
+      dialog.close();
+    }
+
+    window.addEventListener("keydown", exitFullscreen, true);
+    return () => {
+      window.removeEventListener("keydown", exitFullscreen, true);
+      if (replayTimer.current !== null) window.clearTimeout(replayTimer.current);
+      restorePageScroll();
+    };
+  }, [restorePageScroll]);
 
   function stopReplay() {
     if (replayTimer.current !== null) window.clearTimeout(replayTimer.current);
     replayTimer.current = null;
     setReplaying(false);
+  }
+
+  function openFullscreen() {
+    const dialog = fullscreenDialog.current;
+    if (!dialog || dialog.open) return;
+    stopReplay();
+    pageOverflow.current = document.body.style.overflow;
+    dialog.showModal();
+    document.body.style.overflow = "hidden";
+    fullscreenInput.current?.focus({ preventScroll: true });
   }
 
   function replay() {
@@ -114,6 +144,7 @@ export function LiquidInputDemo() {
   }
 
   const menu = [
+    { kind: "action", label: "Full screen", onClick: openFullscreen },
     { kind: "action", label: replaying ? "Cancel replay" : "Replay", onClick: replaying ? stopReplay : replay },
     { kind: "action", label: "Reset", onClick: reset },
     { kind: "toggle", label: "Motion", checked: motion, onCheckedChange: changeMotion },
@@ -158,6 +189,29 @@ export function LiquidInputDemo() {
         <DemoToggle label="Motion" checked={motion} onCheckedChange={changeMotion} />
         <DemoToggle label="Light surface" checked={light} onCheckedChange={changeLight} />
       </div>
+      <button className={styles.fullscreenButton} type="button" aria-haspopup="dialog" onClick={openFullscreen}>Full screen</button>
     </DemoPanel>
+    <dialog
+      ref={fullscreenDialog}
+      className={styles.fullscreen}
+      aria-label="Aftertype full screen preview. Click anywhere or press Escape to exit."
+      onClick={event => event.currentTarget.close()}
+      onClose={restorePageScroll}
+    >
+      <LiquidInput
+        ref={fullscreenInput}
+        aria-label="Type something"
+        autoComplete="off"
+        placeholder="Type something"
+        style={font.style}
+        value={value}
+        onChange={event => setValue(event.currentTarget.value)}
+        containerClassName={styles.fullscreenField}
+        maxLength={160}
+        viscosity={viscosity}
+        effect={effect}
+        motion={motion ? "auto" : "off"}
+      />
+    </dialog>
   </>;
 }

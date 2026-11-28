@@ -44,6 +44,61 @@
   display: grid;
 }
 
+.fullscreenButton {
+  min-height: 44px;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--control-surface);
+  color: var(--control-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.fullscreenButton:hover {
+  background: var(--control-text);
+  color: var(--panel-surface);
+}
+
+.fullscreen {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 24px;
+  overflow: hidden;
+  border: 0;
+  background: #000;
+  color: var(--butter);
+  color-scheme: dark;
+  --liquid-placeholder: var(--quiet);
+}
+
+.fullscreen[open] {
+  display: grid;
+  place-items: center;
+}
+
+.fullscreen::backdrop {
+  background: #000;
+}
+
+.fullscreenField {
+  width: min(100%, 1400px);
+  font-size: clamp(32px, 6.4vw, 96px);
+  letter-spacing: normal;
+}
+
+.fullscreenField input {
+  padding: 24px 0;
+  line-height: 1.3;
+  text-align: center;
+}
+
 @media (max-width: 500px) {
   .heroField input {
     padding: 20px 18px;
