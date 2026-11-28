@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useLayoutEffect, useRef, type ComponentProps } from "react";
+import { useId, useRef, type ComponentProps } from "react";
 import { LiquidScrollbar } from "@/registry/liquid-animations/LiquidScrollbar";
 import "./liquid-documentation.css";
 
@@ -11,12 +11,4 @@ export function LiquidCode({ children, className = "", ...props }: ComponentProp
     <LiquidScrollbar viewport={viewport} controls={id} />
     <LiquidScrollbar viewport={viewport} controls={id} orientation="horizontal" />
   </div>;
-}
-
-export function LiquidDocumentScrollbar() {
-  useLayoutEffect(() => {
-    document.documentElement.dataset.liquidScrolling = "";
-    return () => { delete document.documentElement.dataset.liquidScrolling; };
-  }, []);
-  return <LiquidScrollbar controls="modulo-scroll" />;
 }

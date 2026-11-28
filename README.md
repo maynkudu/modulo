@@ -28,11 +28,11 @@ bun run build
 - `src/app/(site)/components/page.tsx` lists Components with keyword and date filters through `CatalogIndex`.
 - `src/app/(site)/pages/page.tsx` and `src/app/(site)/shaders/page.tsx` show Pages and Shaders through `ComponentLibrary`.
 - `src/components/work-collection-layout.tsx` supplies the shared category navigation. `src/app/(site)/layout.tsx` supplies the site header, footer, fonts, and theme.
-- `src/app/(site)/components/interactive-art/page.tsx` contains the garden preview, controls, installation, API, and source.
+- `src/app/(site)/components/interactive-art/page.tsx` contains the garden preview and controls.
 - `src/registry/interactive-art/` contains fetched source from its private component repository, including six installable garden files.
-- `src/app/(site)/components/root-infection/page.tsx` contains the text-only horror preview, installation, API, implementation notes, and source.
+- `src/app/(site)/components/root-infection/page.tsx` contains the text-only horror preview and controls.
 - `src/registry/root-infection/` contains fetched source from its private repository, including the ten installable files for the independent Verlet solver, mesh renderer, audio engine, and React lifecycle.
-- `src/lib/catalog.ts` contains separate `catalogItems`, `pageCatalogItems`, and `shaderCatalogItems` arrays, installation targets, and API documentation. `getCatalogPath` returns each module's documentation URL.
+- `src/lib/catalog.ts` contains separate `catalogItems`, `pageCatalogItems`, and `shaderCatalogItems` arrays and installation targets. `getCatalogPath` returns each module's documentation URL.
 - `src/app/view/[slug]/page.tsx` and `FullView` host standalone Component and Shader previews. `src/app/play/<slug>/page.tsx` hosts a complete Page preview.
 - `src/lib/seo.ts` and `src/lib/site.ts` set page metadata, structured data, and the site origin.
 - `public/media/` contains each component's JPG thumbnail and silent MP4 loop.
@@ -58,7 +58,7 @@ Run this from a React project configured for shadcn and the authenticated `@modu
 bunx shadcn@latest add @modulo/interactive-art
 ```
 
-Import `GardenCanvas` from `@/components/interactive-art/examples/GardenCanvas`. Its canvas engine handles growth, elastic stems, keyboard interaction, reduced motion, and PNG layer exports. The component page documents its props and controller methods. The registry contains source files and requires no animation dependency.
+Import `GardenCanvas` from `@/components/interactive-art/examples/GardenCanvas`. Its canvas engine handles growth, elastic stems, keyboard interaction, reduced motion, and PNG layer exports. The registry contains source files and requires no animation dependency.
 
 Inherit typography and colors from the shared site layout and CSS tokens. Follow the current category reference in `AGENTS.md` when adding a demo or documentation page. Use Rune Icons for new icons.
 
@@ -97,7 +97,7 @@ Import `Nilkamal` from `@/components/nilkamal/Nilkamal`. The single blue lotus r
 
 Weather, intensity, pause, and audio props update the existing scene. The controller supports bloom, lightning, reset, state inspection, and PNG layer exports. Each instance owns its Canvas and Web Audio resources. Sound unlocks after interaction. Pause, hidden tabs, offscreen visibility, and reduced motion stop continuous work.
 
-The component page at `/components/nilkamal` includes controls, installation, API documentation, and the ten installable source files. It requires React and browser Canvas 2D, with optional Web Audio, and adds no runtime dependency.
+The component page at `/components/nilkamal` includes a live preview and controls. It requires React and browser Canvas 2D, with optional Web Audio, and adds no runtime dependency.
 
 ## Private component repositories
 
@@ -107,7 +107,7 @@ Each module owns its original source in a separate private GitHub repository. `c
 - [Root Infection](https://github.com/maynkudu/modulo-root-infection).
 - [Nilkamal](https://github.com/maynkudu/modulo-nilkamal).
 
-The main Modulo repository is public. Every new module stores its original implementation in a separate private repository. The website, live interactive previews, usage examples, and API documentation remain public. See `AGENTS.md` for the module integration workflow.
+The main Modulo repository is public. Every new module stores its original implementation in a separate private repository. The website and live interactive previews remain public. See `AGENTS.md` for the module integration workflow.
 
 For local source sync, authenticate with `gh auth login`. Deployment builds use `MODULO_COMPONENTS_TOKEN`, a fine-grained GitHub token with read-only Contents access to the repositories listed in `components.lock.json`. Credentials never go in that file.
 
@@ -128,7 +128,7 @@ bun run dev
 
 Development defaults to an ignored SQLite database at `.data/mint.db`. Vercel requires a persistent hosted Turso primary, configured with `MODULO_DATABASE_URL` and `MODULO_DATABASE_AUTH_TOKEN`. Authorization reads the primary on every request and does not use an embedded replica or cache. Missing configuration or database failures deny access. The schema initializes automatically on first use.
 
-An active key unlocks the original files in each component's Source section. Browser access uses an opaque HttpOnly cookie, never a plaintext key in local storage. An owner mint session does not grant source access without a key. Already downloaded or installed files cannot be removed by revocation.
+An active key unlocks original files through the authenticated source and registry routes. Browser access uses an opaque HttpOnly cookie, never a plaintext key in local storage. An owner mint session does not grant source access without a key. Already downloaded or installed files cannot be removed by revocation.
 
 Run the focused route and persistence checks:
 
