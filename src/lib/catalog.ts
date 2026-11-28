@@ -296,8 +296,8 @@ export const stateButtons = {
 export const liquidInput = {
   name: "liquid-input" as const,
   type: "registry:component",
-  title: "Liquid input",
-  description: "A native input whose cursor forms letters through five liquid motion effects.",
+  title: "Aftertype",
+  description: "A cursor that stretches, trails, and reshapes into the letters you type.",
   dependencies: [],
   registryDependencies: [],
   files: [
@@ -417,8 +417,8 @@ export const catalogItems = [{
 }, {
   component: liquidInput,
   addedAt: "2026-11-28",
-  keywords: ["input", "typing", "cursor", "caret", "liquid", "morph", "ghost", "ribbon", "form", "text", "animation"],
-  seoDescription: "A native React input with Fluid, Ribbon, Elastic, Ghost and Droplet typing effects. Try fonts, viscosity and reduced motion. Install with an active Modulo key.",
+  keywords: ["aftertype", "input", "typing", "cursor", "caret", "liquid", "morph", "ghost", "ribbon", "form", "text", "animation"],
+  seoDescription: "Aftertype is a native React input with Fluid, Ribbon, Elastic, Ghost and Droplet typing effects. Try the live preview and install with an active Modulo key.",
   media: componentMedia({ name: liquidInput.name, alt: "Letters forming behind a liquid cursor with fading Ghost trails in a dark input.", height: 800, duration: 6 }),
 }, {
   component: inlineDownload,

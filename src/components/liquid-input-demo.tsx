@@ -34,7 +34,7 @@ export function LiquidInputDemo() {
   const input = useRef<HTMLInputElement>(null);
   const replayTimer = useRef<number | null>(null);
   const [font, setFont] = useState(fontOptions[0]);
-  const [effect, setEffect] = useState<LiquidEffect>("ghost");
+  const [effect, setEffect] = useState<LiquidEffect>("fluid");
   const [viscosity, setViscosity] = useState(0.65);
   const [motion, setMotion] = useState(true);
   const [light, setLight] = useState(false);
@@ -107,7 +107,7 @@ export function LiquidInputDemo() {
     stopReplay();
     setValue("");
     setFont(fontOptions[0]);
-    setEffect("ghost");
+    setEffect("fluid");
     setViscosity(0.65);
     setMotion(true);
     setLight(false);
@@ -116,12 +116,12 @@ export function LiquidInputDemo() {
   const menu = [
     { kind: "action", label: replaying ? "Cancel replay" : "Replay", onClick: replaying ? stopReplay : replay },
     { kind: "action", label: "Reset", onClick: reset },
-    { kind: "toggle", label: "Liquid motion", checked: motion, onCheckedChange: changeMotion },
+    { kind: "toggle", label: "Motion", checked: motion, onCheckedChange: changeMotion },
     { kind: "toggle", label: "Light surface", checked: light, onCheckedChange: changeLight },
   ] satisfies DemoMenuEntry[];
 
   return <>
-    <DemoSurface className={styles.artwork} label="Liquid input preview" menu={menu}>
+    <DemoSurface className={styles.artwork} label="Aftertype preview" menu={menu}>
       <div
         className={styles.stage}
         data-light={light}
@@ -155,7 +155,7 @@ export function LiquidInputDemo() {
       <DemoSelect label="Font" value={font.value} options={fontOptions} onValueChange={changeFont} />
       <DemoRange label="Viscosity" min={0} max={1} step={0.05} value={viscosity} onValueChange={changeViscosity} format={value => `${Math.round(value * 100)}%`} />
       <div className={styles.toggles}>
-        <DemoToggle label="Liquid motion" checked={motion} onCheckedChange={changeMotion} />
+        <DemoToggle label="Motion" checked={motion} onCheckedChange={changeMotion} />
         <DemoToggle label="Light surface" checked={light} onCheckedChange={changeLight} />
       </div>
     </DemoPanel>
