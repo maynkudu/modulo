@@ -684,6 +684,59 @@
           "sha256": "9a00766f67760200faa2ab32fa07456a438bb01e35a6dc338a24af7d3d313fb6"
         }
       ]
+    },
+    {
+      "name": "bmw-m5-competition",
+      "repository": "maynkudu/modulo-bmw-m5-competition",
+      "revision": "a07831e479b8ddff306ce69f4b252d0192f96e5f",
+      "files": [
+        {
+          "path": "BMWM5Competition.tsx",
+          "sha256": "4fda4932f2b1cb009a6fb91dd0512a668b0774e439dc520dd38c450c7d40d1c4"
+        },
+        {
+          "path": "studio.ts",
+          "sha256": "1bd06c9758aeb75031a78072a9fc4b3ba1894daf99f7309a8c415611d0d4b0d1"
+        },
+        {
+          "path": "studio-lights.json",
+          "sha256": "269d1259f9e3510c3d7416d3a84415aff0ab2fa4caa27b15347a2d23fa025c89"
+        },
+        {
+          "path": "vehicle.ts",
+          "sha256": "8cdd48f45366644292ef23e8a21b0cbc7c22dc33045152909a20c76276698cea"
+        },
+        {
+          "path": "audio.ts",
+          "sha256": "6d08430ff0eb29f296f2b1a90ee0b41c6f9944cee1a9ffcb8220fda6ff7a745b"
+        },
+        {
+          "path": "models/green.ts",
+          "sha256": "aee7adb875422c41dc3dede00528d7cf9b2ce1a9b919b61716fbb24960ed8786"
+        },
+        {
+          "path": "models/black.ts",
+          "sha256": "957345250c7a8130029a8a4b481242e1bc91c76c4d0566511081de58f10c413c"
+        },
+        {
+          "path": "m5.css",
+          "sha256": "91b5f0afc4d63e4112a1dcfb98e01f6aa29f25222e276859da1fdcbab3dcd226"
+        },
+        {
+          "path": "README.md",
+          "sha256": "39357bf8e8f06df8448b43dd978a7e2991bff4fcf757a97249d56e7ea50abb7c"
+        },
+        {
+          "path": "web/bmw-m5-competition-green.glb",
+          "sha256": "79988d18afa1bbc00098092bf581e56b113ae88d7675950f8ab898b407184260",
+          "publicAsset": "artwork/bmw-m5-competition-green.glb"
+        },
+        {
+          "path": "web/bmw-m5-competition-black.glb",
+          "sha256": "1a3cd0f5b5a4eba9ca621f97d3ed124115576b72aadd2f23e60df61757c7e693",
+          "publicAsset": "artwork/bmw-m5-competition-black.glb"
+        }
+      ]
     }
   ]
 }
