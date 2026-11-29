@@ -741,11 +741,11 @@
     {
       "name": "proving-ground",
       "repository": "maynkudu/modulo-proving-ground",
-      "revision": "5d87578dfb19c50c7d58fea80c8f9a3498e6abfa",
+      "revision": "c1fcce03123e64ed8a8416a845ae937287f5130a",
       "files": [
         {
           "path": "ProvingGround.tsx",
-          "sha256": "76e05752def928929e2eb3216cb8010a74e0df1ff1cacb2e73867a0295d505ac"
+          "sha256": "4cf102906f925234bf0a745438cfc58e32573857b31d382296cf3a9f29bf3f7d"
         },
         {
           "path": "cars.ts",
@@ -753,27 +753,27 @@
         },
         {
           "path": "garage.ts",
-          "sha256": "b580f032936a6c48e445d96ea0fc8f271a7318a66aad1864a26240bbc525db0d"
+          "sha256": "8d007b693dd58d2bac09618db8ae912e3160bfa891f3905bbabfbf80bdc96849"
         },
         {
           "path": "vehicle.ts",
-          "sha256": "8085c5f50daf6851dda9feba2a520b472770efba08ffad9b8fe956bc351a53e5"
+          "sha256": "1505200fed2f00e3cb44c90b5d91e1d819611a701507325ed08b49dede923445"
         },
         {
           "path": "track.ts",
-          "sha256": "e9c2db20bc03cc110d9a69e87a0c84413c8d90cedb4a047ca7a1b8dbf3b1a9cd"
+          "sha256": "63e9f8e59ac718fb379b7c4f338b976456936917d1ff2774394d4efd4bc0235e"
         },
         {
           "path": "circuit.ts",
-          "sha256": "37483b1fa644d5f438223bed8a8f05ea498ee7f0849106f49cf271213f936045"
+          "sha256": "86dc08423e89e282c1b2d69fa7989012532792daf4b42e3ef63267d3f53ada07"
         },
         {
           "path": "circuit-textures.ts",
-          "sha256": "70abf53cfc3da81908db60d3e997cdb921c63412f447d2c3896eacd5dd544a82"
+          "sha256": "4ff7712732a22eb00523528fb6c6032b1ba2945cdc730f67bd94852d739c5375"
         },
         {
           "path": "game.ts",
-          "sha256": "420da379a50122d20a975e5ddb4f011fe969570d4faa10a8baf8f331e73bd46b"
+          "sha256": "acfd5ea96ead0d76e0114f58f236cbedc57cb713375213c7a816bbb9a2983757"
         },
         {
           "path": "audio.ts",
@@ -781,11 +781,11 @@
         },
         {
           "path": "game.css",
-          "sha256": "9d7fa5eac6b9b524e6a94b98cda3d35455f6d27c7bd040b8ac52f52657efdcc4"
+          "sha256": "ef4246c1e84127dcf6d6ee948ed5e797a89109861d80c2dc2ddf001a26ae7d1c"
         },
         {
           "path": "README.md",
-          "sha256": "72cfdeec50bd9565cb7d74f8b972db25a855d985f2657f97bc125324b7186a5f"
+          "sha256": "51b992d343b9b3b3271002a679ca2d6b0549fb1b283d7af7f0cda1d6e880054a"
         },
         {
           "path": "page.tsx",
