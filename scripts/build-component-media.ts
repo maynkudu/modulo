@@ -39,6 +39,7 @@ const specifications = [
   { name: "image-mosaic", flow: "image-mosaic-metallic-sweep", pause: 7000, seek: .1, thumbnailSeek: 1.5, movePointer: false },
   { name: "bmw-m5-competition", flow: "bmw-m5-competition-orbit", pause: 4400, seek: .1, thumbnailSeek: .2, movePointer: false },
   { name: "porsche-gt3rs", flow: "porsche-gt3rs-orbit", pause: 4500, seek: .1, thumbnailSeek: .2, movePointer: false },
+  { name: "nissan-gtr-r35", flow: "gtr-inspection", pause: 5000, seek: 0, thumbnailSeek: .2, movePointer: false },
   { name: "thermal-image", flow: "thermal-image-model-orbit", pause: 6500, seek: .1, thumbnailSeek: 2.5, movePointer: false },
   { name: "cube-archive", flow: "cube-archive-case-return", pause: 1800, seek: 0, thumbnailSeek: 2, movePointer: false },
   { name: "halftone", flow: "halftone-hover-trail", pause: 7000, seek: .1, thumbnailSeek: 2, movePointer: false },
@@ -126,6 +127,10 @@ if (!encodeOnly) {
   if (!selectedNames || selectedNames.includes("proving-ground")) {
     const trackModel = await readFile(resolve(root, "public/artwork/proving-ground-m5-hd.glb"));
     captureJavaScript = captureJavaScript.replaceAll("__PROVING_GROUND_MODEL__", `data:model/gltf-binary;base64,${trackModel.toString("base64")}`);
+  }
+  if (captures.some(({ entry }) => entry.component.name === "nissan-gtr-r35")) {
+    const nismoModel = await readFile(resolve(root, "public/artwork/nissan-gtr-r35.glb"));
+    captureJavaScript = captureJavaScript.replaceAll("__NISMO_MODEL__", `data:model/gltf-binary;base64,${nismoModel.toString("base64")}`);
   }
   for (const { token, value } of cubeArchiveDataUrls) captureJavaScript = captureJavaScript.replaceAll(token, value);
   const captureClock = await readFile(resolve(root, "scripts/media-capture-clock.js"), "utf8");

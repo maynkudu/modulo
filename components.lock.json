@@ -640,6 +640,15 @@
       ]
     },
     {
+      "name": "nissan-gtr-r35",
+      "repository": "maynkudu/modulo-nissan-gtr-r35",
+      "revision": "6444ec01a17928cae4017c49efd30d1e0d9ecd8e",
+      "files": [
+        { "path": "nismo-scene.ts", "sha256": "96f156fe0f7e2d68592551584bea56f04b3d79a39648c678ea2ccccdda6d6a3f" },
+        { "path": "web/nissan-gtr-r35.glb", "sha256": "06364a5a8928bac8f17de4350764a4394de53379ac68f1e5cd835edacf1971c6", "publicAsset": "artwork/nissan-gtr-r35.glb" }
+      ]
+    },
+    {
       "name": "liquid-glass",
       "repository": "maynkudu/modulo-liquid-glass",
       "revision": "7ec79bcac44cd8e69567b14eeff951e2ca32f944",

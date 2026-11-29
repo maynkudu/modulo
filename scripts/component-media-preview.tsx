@@ -28,6 +28,7 @@ import { SwitchbackPage, type SwitchbackPageProps } from "../src/registry/sprite
 import { BMWM5Competition } from "../src/registry/bmw-m5-competition/BMWM5Competition";
 import { ProvingGround } from "../src/registry/proving-ground/ProvingGround";
 import { PorscheGT3RS } from "../src/registry/porsche-gt3rs/PorscheGT3RS";
+import { createNismoScene } from "../src/registry/nissan-gtr-r35/nismo-scene";
 import { ThermalImage } from "../src/registry/thermal-image/thermal-image";
 import { CubeArchivePage } from "../src/registry/cube-archive/CubeArchivePage";
 import { cubeArchiveProjects } from "../src/lib/cube-archive-projects";
@@ -311,6 +312,7 @@ function MediaPreview() {
   if (name === "proving-ground") return <TrackCapture />;
   if (name === "bmw-m5-competition") return <BMWCapture />;
   if (name === "porsche-gt3rs") return <PorscheCapture />;
+  if (name === "nissan-gtr-r35") return <NismoCapture />;
   if (name === "thermal-image") return <ThermalImageCapture />;
   if (name === "cube-archive") return <CubeArchiveCapture />;
   if (name === "dot-orb") return <DotOrbCapture />;
@@ -386,6 +388,45 @@ function PorscheCapture() {
     return () => window.removeEventListener("modulo-media-time", advance);
   }, []);
   return <PorscheGT3RS src="__THERMAL_MODEL__" view={{ angle: 32 + 25 * Math.sin(phase * Math.PI / 2), elevation: 10, zoom: 1 }} onReady={() => markReady(true)} />;
+}
+
+function NismoCapture() {
+  const container = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const element = container.current;
+    if (!element) return;
+    let active = true;
+    const captureReady = Promise.withResolvers<void>();
+    Object.defineProperty(window, "__captureReady", { value: captureReady.promise, configurable: true });
+    const scene = createNismoScene(element, {
+      assetUrl: "__NISMO_MODEL__",
+      frameRate: 60,
+      shadows: false,
+      onReady: () => {
+        void document.fonts.ready.then(() => {
+          if (!active) return;
+          markReady(true);
+          captureReady.resolve();
+        });
+      },
+      onError: captureReady.reject,
+    });
+    function advance(event: Event) {
+      const seconds: unknown = event instanceof CustomEvent ? event.detail : null;
+      if (typeof seconds !== "number") return;
+      scene.setWheelsRolling(seconds >= .3 && seconds < 4.7);
+      scene.setWheelSpeed(.65);
+      const steering = seconds < .8 ? 0 : Math.sin((seconds - .8) * Math.PI / 1.2) * .75;
+      scene.setSteering(steering);
+    }
+    window.addEventListener("modulo-media-time", advance);
+    return () => {
+      active = false;
+      window.removeEventListener("modulo-media-time", advance);
+      scene.dispose();
+    };
+  }, []);
+  return <div ref={container} className="media-scene nismo-media" />;
 }
 
 function ThermalImageCapture() {

@@ -11,7 +11,7 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [{
-      source: "/artwork/:model(porsche-gt3rs|bmw-m5-competition-green|bmw-m5-competition-black|proving-ground-m5-hd).glb",
+      source: "/artwork/:model(porsche-gt3rs|bmw-m5-competition-green|bmw-m5-competition-black|proving-ground-m5-hd|nissan-gtr-r35).glb",
       headers: [{ key: "Access-Control-Allow-Origin", value: "*" }, { key: "Content-Type", value: "model/gltf-binary" }],
     }, {
       source: "/r/:path*",
@@ -20,6 +20,8 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      { source: "/renders/nissan-gtr-r35", destination: "/renders/building-a-car", permanent: true },
+      { source: "/view/nissan-gtr-r35", destination: "/view/building-a-car", permanent: true },
       { source: "/components/2048", destination: "/pages/2048", permanent: true },
       { source: "/components/liquid-input", destination: "/components/aftertype", permanent: true },
       { source: "/view/liquid-input", destination: "/view/aftertype", permanent: true },
