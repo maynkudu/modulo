@@ -565,8 +565,8 @@ export const pageCatalogItems = [{
   component: provingGround,
   addedAt: "2026-11-29",
   keywords: ["game", "race track", "3D", "driving", "BMW", "Porsche", "laps", "circuit"],
-  seoDescription: "Drive the cars from Modulo Renders on a 3D test circuit. Race the clock with a chase camera, axle steering and automatic gears.",
-  media: componentMedia({name:provingGround.name, height:720, duration:4, alt:"The matte black BMW M5 accelerating down the Proving Ground start straight."}),
+  seoDescription: "Race the BMW M5 or Porsche GT3 RS on Breakwater, a coastal time trial with banked turns, two bridges and an optional launch ramp.",
+  media: componentMedia({name:provingGround.name, height:720, duration:4, alt:"The matte black BMW M5 accelerating toward Breakwater’s red arch bridge."}),
 }, {
   component: cubeArchive,
   addedAt: "2026-11-28",
