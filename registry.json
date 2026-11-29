@@ -1755,6 +1755,16 @@
           "target": "components/proving-ground/garage.ts"
         },
         {
+          "path": "src/registry/proving-ground/bodywork.ts",
+          "type": "registry:lib",
+          "target": "components/proving-ground/bodywork.ts"
+        },
+        {
+          "path": "src/registry/proving-ground/speed-lens.ts",
+          "type": "registry:lib",
+          "target": "components/proving-ground/speed-lens.ts"
+        },
+        {
           "path": "src/registry/proving-ground/vehicle.ts",
           "type": "registry:lib",
           "target": "components/proving-ground/vehicle.ts"

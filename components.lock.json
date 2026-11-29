@@ -741,31 +741,31 @@
     {
       "name": "proving-ground",
       "repository": "maynkudu/modulo-proving-ground",
-      "revision": "a6b0a1939a1d3e0b5acccba99015768ca0555b1e",
+      "revision": "5d87578dfb19c50c7d58fea80c8f9a3498e6abfa",
       "files": [
         {
           "path": "ProvingGround.tsx",
-          "sha256": "8c8f281e99cae2ac085566163ce9a452d554fd63ae72801a9d93a5a09d6011d7"
+          "sha256": "76e05752def928929e2eb3216cb8010a74e0df1ff1cacb2e73867a0295d505ac"
         },
         {
           "path": "cars.ts",
-          "sha256": "03a6f1d5d022a7d51f18c305745e473737d6687a5fb095d7772a8fc60a5f3ad6"
+          "sha256": "96a3ea3d6f83a5231093ae5dd7d7c25c29dde0cc72fd1d626a9e590251d93595"
         },
         {
           "path": "garage.ts",
-          "sha256": "0734c89c9c28ddf70abc2aa08542ed9a979cf2137a7d438ef5c30e45ef303674"
+          "sha256": "b580f032936a6c48e445d96ea0fc8f271a7318a66aad1864a26240bbc525db0d"
         },
         {
           "path": "vehicle.ts",
-          "sha256": "532f975e56978bbd8215304252b886759167e24a189bcf2135ed5ebf5e0dabfe"
+          "sha256": "8085c5f50daf6851dda9feba2a520b472770efba08ffad9b8fe956bc351a53e5"
         },
         {
           "path": "track.ts",
-          "sha256": "badff0314583dc0e7ec1175fd488c69b0db63c9f8f3c8a13138fea2d76f13d34"
+          "sha256": "e9c2db20bc03cc110d9a69e87a0c84413c8d90cedb4a047ca7a1b8dbf3b1a9cd"
         },
         {
           "path": "circuit.ts",
-          "sha256": "107d5321bcd1d0fb8b3fdbecf881df4b53c24b229718b2b548fff5d0606e0db0"
+          "sha256": "37483b1fa644d5f438223bed8a8f05ea498ee7f0849106f49cf271213f936045"
         },
         {
           "path": "circuit-textures.ts",
@@ -773,23 +773,36 @@
         },
         {
           "path": "game.ts",
-          "sha256": "6d8dcef3989618c6dd5e393fd773a46f81e49b6135bdc1c5f33f6e430e77a51d"
+          "sha256": "420da379a50122d20a975e5ddb4f011fe969570d4faa10a8baf8f331e73bd46b"
         },
         {
           "path": "audio.ts",
-          "sha256": "2d840ce8ff3a4ca9b69f70e876a513272fe06c4532132d418f80ec475bebe078"
+          "sha256": "f96745d33b7cb900d906a4679d57b61774f89e78e4582b37bb72066386b383b6"
         },
         {
           "path": "game.css",
-          "sha256": "d4750746e0539d95824cb8fb7440f63b38f024710d4d9517875605ef03af4d6b"
+          "sha256": "9d7fa5eac6b9b524e6a94b98cda3d35455f6d27c7bd040b8ac52f52657efdcc4"
         },
         {
           "path": "README.md",
-          "sha256": "7170075ed5ea4096c1ff13346c22ea5f6e28986ab900762559d944fe31677e0e"
+          "sha256": "72cfdeec50bd9565cb7d74f8b972db25a855d985f2657f97bc125324b7186a5f"
         },
         {
           "path": "page.tsx",
           "sha256": "be5ddd49840662b2e217d1312f7a1c60d9e2836e6c87f474f3d7d6cc621b227b"
+        },
+        {
+          "path": "bodywork.ts",
+          "sha256": "1c95df35c9d41fe5afacc2713d81d003f2a4c172ba6d3bfbb4aa0f0a5ab87efd"
+        },
+        {
+          "path": "speed-lens.ts",
+          "sha256": "fb287d9a5e248ce83d7f08dcb1b42c25ecfd60a45ad1f81cfe6b56ecb22a2cf3"
+        },
+        {
+          "path": "proving-ground-m5-hd.glb",
+          "publicAsset": "artwork/proving-ground-m5-hd.glb",
+          "sha256": "1f4bc86a54ff3e05e6993e299e6038ae7cc342abd39b246e843ab7c0620140e2"
         }
       ]
     }

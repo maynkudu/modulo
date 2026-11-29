@@ -124,7 +124,7 @@ if (!encodeOnly) {
   })));
   let captureJavaScript = javascript.replaceAll("__BMW_GREEN_MODEL__", `data:model/gltf-binary;base64,${bmwGreenModel.toString("base64")}`);
   if (!selectedNames || selectedNames.includes("proving-ground")) {
-    const trackModel = await readFile(resolve(root, "public/artwork/bmw-m5-competition-black.glb"));
+    const trackModel = await readFile(resolve(root, "public/artwork/proving-ground-m5-hd.glb"));
     captureJavaScript = captureJavaScript.replaceAll("__PROVING_GROUND_MODEL__", `data:model/gltf-binary;base64,${trackModel.toString("base64")}`);
   }
   for (const { token, value } of cubeArchiveDataUrls) captureJavaScript = captureJavaScript.replaceAll(token, value);
