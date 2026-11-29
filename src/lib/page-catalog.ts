@@ -54,7 +54,7 @@ export const provingGround = {
   dependencies: ["three@^0.186.0", "@types/three@^0.186.0"],
   registryDependencies: [],
   files: [
-    ...["ProvingGround.tsx","cars.ts","garage.ts","vehicle.ts","track.ts","circuit.ts","circuit-textures.ts","game.ts","audio.ts","game.css","README.md"].map(file=>({
+    ...["ProvingGround.tsx","cars.ts","garage.ts","bodywork.ts","speed-lens.ts","vehicle.ts","track.ts","circuit.ts","circuit-textures.ts","game.ts","audio.ts","game.css","README.md"].map(file=>({
       path: `src/registry/proving-ground/${file}`, target: `components/proving-ground/${file}`,
       type: file.endsWith(".tsx") ? "registry:component" as const : file.endsWith(".ts") ? "registry:lib" as const : "registry:file" as const,
     })),

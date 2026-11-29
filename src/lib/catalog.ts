@@ -426,7 +426,7 @@ export const renderCatalogItems = [{
   media: componentMedia({ name: porscheGT3RS.name, height: 675, duration: 4, alt: "The olive Porsche GT3RS turning under studio lights." }),
 }, {
   component: bmwM5Competition,
-  drivable: { rig: "g90", src: "/artwork/bmw-m5-competition-black.glb" },
+  drivable: { rig: "g90", src: "/artwork/proving-ground-m5-hd.glb" },
   addedAt: "2026-11-29",
   keywords: ["BMW", "M5", "G90", "Competition", "India", "right-hand drive", "3D", "studio", "car", "GLB", "driving", "configurator"],
   seoDescription: "Explore two India-market BMW M5 Competition models in green and black. Open the doors, change rims and spoilers, or drive from the right-hand cockpit.",
