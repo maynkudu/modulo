@@ -25,6 +25,7 @@ import { ImageMosaicDemo } from "./image-mosaic-demo";
 import { DotOrbDemo } from "./dot-orb-demo";
 import { BMWM5CompetitionDemo } from "./bmw-m5-competition-demo";
 import { PorscheGT3RSDemo } from "./porsche-gt3rs-demo";
+import { NissanGTRR35Demo } from "./nissan-gtr-r35-demo";
 import { ThermalImageDemo } from "./thermal-image-demo";
 import { LiquidGlassDemo } from "./liquid-glass-demo";
 import { LiquidInputDemo } from "./liquid-input-demo";
@@ -58,6 +59,7 @@ const views = {
   "liquid-text-reveal": LiquidTextDemo,
   "bmw-m5-competition": () => <div className={styles.controls}><BMWM5CompetitionDemo /></div>,
   "porsche-gt3rs": () => <div className={styles.controls}><PorscheGT3RSDemo /></div>,
+  "nissan-gtr-r35": () => <div className={styles.controls}><NissanGTRR35Demo /></div>,
   "thermal-image": () => <div className={styles.controls}><ThermalImageDemo /></div>,
 } satisfies Record<ComponentName, () => ReactNode>;
 
@@ -66,7 +68,7 @@ export function FullView({ name }: { name: ComponentName }) {
   const View = views[name];
   if (name === "liquid-text-reveal") return <View />;
   const control = name === "elastic-slider" || name === "snap-rail" || name === "liquid-cluster" || name === "multi-step-download" || name === "inline-download" || name === "state-buttons" || name === "liquid-glass" || name === "liquid-input";
-  const scrollable = control || name === "dot-orb" || name === "image-mosaic" || name === "halftone" || name === "portrait-wave" || name === "eyespice" || name === "brick-noise" || name === "logo-refraction" || name === "liquid-animations" || name === "thermal-image" || name === "porsche-gt3rs" || name === "bmw-m5-competition";
+  const scrollable = control || name === "dot-orb" || name === "image-mosaic" || name === "halftone" || name === "portrait-wave" || name === "eyespice" || name === "brick-noise" || name === "logo-refraction" || name === "liquid-animations" || name === "thermal-image" || name === "porsche-gt3rs" || name === "bmw-m5-competition" || name === "nissan-gtr-r35";
   return <div className={styles.frame}>
     <main ref={viewport} id={id} className={`${styles.viewport} ${scrollable ? "liquid-scroll-viewport" : ""} ${control ? styles.controlViewport : ""} ${name === "logo-refraction" ? styles.logoViewport : ""} ${name === "liquid-animations" || name === "dot-orb" ? styles.liquidViewport : ""} ${name === "image-mosaic" ? styles.mosaicViewport : ""}`}><View /></main>
     {scrollable && <LiquidScrollbar viewport={viewport} controls={id} />}

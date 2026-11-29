@@ -6,6 +6,19 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const { Recorder, InteractionTimeline } = await import("@webreel/core");
 // Component previews show the interaction itself without tutorial key overlays.
 InteractionTimeline.prototype.showHud = function () {};
+const startRecorder = Recorder.prototype.start;
+Recorder.prototype.start = async function (...args) {
+  await startRecorder.apply(this, args);
+  const encoder = this.ffmpegProcess;
+  let encoderLog = "";
+  encoder?.stdout?.resume();
+  encoder?.stderr?.on("data", (chunk) => {
+    encoderLog = (encoderLog + chunk.toString()).slice(-8192);
+  });
+  encoder?.on("close", (code, signal) => {
+    if (code !== 0) console.error(`Video encoder failed (${signal ?? code}): ${encoderLog}`);
+  });
+};
 const webreel = dirname(fileURLToPath(import.meta.resolve("webreel")));
 const core = import.meta.resolve("@webreel/core");
 const configPath = resolve(process.argv[2]);

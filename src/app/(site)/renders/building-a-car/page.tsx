@@ -1,0 +1,14 @@
+import { ComponentDetail } from "@/components/component-detail";
+import { NissanGTRR35Demo } from "@/components/nissan-gtr-r35-demo";
+import { getPreviewPath, nissanGTRR35 } from "@/lib/catalog";
+import { getComponentMetadata } from "@/lib/seo";
+
+export const metadata = getComponentMetadata(nissanGTRR35);
+
+export default function BuildingACarPage() {
+  return <ComponentDetail item={nissanGTRR35} layout="self-contained" fullHref={getPreviewPath(nissanGTRR35.name)}
+    idea={<p>A bottom-up 2020 Nissan GT-R R35 NISMO mechanical reconstruction, guided by <a href="https://global.nissannews.com/en/releases/2020-nissan-gt-r-nismo-strengthens-grip-on-speed">Nissan&apos;s factory references</a> and parts diagrams. Inspect the assembled base, wheels, axles, GR6 transaxle, exhaust and front suspension. Hidden dimensions and mounting geometry remain reconstruction estimates.</p>}
+    interaction={<p>Explore the mechanical assembly from above, below, or the front and rear. Hide layers to inspect the base, wheels, driveline, front suspension and aero covers. Drag to orbit, scroll to zoom, or focus the model and use the arrow keys. Steer the front wheels and rotate all four wheels.</p>}>
+    <NissanGTRR35Demo />
+  </ComponentDetail>;
+}

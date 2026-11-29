@@ -1497,6 +1497,42 @@
       "type": "registry:component"
     },
     {
+      "name": "nissan-gtr-r35",
+      "title": "Building a Car",
+      "description": "A GT-R R35 mechanical build in layers, from the underbody and running gear to the transaxle and exhaust.",
+      "dependencies": [
+        "three@^0.186.0",
+        "@types/three@^0.186.0"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/nissan-gtr-r35/nismo-scene.ts",
+          "type": "registry:lib",
+          "target": "components/nissan-gtr-r35/nismo-scene.ts"
+        }
+      ],
+      "meta": {
+        "media": {
+          "thumbnail": {
+            "alt": "The mechanical-only GT-R R35 assembly with underbody, wheels, driveline and front suspension.",
+            "width": 720,
+            "height": 406,
+            "type": "image/jpeg",
+            "url": "https://modulo-maynkudu.vercel.app/media/nissan-gtr-r35.jpg"
+          },
+          "video": {
+            "width": 720,
+            "height": 406,
+            "type": "video/mp4",
+            "duration": 5,
+            "url": "https://modulo-maynkudu.vercel.app/media/nissan-gtr-r35.mp4"
+          }
+        }
+      },
+      "type": "registry:component"
+    },
+    {
       "name": "2048",
       "title": "2048",
       "description": "2048 with grayscale tiles, animated score meters, and merge sounds.",

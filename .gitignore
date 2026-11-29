@@ -80,6 +80,7 @@ next-env.d.ts
 /src/registry/porsche-gt3rs/
 /src/registry/bmw-m5-competition/
 /src/registry/proving-ground/
+/src/registry/nissan-gtr-r35/
 /src/registry/solas-tf/
 /src/registry/cube-archive/
 /src/registry/liquid-glass/
@@ -93,3 +94,4 @@ next-env.d.ts
 /public/artwork/bmw-m5-competition-green.glb
 /public/artwork/bmw-m5-competition-black.glb
 /public/artwork/proving-ground-m5-hd.glb
+/public/artwork/nissan-gtr-r35.glb

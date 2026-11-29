@@ -417,6 +417,18 @@ export const bmwM5Competition = {
   ],
 } satisfies RegistryItem;
 
+export const nissanGTRR35 = {
+  name: "nissan-gtr-r35" as const,
+  type: "registry:component",
+  title: "Building a Car",
+  description: "A GT-R R35 mechanical build in layers, from the underbody and running gear to the transaxle and exhaust.",
+  dependencies: ["three@^0.186.0", "@types/three@^0.186.0"],
+  registryDependencies: [],
+  files: [
+    { path: "src/registry/nissan-gtr-r35/nismo-scene.ts", target: "components/nissan-gtr-r35/nismo-scene.ts", type: "registry:lib" },
+  ],
+} satisfies RegistryItem;
+
 export const renderCatalogItems = [{
   component: porscheGT3RS,
   drivable: { rig: "gt3rs", src: "/artwork/porsche-gt3rs.glb" },
@@ -431,6 +443,12 @@ export const renderCatalogItems = [{
   keywords: ["BMW", "M5", "G90", "Competition", "India", "right-hand drive", "3D", "studio", "car", "GLB", "driving", "configurator"],
   seoDescription: "Explore two India-market BMW M5 Competition models in green and black. Open the doors, change rims and spoilers, or drive from the right-hand cockpit.",
   media: componentMedia({ name: bmwM5Competition.name, height: 720, duration: 4, alt: "A metallic green BMW M5 Competition turning under the studio lights." }),
+}, {
+  component: nissanGTRR35,
+  addedAt: "2026-11-29",
+  keywords: ["render", "3D", "Nissan", "GT-R", "R35", "NISMO", "2020", "car", "glTF", "underbody", "axles", "GR6", "exhaust", "suspension", "steering", "wheels"],
+  seoDescription: "Inspect a reconstructed 2020 Nissan GT-R R35 NISMO mechanical assembly layer by layer. Orbit the underbody, wheels, axles, GR6 transaxle and front suspension, then hide layers to inspect each assembly.",
+  media: componentMedia({ name: nissanGTRR35.name, height: 675, duration: 5, alt: "The mechanical-only GT-R R35 assembly with underbody, wheels, driveline and front suspension." }),
 }] satisfies CatalogItem[];
 
 export const catalogItems = [{
