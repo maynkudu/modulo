@@ -36,6 +36,7 @@ if (dryRun && encodeOnly) throw new Error("--dry-run and --encode-only cannot be
 const specifications = [
   { name: "dot-orb", flow: "dot-orb-pointer-ripples", pause: 6500, seek: 0, thumbnailSeek: 2, movePointer: false },
   { name: "image-mosaic", flow: "image-mosaic-metallic-sweep", pause: 7000, seek: .1, thumbnailSeek: 1.5, movePointer: false },
+  { name: "bmw-m5-competition", flow: "bmw-m5-competition-orbit", pause: 4400, seek: .1, thumbnailSeek: .2, movePointer: false },
   { name: "porsche-gt3rs", flow: "porsche-gt3rs-orbit", pause: 4500, seek: .1, thumbnailSeek: .2, movePointer: false },
   { name: "thermal-image", flow: "thermal-image-model-orbit", pause: 6500, seek: .1, thumbnailSeek: 2.5, movePointer: false },
   { name: "cube-archive", flow: "cube-archive-case-return", pause: 1800, seek: 0, thumbnailSeek: 2, movePointer: false },
@@ -73,7 +74,7 @@ const captures = selectedItems.map((entry) => {
   if (!specification) throw new Error(`Add a media capture for ${entry.component.name}.`);
   return { entry, specification };
 });
-const ambient = new Set(["porsche-gt3rs", "dot-orb", "image-mosaic", "thermal-image", "halftone", "portrait-wave", "eyespice", "brick-noise", "sprite-racer", "logo-refraction", "textured-glass", "diwali-26", "root-infection", "nilkamal", "interactive-art"]);
+const ambient = new Set(["bmw-m5-competition", "porsche-gt3rs", "dot-orb", "image-mosaic", "thermal-image", "halftone", "portrait-wave", "eyespice", "brick-noise", "sprite-racer", "logo-refraction", "textured-glass", "diwali-26", "root-infection", "nilkamal", "interactive-art"]);
 for (const { entry } of captures) verifyMediaMetadata(entry);
 
 const workspace = resolve(root, process.env.MODULO_MEDIA_WORKSPACE ?? resolve(homedir(), ".webreel/modulo-component-media"));
@@ -87,7 +88,7 @@ if (!encodeOnly) {
   execFileSync("bun", ["build", "scripts/component-media-preview.tsx", "--target=browser", "--format=esm", "--production", `--outdir=${bundle}`], {
     cwd: root, stdio: "inherit",
   });
-  const [javascript, css, font, sansFont, geistFont, glassDisplayFont, glassSerifFont, glassImage, glassDepth, logoImage, portraitA, portraitB, mosaicImage, thermalModel] = await Promise.all([
+  const [javascript, css, font, sansFont, geistFont, glassDisplayFont, glassSerifFont, glassImage, glassDepth, logoImage, portraitA, portraitB, mosaicImage, thermalModel, bmwGreenModel] = await Promise.all([
     readFile(resolve(bundle, "component-media-preview.js"), "utf8"),
     readFile(resolve(bundle, "component-media-preview.css"), "utf8"),
     readFile(resolve(root, "node_modules/geist/dist/fonts/geist-mono/GeistMono-Regular.woff2")),
@@ -102,6 +103,7 @@ if (!encodeOnly) {
     readFile(resolve(root, "public/artwork/portrait-wave/michael-dam.jpg")),
     readFile(resolve(root, "public/artwork/image-mosaic.jpg")),
     readFile(resolve(root, "public/artwork/porsche-gt3rs.glb")),
+    selectedComponent?.split(",").includes("bmw-m5-competition") || !selectedComponent ? readFile(resolve(root, "public/artwork/bmw-m5-competition-green.glb")) : Buffer.alloc(0),
   ]);
   const cubeArchiveCaptureAssets = [
     ["__CUBE_ARCHIVE_INDIA_MAIN__", "india-main.avif", "image/avif"],
@@ -119,7 +121,7 @@ if (!encodeOnly) {
     token,
     value: `data:${mime};base64,${(await readFile(resolve(root, "public/artwork/cube-archive", filename))).toString("base64")}`,
   })));
-  let captureJavaScript = javascript;
+  let captureJavaScript = javascript.replaceAll("__BMW_GREEN_MODEL__", `data:model/gltf-binary;base64,${bmwGreenModel.toString("base64")}`);
   for (const { token, value } of cubeArchiveDataUrls) captureJavaScript = captureJavaScript.replaceAll(token, value);
   const captureClock = await readFile(resolve(root, "scripts/media-capture-clock.js"), "utf8");
   await writeFile(previewPath, `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Modulo component media</title><style>${css}
@@ -130,6 +132,7 @@ if (!encodeOnly) {
   @font-face{font-family:GlassSerif;src:url(data:font/woff2;base64,${glassSerifFont.toString("base64")}) format("woff2")}
   *{box-sizing:border-box}html,body,#root{margin:0;width:100%;height:100%;overflow:hidden;background:#050304;color:#c9bfc1;font-family:GeistMono,monospace}
   .media-scene{width:100%!important;height:100%!important;min-height:0!important;aspect-ratio:auto!important}
+  #root>.m5-studio{width:100%;height:100%;border-radius:0}
   .media-scene canvas{width:100%;height:100%}
   .control-media{height:100%;background:#f7f8fa;color:#20242b;font-family:Inter,sans-serif;padding:32px;display:flex;flex-direction:column}
   .control-media-stage{flex:1;display:flex;align-items:center;justify-content:center}.control-media-stage>.snap-rail{width:480px}.control-media-stage>.liquid-cluster{width:500px}

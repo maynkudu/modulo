@@ -25,6 +25,7 @@ import { StateButton, type StateButtonState } from "../src/registry/state-button
 import { DotOrb } from "../src/registry/dot-orb/DotOrb";
 import { useDownloadPreview } from "../src/components/use-download-preview";
 import { SwitchbackPage, type SwitchbackPageProps } from "../src/registry/sprite-racer/SwitchbackPage";
+import { BMWM5Competition } from "../src/registry/bmw-m5-competition/BMWM5Competition";
 import { PorscheGT3RS } from "../src/registry/porsche-gt3rs/PorscheGT3RS";
 import { ThermalImage } from "../src/registry/thermal-image/thermal-image";
 import { CubeArchivePage } from "../src/registry/cube-archive/CubeArchivePage";
@@ -291,6 +292,7 @@ function LiquidGlassCapture() {
 
 function MediaPreview() {
   const name = new URLSearchParams(location.search).get("component");
+  if (name === "bmw-m5-competition") return <BMWCapture />;
   if (name === "porsche-gt3rs") return <PorscheCapture />;
   if (name === "thermal-image") return <ThermalImageCapture />;
   if (name === "cube-archive") return <CubeArchiveCapture />;
@@ -343,6 +345,18 @@ function MediaPreview() {
     return <GardenCanvas className="media-scene" initialTime={34} timeScale={1} wind={1} onReady={markReady} />;
   }
   throw new Error("Select a component for media capture.");
+}
+
+function BMWCapture() {
+  const [phase, setPhase] = useState(0);
+  useEffect(() => {
+    function advance(event: Event) {
+      if (event instanceof CustomEvent && typeof event.detail === "number") setPhase(event.detail);
+    }
+    window.addEventListener("modulo-media-time", advance);
+    return () => window.removeEventListener("modulo-media-time", advance);
+  }, []);
+  return <BMWM5Competition controls={false} src="__BMW_GREEN_MODEL__" shot={{ angle: -37 + 17 * Math.sin(phase * Math.PI / 2), elevation: 12 }} onReady={() => markReady(true)} />;
 }
 
 function PorscheCapture() {

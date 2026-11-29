@@ -11,7 +11,7 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [{
-      source: "/artwork/porsche-gt3rs.glb",
+      source: "/artwork/:model(porsche-gt3rs|bmw-m5-competition-green|bmw-m5-competition-black).glb",
       headers: [{ key: "Access-Control-Allow-Origin", value: "*" }, { key: "Content-Type", value: "model/gltf-binary" }],
     }, {
       source: "/r/:path*",

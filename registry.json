@@ -1421,6 +1421,82 @@
       "type": "registry:component"
     },
     {
+      "name": "bmw-m5-competition",
+      "title": "BMW M5 Competition",
+      "description": "Two right-hand-drive G90 M5 sedans in Isle of Man Green and matte Black Sapphire. Configure the car, open the doors or take the driver’s seat.",
+      "dependencies": [
+        "three@^0.186.0",
+        "@types/three@^0.186.0"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/bmw-m5-competition/BMWM5Competition.tsx",
+          "type": "registry:component",
+          "target": "components/bmw-m5-competition/BMWM5Competition.tsx"
+        },
+        {
+          "path": "src/registry/bmw-m5-competition/studio.ts",
+          "type": "registry:lib",
+          "target": "components/bmw-m5-competition/studio.ts"
+        },
+        {
+          "path": "src/registry/bmw-m5-competition/studio-lights.json",
+          "type": "registry:file",
+          "target": "components/bmw-m5-competition/studio-lights.json"
+        },
+        {
+          "path": "src/registry/bmw-m5-competition/vehicle.ts",
+          "type": "registry:lib",
+          "target": "components/bmw-m5-competition/vehicle.ts"
+        },
+        {
+          "path": "src/registry/bmw-m5-competition/audio.ts",
+          "type": "registry:lib",
+          "target": "components/bmw-m5-competition/audio.ts"
+        },
+        {
+          "path": "src/registry/bmw-m5-competition/models/green.ts",
+          "type": "registry:lib",
+          "target": "components/bmw-m5-competition/models/green.ts"
+        },
+        {
+          "path": "src/registry/bmw-m5-competition/models/black.ts",
+          "type": "registry:lib",
+          "target": "components/bmw-m5-competition/models/black.ts"
+        },
+        {
+          "path": "src/registry/bmw-m5-competition/m5.css",
+          "type": "registry:file",
+          "target": "components/bmw-m5-competition/m5.css"
+        },
+        {
+          "path": "src/registry/bmw-m5-competition/README.md",
+          "type": "registry:file",
+          "target": "components/bmw-m5-competition/README.md"
+        }
+      ],
+      "meta": {
+        "media": {
+          "thumbnail": {
+            "alt": "A metallic green BMW M5 Competition turning under the studio lights.",
+            "width": 720,
+            "height": 432,
+            "type": "image/jpeg",
+            "url": "https://modulo-maynkudu.vercel.app/media/bmw-m5-competition.jpg"
+          },
+          "video": {
+            "width": 720,
+            "height": 432,
+            "type": "video/mp4",
+            "duration": 4,
+            "url": "https://modulo-maynkudu.vercel.app/media/bmw-m5-competition.mp4"
+          }
+        }
+      },
+      "type": "registry:component"
+    },
+    {
       "name": "2048",
       "title": "2048",
       "description": "2048 with grayscale tiles, animated score meters, and merge sounds.",

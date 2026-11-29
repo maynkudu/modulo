@@ -400,12 +400,34 @@ export const porscheGT3RS = {
   ],
 } satisfies RegistryItem;
 
+export const bmwM5Competition = {
+  name: "bmw-m5-competition" as const,
+  type: "registry:component",
+  title: "BMW M5 Competition",
+  description: "Two right-hand-drive G90 M5 sedans in Isle of Man Green and matte Black Sapphire. Configure the car, open the doors or take the driver’s seat.",
+  dependencies: ["three@^0.186.0", "@types/three@^0.186.0"],
+  registryDependencies: [],
+  files: [
+    ...["BMWM5Competition.tsx", "studio.ts", "studio-lights.json", "vehicle.ts", "audio.ts", "models/green.ts", "models/black.ts", "m5.css", "README.md"].map(file => ({
+      path: `src/registry/bmw-m5-competition/${file}`,
+      target: `components/bmw-m5-competition/${file}`,
+      type: file.endsWith(".tsx") ? "registry:component" as const : file.endsWith(".ts") ? "registry:lib" as const : "registry:file" as const,
+    })),
+  ],
+} satisfies RegistryItem;
+
 export const renderCatalogItems = [{
   component: porscheGT3RS,
   addedAt: "2026-11-27",
   keywords: ["render", "3D", "Porsche", "911", "992", "GT3 RS", "car", "glTF", "orbit", "studio", "configurator", "paint", "wheels"],
   seoDescription: "Configure and orbit the Porsche GT3RS in a high-contrast studio scene. Choose paint, wheel styles and finishes, switch lighting, or inspect the model from multiple views.",
   media: componentMedia({ name: porscheGT3RS.name, height: 675, duration: 4, alt: "The olive Porsche GT3RS turning under studio lights." }),
+}, {
+  component: bmwM5Competition,
+  addedAt: "2026-11-29",
+  keywords: ["BMW", "M5", "G90", "Competition", "India", "right-hand drive", "3D", "studio", "car", "GLB", "driving", "configurator"],
+  seoDescription: "Explore two India-market BMW M5 Competition models in green and black. Open the doors, change rims and spoilers, or drive from the right-hand cockpit.",
+  media: componentMedia({ name: bmwM5Competition.name, height: 720, duration: 4, alt: "A metallic green BMW M5 Competition turning under the studio lights." }),
 }] satisfies CatalogItem[];
 
 export const catalogItems = [{

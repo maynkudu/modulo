@@ -78,6 +78,7 @@ next-env.d.ts
 /src/registry/dot-orb/
 /src/registry/thermal-image/
 /src/registry/porsche-gt3rs/
+/src/registry/bmw-m5-competition/
 /src/registry/solas-tf/
 /src/registry/cube-archive/
 /src/registry/liquid-glass/
@@ -88,3 +89,5 @@ next-env.d.ts
 
 # Compiled render copied from its verified private source at sync time.
 /public/artwork/porsche-gt3rs.glb
+/public/artwork/bmw-m5-competition-green.glb
+/public/artwork/bmw-m5-competition-black.glb
