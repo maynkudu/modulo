@@ -737,6 +737,61 @@
           "publicAsset": "artwork/bmw-m5-competition-black.glb"
         }
       ]
+    },
+    {
+      "name": "proving-ground",
+      "repository": "maynkudu/modulo-proving-ground",
+      "revision": "a6b0a1939a1d3e0b5acccba99015768ca0555b1e",
+      "files": [
+        {
+          "path": "ProvingGround.tsx",
+          "sha256": "8c8f281e99cae2ac085566163ce9a452d554fd63ae72801a9d93a5a09d6011d7"
+        },
+        {
+          "path": "cars.ts",
+          "sha256": "03a6f1d5d022a7d51f18c305745e473737d6687a5fb095d7772a8fc60a5f3ad6"
+        },
+        {
+          "path": "garage.ts",
+          "sha256": "0734c89c9c28ddf70abc2aa08542ed9a979cf2137a7d438ef5c30e45ef303674"
+        },
+        {
+          "path": "vehicle.ts",
+          "sha256": "532f975e56978bbd8215304252b886759167e24a189bcf2135ed5ebf5e0dabfe"
+        },
+        {
+          "path": "track.ts",
+          "sha256": "badff0314583dc0e7ec1175fd488c69b0db63c9f8f3c8a13138fea2d76f13d34"
+        },
+        {
+          "path": "circuit.ts",
+          "sha256": "107d5321bcd1d0fb8b3fdbecf881df4b53c24b229718b2b548fff5d0606e0db0"
+        },
+        {
+          "path": "circuit-textures.ts",
+          "sha256": "70abf53cfc3da81908db60d3e997cdb921c63412f447d2c3896eacd5dd544a82"
+        },
+        {
+          "path": "game.ts",
+          "sha256": "6d8dcef3989618c6dd5e393fd773a46f81e49b6135bdc1c5f33f6e430e77a51d"
+        },
+        {
+          "path": "audio.ts",
+          "sha256": "2d840ce8ff3a4ca9b69f70e876a513272fe06c4532132d418f80ec475bebe078"
+        },
+        {
+          "path": "game.css",
+          "sha256": "d4750746e0539d95824cb8fb7440f63b38f024710d4d9517875605ef03af4d6b"
+        },
+        {
+          "path": "README.md",
+          "sha256": "7170075ed5ea4096c1ff13346c22ea5f6e28986ab900762559d944fe31677e0e"
+        },
+        {
+          "path": "page.tsx",
+          "sha256": "be5ddd49840662b2e217d1312f7a1c60d9e2836e6c87f474f3d7d6cc621b227b"
+        }
+      ]
     }
   ]
 }

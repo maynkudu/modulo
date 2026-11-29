@@ -26,6 +26,7 @@ import { DotOrb } from "../src/registry/dot-orb/DotOrb";
 import { useDownloadPreview } from "../src/components/use-download-preview";
 import { SwitchbackPage, type SwitchbackPageProps } from "../src/registry/sprite-racer/SwitchbackPage";
 import { BMWM5Competition } from "../src/registry/bmw-m5-competition/BMWM5Competition";
+import { ProvingGround } from "../src/registry/proving-ground/ProvingGround";
 import { PorscheGT3RS } from "../src/registry/porsche-gt3rs/PorscheGT3RS";
 import { ThermalImage } from "../src/registry/thermal-image/thermal-image";
 import { CubeArchivePage } from "../src/registry/cube-archive/CubeArchivePage";
@@ -290,8 +291,24 @@ function LiquidGlassCapture() {
   </section>;
 }
 
+const trackCaptureCars = [{id:"bmw-m5-competition",title:"BMW M5 Competition",src:"__PROVING_GROUND_MODEL__",rig:"g90" as const}];
+function TrackCapture(){
+  useEffect(()=>{
+    let started=false;
+    function drive(event:Event){
+      if(!(event instanceof CustomEvent))return;
+      if(!started){document.querySelector<HTMLButtonElement>(".pg-go")?.click();started=true;}
+      window.dispatchEvent(new KeyboardEvent("keydown",{key:"w",bubbles:true}));
+    }
+    window.addEventListener("modulo-media-time",drive);
+    return ()=>window.removeEventListener("modulo-media-time",drive);
+  },[]);
+  return <ProvingGround cars={trackCaptureCars} onReady={()=>markReady(true)}/>;
+}
+
 function MediaPreview() {
   const name = new URLSearchParams(location.search).get("component");
+  if (name === "proving-ground") return <TrackCapture />;
   if (name === "bmw-m5-competition") return <BMWCapture />;
   if (name === "porsche-gt3rs") return <PorscheCapture />;
   if (name === "thermal-image") return <ThermalImageCapture />;

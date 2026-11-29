@@ -1,6 +1,6 @@
 import type { RegistryItem } from "shadcn/schema";
-import { cubeArchive, spriteRacer } from "./page-catalog";
-export { cubeArchive, spriteRacer } from "./page-catalog";
+import { cubeArchive, spriteRacer, provingGround } from "./page-catalog";
+export { cubeArchive, spriteRacer, provingGround } from "./page-catalog";
 
 export const interactiveArt = {
   name: "interactive-art" as const,
@@ -367,6 +367,7 @@ export type CatalogItem = {
   keywords: string[];
   seoDescription: string;
   media: ComponentMedia;
+  drivable?: {rig: "g90" | "gt3rs"; src: string};
 };
 
 export const dotOrb = {
@@ -418,12 +419,14 @@ export const bmwM5Competition = {
 
 export const renderCatalogItems = [{
   component: porscheGT3RS,
+  drivable: { rig: "gt3rs", src: "/artwork/porsche-gt3rs.glb" },
   addedAt: "2026-11-27",
   keywords: ["render", "3D", "Porsche", "911", "992", "GT3 RS", "car", "glTF", "orbit", "studio", "configurator", "paint", "wheels"],
   seoDescription: "Configure and orbit the Porsche GT3RS in a high-contrast studio scene. Choose paint, wheel styles and finishes, switch lighting, or inspect the model from multiple views.",
   media: componentMedia({ name: porscheGT3RS.name, height: 675, duration: 4, alt: "The olive Porsche GT3RS turning under studio lights." }),
 }, {
   component: bmwM5Competition,
+  drivable: { rig: "g90", src: "/artwork/bmw-m5-competition-black.glb" },
   addedAt: "2026-11-29",
   keywords: ["BMW", "M5", "G90", "Competition", "India", "right-hand drive", "3D", "studio", "car", "GLB", "driving", "configurator"],
   seoDescription: "Explore two India-market BMW M5 Competition models in green and black. Open the doors, change rims and spoilers, or drive from the right-hand cockpit.",
@@ -558,6 +561,12 @@ export const pageCatalogItems = [{
   keywords: ["page", "game", "racing", "drift", "delivery", "sprite", "stack", "layered", "canvas", "audio"],
   seoDescription: "Play Switchback, a layered pixel driving game with six original vehicles, five circuits, a drift yard, engine audio and an exploded-world inspector. Install the complete React page with an active Modulo key.",
   media: componentMedia({ name: spriteRacer.name, alt: "A pixel car driving on a raised road through a layered forest world.", height: 800, duration: 6 }),
+}, {
+  component: provingGround,
+  addedAt: "2026-11-29",
+  keywords: ["game", "race track", "3D", "driving", "BMW", "Porsche", "laps", "circuit"],
+  seoDescription: "Drive the cars from Modulo Renders on a 3D test circuit. Race the clock with a chase camera, axle steering and automatic gears.",
+  media: componentMedia({name:provingGround.name, height:720, duration:4, alt:"The matte black BMW M5 accelerating down the Proving Ground start straight."}),
 }, {
   component: cubeArchive,
   addedAt: "2026-11-28",

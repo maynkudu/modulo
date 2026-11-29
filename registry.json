@@ -1730,6 +1730,97 @@
       "type": "registry:block"
     },
     {
+      "name": "proving-ground",
+      "title": "Proving Ground",
+      "description": "Import a Modulo render and drive a timed lap on a 3D test circuit.",
+      "dependencies": [
+        "three@^0.186.0",
+        "@types/three@^0.186.0"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/proving-ground/ProvingGround.tsx",
+          "type": "registry:component",
+          "target": "components/proving-ground/ProvingGround.tsx"
+        },
+        {
+          "path": "src/registry/proving-ground/cars.ts",
+          "type": "registry:lib",
+          "target": "components/proving-ground/cars.ts"
+        },
+        {
+          "path": "src/registry/proving-ground/garage.ts",
+          "type": "registry:lib",
+          "target": "components/proving-ground/garage.ts"
+        },
+        {
+          "path": "src/registry/proving-ground/vehicle.ts",
+          "type": "registry:lib",
+          "target": "components/proving-ground/vehicle.ts"
+        },
+        {
+          "path": "src/registry/proving-ground/track.ts",
+          "type": "registry:lib",
+          "target": "components/proving-ground/track.ts"
+        },
+        {
+          "path": "src/registry/proving-ground/circuit.ts",
+          "type": "registry:lib",
+          "target": "components/proving-ground/circuit.ts"
+        },
+        {
+          "path": "src/registry/proving-ground/circuit-textures.ts",
+          "type": "registry:lib",
+          "target": "components/proving-ground/circuit-textures.ts"
+        },
+        {
+          "path": "src/registry/proving-ground/game.ts",
+          "type": "registry:lib",
+          "target": "components/proving-ground/game.ts"
+        },
+        {
+          "path": "src/registry/proving-ground/audio.ts",
+          "type": "registry:lib",
+          "target": "components/proving-ground/audio.ts"
+        },
+        {
+          "path": "src/registry/proving-ground/game.css",
+          "type": "registry:file",
+          "target": "components/proving-ground/game.css"
+        },
+        {
+          "path": "src/registry/proving-ground/README.md",
+          "type": "registry:file",
+          "target": "components/proving-ground/README.md"
+        },
+        {
+          "path": "src/registry/proving-ground/page.tsx",
+          "type": "registry:page",
+          "target": "app/proving-ground/page.tsx"
+        }
+      ],
+      "meta": {
+        "media": {
+          "thumbnail": {
+            "alt": "The matte black BMW M5 accelerating down the Proving Ground start straight.",
+            "width": 720,
+            "height": 432,
+            "type": "image/jpeg",
+            "url": "https://modulo-maynkudu.vercel.app/media/proving-ground.jpg"
+          },
+          "video": {
+            "width": 720,
+            "height": 432,
+            "type": "video/mp4",
+            "duration": 4,
+            "url": "https://modulo-maynkudu.vercel.app/media/proving-ground.mp4"
+          }
+        }
+      },
+      "type": "registry:block"
+    },
+    {
       "name": "cube-archive",
       "title": "Cube Archive",
       "description": "A portfolio page where projects turn through a cube selector and open into full-width case views.",
