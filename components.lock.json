@@ -741,7 +741,7 @@
     {
       "name": "proving-ground",
       "repository": "maynkudu/modulo-proving-ground",
-      "revision": "c1fcce03123e64ed8a8416a845ae937287f5130a",
+      "revision": "5cec31ead4ac903fcf756e63e6e185c2e7b7d1cc",
       "files": [
         {
           "path": "ProvingGround.tsx",
@@ -757,7 +757,7 @@
         },
         {
           "path": "vehicle.ts",
-          "sha256": "1505200fed2f00e3cb44c90b5d91e1d819611a701507325ed08b49dede923445"
+          "sha256": "b932b2f5a06e13bdcc4c5220b408d8077109c7c93f66e99cb9d709c2946c63f4"
         },
         {
           "path": "track.ts",
