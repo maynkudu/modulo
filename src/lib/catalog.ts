@@ -421,7 +421,7 @@ export const nissanGTRR35 = {
   name: "nissan-gtr-r35" as const,
   type: "registry:component",
   title: "Building a Car",
-  description: "A GT-R R35 mechanical build in layers, from the underbody and running gear to the transaxle and exhaust.",
+  description: "A 2020 GT-R R35 NISMO mechanical build, with its underbody, unibody structure, steering rack and rear multi-link suspension.",
   dependencies: ["three@^0.186.0", "@types/three@^0.186.0"],
   registryDependencies: [],
   files: [
@@ -447,8 +447,8 @@ export const renderCatalogItems = [{
   component: nissanGTRR35,
   addedAt: "2026-11-29",
   keywords: ["render", "3D", "Nissan", "GT-R", "R35", "NISMO", "2020", "car", "glTF", "underbody", "axles", "GR6", "exhaust", "suspension", "steering", "wheels"],
-  seoDescription: "Inspect a reconstructed 2020 Nissan GT-R R35 NISMO mechanical assembly layer by layer. Orbit the underbody, wheels, axles, GR6 transaxle and front suspension, then hide layers to inspect each assembly.",
-  media: componentMedia({ name: nissanGTRR35.name, height: 675, duration: 5, alt: "The mechanical-only GT-R R35 assembly with underbody, wheels, driveline and front suspension." }),
+  seoDescription: "Inspect a reconstructed 2020 Nissan GT-R R35 NISMO mechanical assembly layer by layer. Orbit the underbody, unibody, wheels, axles, GR6 transaxle and front and rear suspension, then steer and rotate the wheels.",
+  media: componentMedia({ name: nissanGTRR35.name, height: 675, duration: 5, alt: "Mechanical-only GT-R R35 assembly with the unibody, rear suspension, front steering and wheels." }),
 }] satisfies CatalogItem[];
 
 export const catalogItems = [{

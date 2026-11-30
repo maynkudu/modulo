@@ -19,12 +19,22 @@ const views = [
 
 const layerControls = [
   { layer: "base", label: "Base structure" },
+  { layer: "chassis", label: "Unibody structure" },
   { layer: "wheels", label: "Wheels and brakes" },
   { layer: "drivetrain", label: "Drivetrain and exhaust" },
   { layer: "suspension", label: "Front suspension" },
+  { layer: "rearSuspension", label: "Rear suspension" },
   { layer: "covers", label: "Aero covers" },
 ] satisfies readonly { layer: NismoLayer; label: string }[];
-const initialLayers: Record<NismoLayer, boolean> = { base: true, wheels: true, drivetrain: true, suspension: true, covers: false };
+const initialLayers: Record<NismoLayer, boolean> = {
+  base: true,
+  chassis: true,
+  wheels: true,
+  drivetrain: true,
+  suspension: true,
+  rearSuspension: true,
+  covers: false,
+};
 
 type SceneStatus = { kind: "loading" } | { kind: "ready" } | { kind: "error"; message: string };
 

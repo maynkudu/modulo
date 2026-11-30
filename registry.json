@@ -1499,7 +1499,7 @@
     {
       "name": "nissan-gtr-r35",
       "title": "Building a Car",
-      "description": "A GT-R R35 mechanical build in layers, from the underbody and running gear to the transaxle and exhaust.",
+      "description": "A 2020 GT-R R35 NISMO mechanical build, with its underbody, unibody structure, steering rack and rear multi-link suspension.",
       "dependencies": [
         "three@^0.186.0",
         "@types/three@^0.186.0"
@@ -1515,7 +1515,7 @@
       "meta": {
         "media": {
           "thumbnail": {
-            "alt": "The mechanical-only GT-R R35 assembly with underbody, wheels, driveline and front suspension.",
+            "alt": "Mechanical-only GT-R R35 assembly with the unibody, rear suspension, front steering and wheels.",
             "width": 720,
             "height": 406,
             "type": "image/jpeg",
