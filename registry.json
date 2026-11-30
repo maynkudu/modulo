@@ -1533,6 +1533,79 @@
       "type": "registry:component"
     },
     {
+      "name": "circe",
+      "title": "Circe",
+      "description": "A layered Canvas reconstruction of santeewx's Circe edit, with red wine, a dripping moon, chains and hanging type.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/circe/Circe.tsx",
+          "type": "registry:component",
+          "target": "components/circe/Circe.tsx"
+        },
+        {
+          "path": "src/registry/circe/circe-engine.js",
+          "type": "registry:file",
+          "target": "components/circe/circe-engine.js"
+        },
+        {
+          "path": "src/registry/circe/circe-engine.d.ts",
+          "type": "registry:file",
+          "target": "components/circe/circe-engine.d.ts"
+        },
+        {
+          "path": "src/registry/circe/scenes.js",
+          "type": "registry:file",
+          "target": "components/circe/scenes.js"
+        },
+        {
+          "path": "src/registry/circe/resources.js",
+          "type": "registry:file",
+          "target": "components/circe/resources.js"
+        },
+        {
+          "path": "src/registry/circe/music.js",
+          "type": "registry:file",
+          "target": "components/circe/music.js"
+        },
+        {
+          "path": "src/registry/circe/circe.css",
+          "type": "registry:file",
+          "target": "components/circe/circe.css"
+        },
+        {
+          "path": "src/registry/circe/FONT-LICENSES.txt",
+          "type": "registry:file",
+          "target": "components/circe/FONT-LICENSES.txt"
+        },
+        {
+          "path": "src/registry/circe/CREDITS.md",
+          "type": "registry:file",
+          "target": "components/circe/CREDITS.md"
+        }
+      ],
+      "meta": {
+        "media": {
+          "thumbnail": {
+            "alt": "A red eye expanding into a glowing pink moon in the Circe Canvas reconstruction.",
+            "width": 720,
+            "height": 720,
+            "type": "image/jpeg",
+            "url": "https://modulo-maynkudu.vercel.app/media/circe.jpg"
+          },
+          "video": {
+            "width": 720,
+            "height": 720,
+            "type": "video/mp4",
+            "duration": 4.75,
+            "url": "https://modulo-maynkudu.vercel.app/media/circe.mp4"
+          }
+        }
+      },
+      "type": "registry:component"
+    },
+    {
       "name": "2048",
       "title": "2048",
       "description": "2048 with grayscale tiles, animated score meters, and merge sounds.",

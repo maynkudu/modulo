@@ -1,6 +1,49 @@
 {
   "components": [
     {
+      "name": "circe",
+      "repository": "maynkudu/modulo-circe",
+      "revision": "6f0cc9642f967e5cbf4732dbe4042242b88f735f",
+      "files": [
+        {
+          "path": "Circe.tsx",
+          "sha256": "2bc523932045cdcb55d2a4d94dddf8a40a65d463f728a0f129fb31880e41ccf7"
+        },
+        {
+          "path": "circe-engine.js",
+          "sha256": "48a351a38d6001eb83ad2e2674e2a2effa453da8595ee800d997db221db6641e"
+        },
+        {
+          "path": "circe-engine.d.ts",
+          "sha256": "56ecc0b0c1bc2e7d718bab508fc8394d3d08339101b525bf8fe39857d2a2627a"
+        },
+        {
+          "path": "scenes.js",
+          "sha256": "870b7b1cd54ac01e65a27ad268897c1de430d833941eca4c4729a5e9e9aff2e0"
+        },
+        {
+          "path": "resources.js",
+          "sha256": "1a73ff5d9e089774e6a7e4be07dc731df5e2280cebede0f238e4f934cfdf3c08"
+        },
+        {
+          "path": "music.js",
+          "sha256": "5018f60cbb0f1567dd10e3ce29b193d3817535abaeb00478294bdde71b70bad2"
+        },
+        {
+          "path": "circe.css",
+          "sha256": "f2d812647852b761ffb56e81b4027078a9e530b0a0eae083d3fae7d5b52f26b2"
+        },
+        {
+          "path": "FONT-LICENSES.txt",
+          "sha256": "6ed675dfc5d552368c2062a467c7e060c9d7f63705bfbb1e0274c17771e73684"
+        },
+        {
+          "path": "CREDITS.md",
+          "sha256": "8e654d8e25351138730aa2625323a00c63662911202fbba3d213dc59758d4d35"
+        }
+      ]
+    },
+    {
       "name": "dot-orb",
       "repository": "maynkudu/modulo-dot-orb",
       "revision": "a9ca0274b1d6a8f4549b4f5c7ec9c03e4806bc31",

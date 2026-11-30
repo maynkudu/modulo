@@ -34,6 +34,7 @@ import { CubeArchivePage } from "../src/registry/cube-archive/CubeArchivePage";
 import { cubeArchiveProjects } from "../src/lib/cube-archive-projects";
 import { LiquidGlass } from "../src/registry/liquid-glass/liquid-glass";
 import { LiquidInput } from "../src/registry/liquid-input/LiquidInput";
+import { Circe } from "../src/registry/circe/Circe";
 
 const cubeArchiveCaptureSources = new Map([
   ["india-main.avif", "__CUBE_ARCHIVE_INDIA_MAIN__"],
@@ -309,6 +310,7 @@ function TrackCapture(){
 
 function MediaPreview() {
   const name = new URLSearchParams(location.search).get("component");
+  if (name === "circe") return <Circe capture startAt={3} onReady={() => markReady(true)} />;
   if (name === "proving-ground") return <TrackCapture />;
   if (name === "bmw-m5-competition") return <BMWCapture />;
   if (name === "porsche-gt3rs") return <PorscheCapture />;

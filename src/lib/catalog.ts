@@ -1,6 +1,8 @@
 import type { RegistryItem } from "shadcn/schema";
 import { cubeArchive, spriteRacer, provingGround } from "./page-catalog";
+import { motionCatalogItems } from "./motion-catalog";
 export { cubeArchive, spriteRacer, provingGround } from "./page-catalog";
+export { circe, motionCatalogItems } from "./motion-catalog";
 
 export const interactiveArt = {
   name: "interactive-art" as const,
@@ -367,6 +369,7 @@ export type CatalogItem = {
   keywords: string[];
   seoDescription: string;
   media: ComponentMedia;
+  attribution?: { name: string; url: string; source: string };
   drivable?: {rig: "g90" | "gt3rs"; src: string};
 };
 
@@ -712,7 +715,7 @@ export const shaderCatalogItems = [{
 }] satisfies CatalogItem[];
 
 export const brickNoise = shaderCatalogItems[0].component;
-export const previewCatalogItems = [...catalogItems, ...shaderCatalogItems, ...renderCatalogItems];
+export const previewCatalogItems = [...catalogItems, ...shaderCatalogItems, ...renderCatalogItems, ...motionCatalogItems];
 export const allCatalogItems = [...previewCatalogItems, ...pageCatalogItems];
 
 /** Derives a public URL slug from the display name, keeping source identifiers stable. */
@@ -730,6 +733,7 @@ export function getPreviewPath(name: string) {
 export function getCatalogPath(name: string) {
   const category = pageCatalogItems.some(item => item.component.name === name) ? "/pages"
     : shaderCatalogItems.some(item => item.component.name === name) ? "/shaders"
-    : renderCatalogItems.some(item => item.component.name === name) ? "/renders" : "/components";
+    : renderCatalogItems.some(item => item.component.name === name) ? "/renders"
+    : motionCatalogItems.some(item => item.component.name === name) ? "/motion" : "/components";
   return `${category}/${getCatalogSlug(name)}`;
 }
