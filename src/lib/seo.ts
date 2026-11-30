@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { RegistryItem } from "shadcn/schema";
-import { allCatalogItems, catalogItems, pageCatalogItems, shaderCatalogItems, renderCatalogItems, getCatalogPath, type CatalogItem, type ComponentMedia } from "./catalog";
+import { allCatalogItems, catalogItems, pageCatalogItems, shaderCatalogItems, renderCatalogItems, motionCatalogItems, getCatalogPath, type CatalogItem, type ComponentMedia } from "./catalog";
 import { absoluteUrl, siteUrl } from "./site";
 
 export const sitePages = {
@@ -41,6 +41,10 @@ export const sitePages = {
   renders: {
     path: "/renders", title: "Renders",
     description: "3D models and rendered work by maynkudu. Inspect the Porsche 911 GT3 RS from every angle.",
+  },
+  motion: {
+    path: "/motion", title: "Motion",
+    description: "Films and animated studies rendered live in the browser, with original creator credits.",
   },
   shaders: {
     path: "/shaders",
@@ -164,7 +168,7 @@ export const siteStructuredData = {
 };
 
 function componentSource(entry: CatalogItem) {
-  const { component, addedAt, media } = entry;
+  const { component, addedAt, media, attribution } = entry;
   const url = absoluteUrl(getCatalogPath(component.name));
   return {
     "@type": "CreativeWork",
@@ -174,13 +178,14 @@ function componentSource(entry: CatalogItem) {
     url,
     image: absoluteUrl(media.thumbnail.src),
     datePublished: addedAt,
-    author: { "@id": author["@id"] },
+    author: attribution ? { "@type": "Person", name: attribution.name, url: attribution.url } : { "@id": author["@id"] },
+    ...(attribution && { isBasedOn: attribution.source, creator: { "@id": author["@id"] } }),
   };
 }
 
-export function getCollectionStructuredData(page: "home" | "components" | "pages" | "shaders" | "renders") {
+export function getCollectionStructuredData(page: "home" | "components" | "pages" | "shaders" | "renders" | "motion") {
   const { title, description, path } = sitePages[page];
-  const entries = page === "home" ? allCatalogItems : page === "pages" ? pageCatalogItems : page === "shaders" ? shaderCatalogItems : page === "renders" ? renderCatalogItems : catalogItems;
+  const entries = page === "home" ? allCatalogItems : page === "pages" ? pageCatalogItems : page === "shaders" ? shaderCatalogItems : page === "renders" ? renderCatalogItems : page === "motion" ? motionCatalogItems : catalogItems;
   return {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
@@ -209,6 +214,7 @@ export function getComponentStructuredData(component: RegistryItem) {
     pages: "Pages",
     renders: "Renders",
     shaders: "Shaders",
+    motion: "Motion",
   }[categoryPath] ?? "Components";
   return {
     "@context": "https://schema.org",

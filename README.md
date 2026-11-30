@@ -1,6 +1,6 @@
 # Modulo
 
-A library of interactive pages, components, and shaders by maynkudu, inspired by Compronents' preview, documentation, and source installation model.
+A library of interactive pages, components, shaders and motion studies by maynkudu, inspired by Compronents' preview, documentation, and source installation model.
 
 Compronents' verified implementation stores its source in a public monorepo and gates website downloads. Modulo stores its original component files in separate private repositories.
 
@@ -27,6 +27,7 @@ bun run build
 - `src/app/(site)/page.tsx` shows project thumbnails at `/`, with looping MP4 previews on hover and keyboard focus.
 - `src/app/(site)/components/page.tsx` lists Components with keyword and date filters through `CatalogIndex`.
 - `src/app/(site)/pages/page.tsx` and `src/app/(site)/shaders/page.tsx` show Pages and Shaders through `ComponentLibrary`.
+- `src/app/(site)/motion/page.tsx` lists Motion through `CatalogIndex`. Circe at `/motion/circe` draws the complete animation live, with optional synchronized music and original creator credits.
 - `src/components/work-collection-layout.tsx` supplies the shared category navigation. `src/app/(site)/layout.tsx` supplies the site header, footer, fonts, and theme.
 - `src/app/(site)/components/interactive-art/page.tsx` contains the garden preview and controls.
 - `src/registry/interactive-art/` contains fetched source from its private component repository, including six installable garden files.
@@ -38,6 +39,7 @@ bun run build
 - `public/media/` contains each component's JPG thumbnail and silent MP4 loop.
 - `src/app/(site)/registry/page.tsx` documents authenticated installation through `@modulo`.
 - `components.lock.json` pins private component repositories and source checksums. `scripts/sync-components.ts` fetches their files into ignored local directories.
+- `src/lib/motion-catalog.ts` defines Motion entries. Circe's implementation is pinned from the private `maynkudu/modulo-circe` repository and stays out of the public source tree.
 - `scripts/build-registry.ts` generates source manifests under ignored `.private-registry/`. Authenticated `/r/<name>.json` routes serve them. The root `registry.json` contains metadata and file paths only.
 - `/mint` creates and revokes source keys. `src/lib/access.ts` verifies passphrases and sessions, and `src/lib/mint-store.ts` persists key hashes and revocation state.
 - `src/components/interface-sounds.tsx` and `src/lib/interface-sounds.ts` handle soft interaction sounds and the saved sound preference.
