@@ -1510,6 +1510,11 @@
           "path": "src/registry/nissan-gtr-r35/nismo-scene.ts",
           "type": "registry:lib",
           "target": "components/nissan-gtr-r35/nismo-scene.ts"
+        },
+        {
+          "path": "src/registry/nissan-gtr-r35/nismo-input.ts",
+          "type": "registry:lib",
+          "target": "components/nissan-gtr-r35/nismo-input.ts"
         }
       ],
       "meta": {

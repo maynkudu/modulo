@@ -5,6 +5,7 @@ import {
   createNismoScene,
   type NismoView,
   type NismoLayer,
+  type NismoInputState,
 } from "@/registry/nissan-gtr-r35/nismo-scene";
 import { DemoPanel, DemoRange, DemoSelect, DemoToggle } from "./demo-controls";
 import styles from "./nissan-gtr-r35-demo.module.css";
@@ -49,6 +50,8 @@ export function NissanGTRR35Demo() {
   const [rolling, setRolling] = useState(false);
   const [speed, setSpeed] = useState(1);
   const [steering, setSteering] = useState(0);
+  const [inputState, setInputState] = useState<NismoInputState>({ kind: "idle" });
+  const drive = inputState.kind === "captured" ? inputState : null;
 
   useEffect(() => {
     const element = container.current;
@@ -60,6 +63,7 @@ export function NissanGTRR35Demo() {
         assetUrl: "/artwork/nissan-gtr-r35.glb",
         onReady: () => { if (active) setStatus({ kind: "ready" }); },
         onError: (error) => { if (active) setStatus({ kind: "error", message: error.message }); },
+        onControlsChange: (state) => { if (active) setInputState(state); },
       });
     }).catch((cause: unknown) => {
       if (!active) return;
@@ -81,6 +85,7 @@ export function NissanGTRR35Demo() {
     for (const { layer } of layerControls) scene.current?.setLayer(layer, layers[layer]);
   }, [layers]);
   function reset() {
+    scene.current?.releaseControls();
     setView("assembly");
     setLayers(initialLayers);
     setRolling(false);
@@ -89,11 +94,16 @@ export function NissanGTRR35Demo() {
     scene.current?.setView("assembly");
   }
 
-  return <div className={styles.demo} data-nismo-state={status.kind}>
+  return <div className={styles.demo} data-nismo-state={status.kind} data-nismo-input={inputState.kind}>
     <div className={styles.scene} aria-busy={status.kind === "loading"}>
       <div ref={container} className={styles.stage} />
       {status.kind !== "ready" && <p className={styles.status} role="status">
         {status.kind === "loading" ? "Loading Building a Car" : `The model could not load. ${status.message}`}
+      </p>}
+      {status.kind === "ready" && <p className={styles.inputHint} role="status" data-active={inputState.kind !== "idle"}>
+        {inputState.kind === "error" ? inputState.message : drive
+          ? "Mouse captured. W/S accelerate or reverse. A/D steer. Esc releases the mouse."
+          : "Click to control the car. Use W/S for wheel speed, A/D to steer, and the mouse to look. Esc releases the mouse."}
       </p>}
     </div>
     <DemoPanel
@@ -102,12 +112,12 @@ export function NissanGTRR35Demo() {
       replayDisabled={status.kind !== "ready"}
       menu={[{ kind: "action", label: "Reset camera", onClick: () => scene.current?.setView(view) }]}
     >
-      <fieldset className={styles.fields} disabled={status.kind !== "ready"} aria-label="Building a Car controls">
+      <fieldset className={styles.fields} disabled={status.kind !== "ready" || drive !== null} aria-label="Building a Car controls">
         <DemoSelect label="Camera" value={view} options={views} onValueChange={setView} />
-        <DemoRange label="Steering" value={steering} min={-1} max={1} step={0.01} onValueChange={setSteering}
+        <DemoRange label="Steering" value={drive?.steering ?? steering} min={-1} max={1} step={0.01} onValueChange={setSteering}
           format={value => value < -0.01 ? "Right" : value > 0.01 ? "Left" : "Center"} />
-        <DemoToggle label="Rotate wheels" checked={rolling} onCheckedChange={setRolling} />
-        <DemoRange label="Speed" value={speed} min={-2} max={2} step={0.1} onValueChange={setSpeed}
+        <DemoToggle label="Rotate wheels" checked={drive ? drive.speed !== 0 : rolling} onCheckedChange={setRolling} />
+        <DemoRange label="Speed" value={drive?.speed ?? speed} min={-2} max={2} step={0.1} onValueChange={setSpeed}
           format={value => `${value.toFixed(1)} m/s`} />
         {layerControls.map(({ layer, label }) => <DemoToggle
           key={layer} label={label} checked={layers[layer]}
