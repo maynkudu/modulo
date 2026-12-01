@@ -1,5 +1,5 @@
 .header{position:relative;z-index:20;display:grid;grid-template-columns:1fr auto;align-items:center;gap:24px;width:var(--site-width);min-height:100px;margin-inline:auto;color:var(--butter);font-family:var(--site-body-font)}
-.brand{justify-self:start;display:flex;align-items:center;width:120px;min-height:48px;text-decoration:none}
+.brand{justify-self:start;display:flex;align-items:center;width:284px;min-height:48px;text-decoration:none}
 .logo{width:100%;height:auto}
 .navigation{display:flex;align-items:center;justify-self:end;gap:25px;font-size:14px}
 .navigation a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
@@ -7,5 +7,5 @@
 .header :is(a,button):focus-visible{outline:3px solid var(--focus);outline-offset:4px}
 .navigation{font-weight:600}
 @media(max-width:1050px){.navigation{gap:18px}.collection{font-size:13px}}
-@media(max-width:800px){.header{min-height:90px;gap:16px}.brand{width:108px}.navigation .collection{display:none}.navigation{gap:0}.navigation .access{padding:12px 16px;font-size:13px}}
-@media(max-width:540px){.header{grid-template-columns:minmax(0,1fr) auto;gap:8px}.brand{width:100px;max-width:100%}.navigation .access{padding-inline:10px;white-space:nowrap}}
+@media(max-width:800px){.header{min-height:90px;gap:16px}.brand{width:250px}.navigation .collection{display:none}.navigation{gap:0}.navigation .access{padding:12px 16px;font-size:13px}}
+@media(max-width:540px){.header{grid-template-columns:minmax(0,1fr) auto;gap:8px}.brand{width:clamp(180px,59vw,230px);max-width:100%}.navigation .access{padding-inline:10px;white-space:nowrap}}
