@@ -685,10 +685,10 @@
     {
       "name": "nissan-gtr-r35",
       "repository": "maynkudu/modulo-nissan-gtr-r35",
-      "revision": "2899c9becbc7cd9536fd06d343474fe59f7d6e43",
+      "revision": "ebdf0a96080243a25f2689ec01be378f3d589b78",
       "files": [
-        { "path": "nismo-scene.ts", "sha256": "d4f3cacf6565146f1d53e7fd23e9b59fbbf9bc2bf54d0ded7502d97aabea1461" },
-        { "path": "web/nissan-gtr-r35.glb", "sha256": "57a846cbd39a8aa1d8a43087bc6b759e5f1901f08c46ceed45faffac748bf46b", "publicAsset": "artwork/nissan-gtr-r35.glb" }
+        { "path": "nismo-scene.ts", "sha256": "4acc76e4967355aec33b882d7a0001b13ae78aee7cb30cc8b922204c88d0f45a" },
+        { "path": "web/nissan-gtr-r35.glb", "sha256": "58c8c9c69c6a7d74a5bf4173a63e696175b565fd8074a6c942ddf1d26ecd8ca9", "publicAsset": "artwork/nissan-gtr-r35.glb" }
       ]
     },
     {

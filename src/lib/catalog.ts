@@ -424,7 +424,7 @@ export const nissanGTRR35 = {
   name: "nissan-gtr-r35" as const,
   type: "registry:component",
   title: "Building a Car",
-  description: "A 2020 GT-R R35 NISMO mechanical build, with its underbody, unibody structure, steering rack and rear multi-link suspension.",
+  description: "A 2020 GT-R R35 NISMO mechanical build, with its underbody, VR38DETT engine, steering rack and rear multi-link suspension.",
   dependencies: ["three@^0.186.0", "@types/three@^0.186.0"],
   registryDependencies: [],
   files: [
@@ -450,7 +450,7 @@ export const renderCatalogItems = [{
   component: nissanGTRR35,
   addedAt: "2026-11-29",
   keywords: ["render", "3D", "Nissan", "GT-R", "R35", "NISMO", "2020", "car", "glTF", "underbody", "axles", "GR6", "exhaust", "suspension", "steering", "wheels"],
-  seoDescription: "Inspect a reconstructed 2020 Nissan GT-R R35 NISMO mechanical assembly layer by layer. Orbit the underbody, unibody, wheels, axles, GR6 transaxle and front and rear suspension, then steer and rotate the wheels.",
+  seoDescription: "Inspect a reconstructed 2020 Nissan GT-R R35 NISMO mechanical assembly layer by layer. Orbit the underbody, VR38DETT engine, wheels, axles, GR6 transaxle and front and rear suspension, then steer and rotate the wheels.",
   media: componentMedia({ name: nissanGTRR35.name, height: 675, duration: 5, alt: "Mechanical-only GT-R R35 assembly with the unibody, rear suspension, front steering and wheels." }),
 }] satisfies CatalogItem[];
 

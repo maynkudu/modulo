@@ -1499,7 +1499,7 @@
     {
       "name": "nissan-gtr-r35",
       "title": "Building a Car",
-      "description": "A 2020 GT-R R35 NISMO mechanical build, with its underbody, unibody structure, steering rack and rear multi-link suspension.",
+      "description": "A 2020 GT-R R35 NISMO mechanical build, with its underbody, VR38DETT engine, steering rack and rear multi-link suspension.",
       "dependencies": [
         "three@^0.186.0",
         "@types/three@^0.186.0"
