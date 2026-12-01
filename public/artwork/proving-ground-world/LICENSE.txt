@@ -1,0 +1,10 @@
+World material attribution
+
+The JPEG texture maps in this directory are Poly Haven assets licensed under CC0 1.0 Universal. They may be used and redistributed, including commercially, without attribution. Attribution is retained here as provenance.
+
+Asset license: https://polyhaven.com/license
+CC0 legal code: https://creativecommons.org/publicdomain/zero/1.0/
+
+Asset titles, creators and source pages are listed in ATTRIBUTION.md.
+
+This license notice concerns the third-party texture maps. It does not change the license of the original world implementation or other original game files.

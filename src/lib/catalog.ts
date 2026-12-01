@@ -606,8 +606,8 @@ export const pageCatalogItems = [{
 }, {
   component: provingGround,
   addedAt: "2026-11-29",
-  keywords: ["game", "race track", "3D", "driving", "BMW", "Porsche", "laps", "circuit"],
-  seoDescription: "Race the BMW M5 or Porsche GT3 RS on Breakwater, a coastal time trial with banked turns, two bridges and an optional launch ramp.",
+  keywords: ["game", "open world", "free roam", "3D", "driving", "BMW", "Porsche", "drift", "city", "damage", "GPS", "circuit"],
+  seoDescription: "Drive the BMW M5 or Porsche GT3 RS through a coastal city with distinct districts, persistent drifting, vehicle damage, GPS navigation and the original Breakwater circuit.",
   media: componentMedia({name:provingGround.name, height:720, duration:4, alt:"The matte black BMW M5 accelerating toward Breakwater’s red arch bridge."}),
 }, {
   component: cubeArchive,

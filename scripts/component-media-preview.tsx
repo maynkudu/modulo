@@ -36,6 +36,7 @@ import { LiquidGlass } from "../src/registry/liquid-glass/liquid-glass";
 import { LiquidInput } from "../src/registry/liquid-input/LiquidInput";
 import { Circe } from "../src/registry/circe/Circe";
 import { CdCollection, cdAlbums, type CdLayout } from "../src/registry/cd-collection/CdCollection";
+import { Cache } from "three";
 
 const cubeArchiveCaptureSources = new Map([
   ["india-main.avif", "__CUBE_ARCHIVE_INDIA_MAIN__"],
@@ -351,18 +352,85 @@ function LiquidGlassCapture() {
 }
 
 const trackCaptureCars = [{id:"bmw-m5-competition",title:"BMW M5 Competition",src:"__PROVING_GROUND_MODEL__",rig:"g90" as const}];
-function TrackCapture(){
-  useEffect(()=>{
-    let started=false;
-    function drive(event:Event){
-      if(!(event instanceof CustomEvent))return;
-      if(!started){document.querySelector<HTMLButtonElement>(".pg-go")?.click();started=true;}
-      window.dispatchEvent(new KeyboardEvent("keydown",{key:"w",bubbles:true}));
+function TrackCapture() {
+  const container = useRef<HTMLDivElement>(null);
+  const [materialsReady, setMaterialsReady] = useState(false);
+  const assetBase = "https://modulo-capture.invalid/proving-ground-world";
+
+  useEffect(() => {
+    let active = true;
+    const sources: unknown = JSON.parse("__PROVING_GROUND_TEXTURES__");
+    if (!sources || typeof sources !== "object" || Array.isArray(sources)) throw new Error("Proving Ground capture textures are missing.");
+    const entries = Object.entries(sources);
+    if (entries.length !== 27) throw new Error("Proving Ground capture requires all 27 world texture maps.");
+    const previouslyEnabled = Cache.enabled;
+    const keys: string[] = [];
+    // The file-based capture uses decoded local images through the unchanged game loaders.
+    void Promise.all(entries.map(async ([path, source]) => {
+      if (typeof source !== "string" || !source.startsWith("data:image/jpeg;base64,")) throw new Error("Invalid capture texture: " + path);
+      const image = new Image();
+      image.src = source;
+      await image.decode();
+      return { key: "image:" + assetBase + "/" + path, image };
+    })).then(images => {
+      if (!active) return;
+      Cache.enabled = true;
+      for (const { key, image } of images) { Cache.add(key, image); keys.push(key); }
+      setMaterialsReady(true);
+    });
+    return () => {
+      active = false;
+      for (const key of keys) Cache.remove(key);
+      Cache.enabled = previouslyEnabled;
+    };
+  }, []);
+
+  useEffect(() => {
+    const root = container.current;
+    if (!root) return;
+    const held = new Set<string>();
+    let activated = false;
+    let driftStarted = false;
+    function key(key: string, down: boolean) {
+      if (held.has(key) === down) return;
+      if (down) held.add(key); else held.delete(key);
+      window.dispatchEvent(new KeyboardEvent(down ? "keydown" : "keyup", { key, bubbles: true }));
     }
-    window.addEventListener("modulo-media-time",drive);
-    return ()=>window.removeEventListener("modulo-media-time",drive);
-  },[]);
-  return <ProvingGround cars={trackCaptureCars} onReady={()=>markReady(true)}/>;
+    function activate(event: MouseEvent) {
+      if (!(event.target instanceof Element) || !event.target.closest('[data-action="resume"]')) return;
+      if (!navigator.userActivation.hasBeenActive) throw new Error("Start this capture with the recorder's browser click action.");
+      activated = true;
+    }
+    function drive(event: Event) {
+      const seconds: unknown = event instanceof CustomEvent ? event.detail : null;
+      if (typeof seconds !== "number" || seconds < 1.5) return;
+      const game = root?.querySelector<HTMLElement>(".pg-game");
+      const canvas = game?.querySelector<HTMLCanvasElement>('canvas[data-pg="game"]');
+      if (!activated || !canvas || game?.dataset.mode !== "driving") throw new Error("Proving Ground capture did not start driving before its shot.");
+      const audioError = game.querySelector<HTMLElement>('[data-pg="audio-message"]');
+      if (audioError && !audioError.hidden) throw new Error("Proving Ground capture could not start game audio.");
+      canvas.focus({ preventScroll: true });
+      const elapsed = seconds - 1.5;
+      key("w", elapsed < 1.8);
+      key("a", elapsed >= 2.1 && elapsed < 2.35);
+      if (!driftStarted && elapsed >= 2.1) {
+        key(" ", true);
+        key(" ", false);
+        driftStarted = true;
+      }
+    }
+    root.addEventListener("click", activate);
+    window.addEventListener("modulo-media-time", drive);
+    return () => {
+      root.removeEventListener("click", activate);
+      window.removeEventListener("modulo-media-time", drive);
+      for (const pressed of held) key(pressed, false);
+    };
+  }, []);
+
+  return <div ref={container} className="proving-ground-media" style={{ height: "100%" }}>
+    {materialsReady && <ProvingGround cars={trackCaptureCars} assetBase={assetBase} onReady={() => { void document.fonts.ready.then(() => markReady(true)); }} />}
+  </div>;
 }
 
 function MediaPreview() {
