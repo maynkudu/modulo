@@ -20,6 +20,7 @@ const views = [
 const layerControls = [
   { layer: "base", label: "Base structure" },
   { layer: "chassis", label: "Unibody structure" },
+  { layer: "engine", label: "VR38DETT engine" },
   { layer: "wheels", label: "Wheels and brakes" },
   { layer: "drivetrain", label: "Drivetrain and exhaust" },
   { layer: "suspension", label: "Front suspension" },
@@ -29,6 +30,7 @@ const layerControls = [
 const initialLayers: Record<NismoLayer, boolean> = {
   base: true,
   chassis: true,
+  engine: true,
   wheels: true,
   drivetrain: true,
   suspension: true,
