@@ -35,7 +35,7 @@ if (dryRun && encodeOnly) throw new Error("--dry-run and --encode-only cannot be
 
 const specifications = [
   { name: "circe", flow: "circe-eye-moon-wine", pause: 5400, seek: 0, thumbnailSeek: 1.75, movePointer: false },
-  { name: "proving-ground", flow: "proving-ground-lap", pause: 4500, seek: .1, thumbnailSeek: 2, movePointer: false },
+  { name: "proving-ground", flow: "proving-ground-city-drift", pause: 6500, seek: 2, thumbnailSeek: 2, movePointer: false },
   { name: "dot-orb", flow: "dot-orb-pointer-ripples", pause: 6500, seek: 0, thumbnailSeek: 2, movePointer: false },
   { name: "image-mosaic", flow: "image-mosaic-metallic-sweep", pause: 7000, seek: .1, thumbnailSeek: 1.5, movePointer: false },
   { name: "bmw-m5-competition", flow: "bmw-m5-competition-orbit", pause: 4400, seek: .1, thumbnailSeek: .2, movePointer: false },
@@ -128,6 +128,13 @@ if (!encodeOnly) {
   if (!selectedNames || selectedNames.includes("proving-ground")) {
     const trackModel = await readFile(resolve(root, "public/artwork/proving-ground-m5-hd.glb"));
     captureJavaScript = captureJavaScript.replaceAll("__PROVING_GROUND_MODEL__", `data:model/gltf-binary;base64,${trackModel.toString("base64")}`);
+    const materials = ["asphalt_02", "concrete_pavement", "sparse_grass", "brick_wall_001", "white_plaster_02", "concrete_tile_facade", "corrugated_iron", "painted_metal_shutter", "leafy_grass"];
+    const textures = await Promise.all(materials.flatMap(material => ["color", "normal", "arm"].map(async role => {
+      const path = `${material}/${role}.jpg`;
+      const image = await readFile(resolve(root, "public/artwork/proving-ground-world", path));
+      return [path, `data:image/jpeg;base64,${image.toString("base64")}`];
+    })));
+    captureJavaScript = captureJavaScript.replaceAll(JSON.stringify("__PROVING_GROUND_TEXTURES__"), JSON.stringify(JSON.stringify(Object.fromEntries(textures))));
   }
   if (captures.some(({ entry }) => entry.component.name === "nissan-gtr-r35")) {
     const nismoModel = await readFile(resolve(root, "public/artwork/nissan-gtr-r35.glb"));
@@ -192,6 +199,9 @@ if (!encodeOnly) {
       fps,
       waitFor: "body[data-ready=true]",
       steps: [
+        ...(entry.component.name === "proving-ground" ? [
+          { action: "click", selector: '.proving-ground-media [data-action="resume"]' },
+        ] : []),
         ...(entry.component.name === "halftone" ? [
           { action: "moveTo", selector: ".halftone-start" },
           { action: "pause", ms: 800 },
