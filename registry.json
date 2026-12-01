@@ -1846,7 +1846,7 @@
     {
       "name": "proving-ground",
       "title": "Proving Ground",
-      "description": "Import a Modulo render and drive a timed lap on a 3D test circuit.",
+      "description": "Drive a Modulo render through a coastal city with free roam, drifting, vehicle damage and GPS navigation.",
       "dependencies": [
         "three@^0.186.0",
         "@types/three@^0.186.0"
@@ -1889,19 +1889,34 @@
           "target": "components/proving-ground/track.ts"
         },
         {
-          "path": "src/registry/proving-ground/circuit.ts",
+          "path": "src/registry/proving-ground/world.ts",
           "type": "registry:lib",
-          "target": "components/proving-ground/circuit.ts"
-        },
-        {
-          "path": "src/registry/proving-ground/circuit-textures.ts",
-          "type": "registry:lib",
-          "target": "components/proving-ground/circuit-textures.ts"
+          "target": "components/proving-ground/world.ts"
         },
         {
           "path": "src/registry/proving-ground/game.ts",
           "type": "registry:lib",
           "target": "components/proving-ground/game.ts"
+        },
+        {
+          "path": "src/registry/proving-ground/hud.ts",
+          "type": "registry:lib",
+          "target": "components/proving-ground/hud.ts"
+        },
+        {
+          "path": "src/registry/proving-ground/hud-markup.tsx",
+          "type": "registry:component",
+          "target": "components/proving-ground/hud-markup.tsx"
+        },
+        {
+          "path": "src/registry/proving-ground/tyre-tracks.ts",
+          "type": "registry:lib",
+          "target": "components/proving-ground/tyre-tracks.ts"
+        },
+        {
+          "path": "src/registry/proving-ground/wreck-effects.ts",
+          "type": "registry:lib",
+          "target": "components/proving-ground/wreck-effects.ts"
         },
         {
           "path": "src/registry/proving-ground/audio.ts",

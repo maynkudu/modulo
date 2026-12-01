@@ -50,11 +50,11 @@ export const provingGround = {
   name: "proving-ground" as const,
   type: "registry:block",
   title: "Proving Ground",
-  description: "Import a Modulo render and drive a timed lap on a 3D test circuit.",
+  description: "Drive a Modulo render through a coastal city with free roam, drifting, vehicle damage and GPS navigation.",
   dependencies: ["three@^0.186.0", "@types/three@^0.186.0"],
   registryDependencies: [],
   files: [
-    ...["ProvingGround.tsx","cars.ts","garage.ts","bodywork.ts","speed-lens.ts","vehicle.ts","track.ts","circuit.ts","circuit-textures.ts","game.ts","audio.ts","game.css","README.md"].map(file=>({
+    ...["ProvingGround.tsx","cars.ts","garage.ts","bodywork.ts","speed-lens.ts","vehicle.ts","track.ts","world.ts","game.ts","hud.ts","hud-markup.tsx","tyre-tracks.ts","wreck-effects.ts","audio.ts","game.css","README.md"].map(file=>({
       path: `src/registry/proving-ground/${file}`, target: `components/proving-ground/${file}`,
       type: file.endsWith(".tsx") ? "registry:component" as const : file.endsWith(".ts") ? "registry:lib" as const : "registry:file" as const,
     })),
