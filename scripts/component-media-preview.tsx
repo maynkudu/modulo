@@ -35,6 +35,7 @@ import { cubeArchiveProjects } from "../src/lib/cube-archive-projects";
 import { LiquidGlass } from "../src/registry/liquid-glass/liquid-glass";
 import { LiquidInput } from "../src/registry/liquid-input/LiquidInput";
 import { Circe } from "../src/registry/circe/Circe";
+import { CdCollection, cdAlbums, type CdLayout } from "../src/registry/cd-collection/CdCollection";
 
 const cubeArchiveCaptureSources = new Map([
   ["india-main.avif", "__CUBE_ARCHIVE_INDIA_MAIN__"],
@@ -162,6 +163,62 @@ function EyeSpiceCapture() {
 }
 
 const portraitCaptureImages = ["__PORTRAIT_WAVE_A__", "__PORTRAIT_WAVE_B__"];
+
+const cdCollectionCaptureAlbums = [
+  { ...cdAlbums[0], cover: "__CD_COLLECTION_COVER_0__", disc: "__CD_COLLECTION_DISC_0__" },
+  { ...cdAlbums[1], cover: "__CD_COLLECTION_COVER_1__" },
+  { ...cdAlbums[2], cover: "__CD_COLLECTION_COVER_2__", disc: "__CD_COLLECTION_DISC_2__" },
+  { ...cdAlbums[3], cover: "__CD_COLLECTION_COVER_3__", disc: "__CD_COLLECTION_DISC_3__" },
+  { ...cdAlbums[4], cover: "__CD_COLLECTION_COVER_4__" },
+  { ...cdAlbums[5], cover: "__CD_COLLECTION_COVER_5__", disc: "__CD_COLLECTION_DISC_5__" },
+  { ...cdAlbums[6], cover: "__CD_COLLECTION_COVER_6__", disc: "__CD_COLLECTION_DISC_6__" },
+  { ...cdAlbums[7], cover: "__CD_COLLECTION_COVER_7__" },
+];
+
+function CdCollectionCapture() {
+  const [layout, setLayout] = useState<CdLayout>("skewed");
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [lidAngle, setLidAngle] = useState(0);
+  const [autoRotate, setAutoRotate] = useState(false);
+  const lastPhase = useRef(-1);
+
+  useEffect(() => {
+    function update(event: Event) {
+      const seconds: unknown = event instanceof CustomEvent ? event.detail : null;
+      if (typeof seconds !== "number") return;
+      const phase = Math.min(11, Math.floor(seconds * 2));
+      if (phase === lastPhase.current) return;
+      lastPhase.current = phase;
+      const nextLayout = phase < 2 ? "skewed" : phase < 4 ? "wave" : phase < 6 ? "shelf" : "arc";
+      setLayout(phase === 11 ? "skewed" : nextLayout);
+      if (phase < 8 || phase === 11) {
+        setSelectedId(null);
+        setLidAngle(0);
+        setAutoRotate(false);
+      } else {
+        setSelectedId("kid-a");
+        setLidAngle(phase >= 9 ? 140 : 0);
+        setAutoRotate(phase === 10);
+      }
+    }
+    window.addEventListener("modulo-media-time", update);
+    return () => window.removeEventListener("modulo-media-time", update);
+  }, []);
+
+  return <section className="cd-collection-media">
+    <CdCollection
+      className="cd-collection-media"
+      albums={cdCollectionCaptureAlbums}
+      caseCount={8}
+      layout={layout}
+      selectedAlbumId={selectedId}
+      lidAngle={lidAngle}
+      autoRotate={autoRotate}
+      reducedMotion={false}
+      onReady={() => markReady(true)}
+    />
+  </section>;
+}
 
 function InlineDownloadCapture() {
   useEffect(() => { document.body.dataset.ready = "true"; }, []);
@@ -311,6 +368,7 @@ function TrackCapture(){
 function MediaPreview() {
   const name = new URLSearchParams(location.search).get("component");
   if (name === "circe") return <Circe capture startAt={3} onReady={() => markReady(true)} />;
+  if (name === "cd-collection") return <CdCollectionCapture />;
   if (name === "proving-ground") return <TrackCapture />;
   if (name === "bmw-m5-competition") return <BMWCapture />;
   if (name === "porsche-gt3rs") return <PorscheCapture />;

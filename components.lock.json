@@ -858,6 +858,90 @@
           "sha256": "1f4bc86a54ff3e05e6993e299e6038ae7cc342abd39b246e843ab7c0620140e2"
         }
       ]
+    },
+    {
+        "name": "cd-collection",
+        "repository": "maynkudu/modulo-cd-collection",
+        "revision": "4e6c8f63bebd1529bcd7eacd1694e857b33c4210",
+        "files": [
+            {
+                "path": "CdCollection.tsx",
+                "sha256": "1256b9060e4f4b5eacf799b9b1e2972a31607770799894365e21bf242bd781f3"
+            },
+            {
+                "path": "CdCollection.module.css",
+                "sha256": "16f2ab91294446fe7bbd0a080b9c0ad625fbcafb35eabcdd003a75b1c4992002"
+            },
+            {
+                "path": "README.md",
+                "sha256": "a25ee72de1f74d47ad9addda1190cafcb0e8d3a48a528835de8c299272e2a837"
+            },
+            {
+                "path": "assets/amnesiac-cover.jpg",
+                "sha256": "1ac1cf6298291f080b5be0b0a521e226ed331d3d24f1ca166f9867af4853d227",
+                "publicAsset": "artwork/cd-collection-amnesiac-cover.jpg"
+            },
+            {
+                "path": "assets/hail-to-the-thief-cover.jpg",
+                "sha256": "af5259dd6ff70eaf78529fd9bc48e4d40ea1949c3ac62e685b4ab4456495b42d",
+                "publicAsset": "artwork/cd-collection-hail-to-the-thief-cover.jpg"
+            },
+            {
+                "path": "assets/hail-to-the-thief-disc.jpg",
+                "sha256": "46cf7f7f324002e4e112150c209a847d68a1c1e83d9f5af099a0e195327efa37",
+                "publicAsset": "artwork/cd-collection-hail-to-the-thief-disc.jpg"
+            },
+            {
+                "path": "assets/in-rainbows-cover.jpg",
+                "sha256": "fc0f1217012bbb91915ff9c9b269d9e3aa4b7ce62a2b2dd8859347fd1bbc8151",
+                "publicAsset": "artwork/cd-collection-in-rainbows-cover.jpg"
+            },
+            {
+                "path": "assets/in-rainbows-disc.jpg",
+                "sha256": "6cd76648568327589bc92d98b2a158b14c746a69b1632cb009290d7e337356c1",
+                "publicAsset": "artwork/cd-collection-in-rainbows-disc.jpg"
+            },
+            {
+                "path": "assets/kid-a-cover.jpg",
+                "sha256": "6f6201d9b20c89460c5263e491556652170efc36ba41bf53fb0b7d6522749d6b",
+                "publicAsset": "artwork/cd-collection-kid-a-cover.jpg"
+            },
+            {
+                "path": "assets/kid-a-disc.jpg",
+                "sha256": "2324086ea1f55719a31bbcf33327d8a56874fbebfd0d5c78c74188e9bb762ae6",
+                "publicAsset": "artwork/cd-collection-kid-a-disc.jpg"
+            },
+            {
+                "path": "assets/moon-shaped-pool-cover.jpg",
+                "sha256": "507a1cfc57d820679dc08ff0e101d22e47301e81e4bd584e3e9ae4a28c5b993d",
+                "publicAsset": "artwork/cd-collection-moon-shaped-pool-cover.jpg"
+            },
+            {
+                "path": "assets/ok-computer-cover.jpg",
+                "sha256": "bc8ad00cf0c7e41547911c4b9abd3968555476985d07bcf43ddc0c08babcc18f",
+                "publicAsset": "artwork/cd-collection-ok-computer-cover.jpg"
+            },
+            {
+                "path": "assets/ok-computer-disc.jpg",
+                "sha256": "b9ccaa60704f05db0e171d3ccc5cb3275d0c14c3ab4a0cb4e3bf8565bb1bd485",
+                "publicAsset": "artwork/cd-collection-ok-computer-disc.jpg"
+            },
+            {
+                "path": "assets/pablo-honey-cover.jpg",
+                "sha256": "466a9c7cf22cd33d37a360819a3d9808b441c4f5e407db8fc7b48ebb379732b8",
+                "publicAsset": "artwork/cd-collection-pablo-honey-cover.jpg"
+            },
+            {
+                "path": "assets/pablo-honey-disc.jpg",
+                "sha256": "7c96a478c54d86f92f048e3f7653ca2d98e19cae2635801515f0e846e2cc97ef",
+                "publicAsset": "artwork/cd-collection-pablo-honey-disc.jpg"
+            },
+            {
+                "path": "assets/the-bends-cover.jpg",
+                "sha256": "4b12edc22093b86a5c2a9f8e3833030d0df6ad459d9cac92f640f5f264bec887",
+                "publicAsset": "artwork/cd-collection-the-bends-cover.jpg"
+            }
+        ]
     }
   ]
 }
