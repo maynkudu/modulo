@@ -373,6 +373,20 @@ export type CatalogItem = {
   drivable?: {rig: "g90" | "gt3rs"; src: string};
 };
 
+export const cdCollection = {
+  name: "cd-collection" as const,
+  type: "registry:component",
+  title: "CD collection",
+  description: "Eight clear jewel cases arranged in 3D. Choose a layout, open a case, and turn it to inspect the disc.",
+  dependencies: ["three@^0.186.0", "@types/three@^0.186.0"],
+  registryDependencies: [],
+  files: [
+    { path: "src/registry/cd-collection/CdCollection.tsx", target: "components/cd-collection/CdCollection.tsx", type: "registry:component" },
+    { path: "src/registry/cd-collection/CdCollection.module.css", target: "components/cd-collection/CdCollection.module.css", type: "registry:file" },
+    { path: "src/registry/cd-collection/README.md", target: "components/cd-collection/README.md", type: "registry:file" },
+  ],
+} satisfies RegistryItem;
+
 export const dotOrb = {
   name: "dot-orb" as const,
   type: "registry:component",
@@ -461,6 +475,12 @@ export const catalogItems = [{
   keywords: ["orb", "dots", "audio", "voice", "microphone", "equalizer", "visualizer", "canvas", "interactive", "hover"],
   seoDescription: "An audio-reactive dot orb for React. Use your microphone or a local audio file, pull the dots with your pointer, and send tap ripples. Includes keyboard controls and reduced motion. Install with an active Modulo key.",
   media: componentMedia({ name: dotOrb.name, alt: "A purple and white dot orb changing shape in a dark dot field.", height: 1040, duration: 5.65 }),
+}, {
+  component: cdCollection,
+  addedAt: "2026-12-01",
+  keywords: ["CD", "collection", "album", "3D", "three.js", "WebGL", "jewel case", "disc", "layout", "collection viewer"],
+  seoDescription: "An interactive Three.js album collection with four layouts, hinged cases, reflective discs and controls for artwork, lighting, wear and display.",
+  media: componentMedia({ name: cdCollection.name, alt: "A diagonal collection of CD cases on black.", height: 488, outputHeight: 488, duration: 6 }),
 }, {
   component: stateButtons,
   addedAt: "2026-11-25",

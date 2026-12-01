@@ -52,6 +52,52 @@
       "type": "registry:component"
     },
     {
+      "name": "cd-collection",
+      "title": "CD collection",
+      "description": "Eight clear jewel cases arranged in 3D. Choose a layout, open a case, and turn it to inspect the disc.",
+      "dependencies": [
+        "three@^0.186.0",
+        "@types/three@^0.186.0"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/cd-collection/CdCollection.tsx",
+          "type": "registry:component",
+          "target": "components/cd-collection/CdCollection.tsx"
+        },
+        {
+          "path": "src/registry/cd-collection/CdCollection.module.css",
+          "type": "registry:file",
+          "target": "components/cd-collection/CdCollection.module.css"
+        },
+        {
+          "path": "src/registry/cd-collection/README.md",
+          "type": "registry:file",
+          "target": "components/cd-collection/README.md"
+        }
+      ],
+      "meta": {
+        "media": {
+          "thumbnail": {
+            "alt": "A diagonal collection of CD cases on black.",
+            "width": 720,
+            "height": 488,
+            "type": "image/jpeg",
+            "url": "https://modulo-maynkudu.vercel.app/media/cd-collection.jpg"
+          },
+          "video": {
+            "width": 720,
+            "height": 488,
+            "type": "video/mp4",
+            "duration": 6,
+            "url": "https://modulo-maynkudu.vercel.app/media/cd-collection.mp4"
+          }
+        }
+      },
+      "type": "registry:component"
+    },
+    {
       "name": "state-buttons",
       "title": "State buttons",
       "description": "A customizable button for loading, thinking, pending, success and error states.",

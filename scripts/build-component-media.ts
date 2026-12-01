@@ -35,6 +35,7 @@ if (dryRun && encodeOnly) throw new Error("--dry-run and --encode-only cannot be
 
 const specifications = [
   { name: "circe", flow: "circe-eye-moon-wine", pause: 5400, seek: 0, thumbnailSeek: 1.75, movePointer: false },
+  { name: "cd-collection", flow: "cd-collection-layouts-and-lid", pause: 6000, seek: 0, thumbnailSeek: 4.9, movePointer: false },
   { name: "proving-ground", flow: "proving-ground-lap", pause: 4500, seek: .1, thumbnailSeek: 2, movePointer: false },
   { name: "dot-orb", flow: "dot-orb-pointer-ripples", pause: 6500, seek: 0, thumbnailSeek: 2, movePointer: false },
   { name: "image-mosaic", flow: "image-mosaic-metallic-sweep", pause: 7000, seek: .1, thumbnailSeek: 1.5, movePointer: false },
@@ -125,6 +126,27 @@ if (!encodeOnly) {
     value: `data:${mime};base64,${(await readFile(resolve(root, "public/artwork/cube-archive", filename))).toString("base64")}`,
   })));
   let captureJavaScript = javascript.replaceAll("__BMW_GREEN_MODEL__", `data:model/gltf-binary;base64,${bmwGreenModel.toString("base64")}`);
+  if (!selectedNames || selectedNames.includes("cd-collection")) {
+    const albumAssets = [
+      ["__CD_COLLECTION_COVER_0__", "pablo-honey-cover.jpg"],
+      ["__CD_COLLECTION_DISC_0__", "pablo-honey-disc.jpg"],
+      ["__CD_COLLECTION_COVER_1__", "the-bends-cover.jpg"],
+      ["__CD_COLLECTION_COVER_2__", "ok-computer-cover.jpg"],
+      ["__CD_COLLECTION_DISC_2__", "ok-computer-disc.jpg"],
+      ["__CD_COLLECTION_COVER_3__", "kid-a-cover.jpg"],
+      ["__CD_COLLECTION_DISC_3__", "kid-a-disc.jpg"],
+      ["__CD_COLLECTION_COVER_4__", "amnesiac-cover.jpg"],
+      ["__CD_COLLECTION_COVER_5__", "hail-to-the-thief-cover.jpg"],
+      ["__CD_COLLECTION_DISC_5__", "hail-to-the-thief-disc.jpg"],
+      ["__CD_COLLECTION_COVER_6__", "in-rainbows-cover.jpg"],
+      ["__CD_COLLECTION_DISC_6__", "in-rainbows-disc.jpg"],
+      ["__CD_COLLECTION_COVER_7__", "moon-shaped-pool-cover.jpg"],
+    ] as const;
+    for (const [token, filename] of albumAssets) {
+      const bytes = await readFile(resolve(root, "src/registry/cd-collection/assets", filename));
+      captureJavaScript = captureJavaScript.replaceAll(token, `data:image/jpeg;base64,${bytes.toString("base64")}`);
+    }
+  }
   if (!selectedNames || selectedNames.includes("proving-ground")) {
     const trackModel = await readFile(resolve(root, "public/artwork/proving-ground-m5-hd.glb"));
     captureJavaScript = captureJavaScript.replaceAll("__PROVING_GROUND_MODEL__", `data:model/gltf-binary;base64,${trackModel.toString("base64")}`);
@@ -170,6 +192,8 @@ if (!encodeOnly) {
   .thermal-image-media{width:100%;height:100%;background:#070707}
   .thermal-image-media canvas,.thermal-image-media img{width:100%;height:100%;object-fit:contain}
   .cube-archive-media{width:100%;height:100%;background:#fff}
+  .cd-collection-media{width:100%;height:100%;min-height:0!important;overflow:hidden;background:#000}
+  .cd-collection-media>.cd-collection-media{height:100%;min-height:0!important}
   .liquid-glass-media{width:100%;height:100%;display:grid;place-items:center;background:#e8e8e8}
   .liquid-glass-media .media-scene{width:min(100%,calc(100vh * 20 / 21))!important;height:min(100%,calc(100vw * 21 / 20))!important;max-width:100%;max-height:100%;aspect-ratio:20/21}
   .liquid-input-media{--background:#090909;--surface:#242424;--butter:#f4f4f2;--quiet:#a7a7a4;--radius:2px;--liquid-placeholder:var(--quiet);width:100%;height:100%;display:grid;place-items:center;padding:60px;background:var(--background);color:var(--butter);font-family:GeistSans,sans-serif;color-scheme:dark}

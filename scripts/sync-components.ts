@@ -14,7 +14,7 @@ const relativePath = z.string().regex(/^[a-zA-Z0-9._/-]+$/).refine(path =>
 const lock = z.object({ components: z.array(z.object({
   name: z.string().regex(/^[a-z0-9-]+$/), repository: z.string().regex(/^[a-zA-Z0-9_-]+\/[a-zA-Z0-9_.-]+$/),
   revision: z.string().regex(/^[a-f0-9]{40}$/),
-  files: z.array(z.object({ path: relativePath, publicAsset: z.string().regex(/^artwork\/[a-z0-9-]+\.glb$/).optional(), sha256: z.string().regex(/^[a-f0-9]{64}$/) })),
+  files: z.array(z.object({ path: relativePath, publicAsset: z.string().regex(/^artwork\/[a-z0-9-]+\.(?:glb|jpe?g|png|webp|avif)$/).optional(), sha256: z.string().regex(/^[a-f0-9]{64}$/) })),
 })) }).parse(JSON.parse(await readFile(resolve(root, "components.lock.json"), "utf8")));
 const force = process.argv.includes("--force");
 let token = process.env.MODULO_COMPONENTS_TOKEN;
