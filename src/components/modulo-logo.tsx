@@ -8,6 +8,6 @@ export function ModuloLogo({ className, alt = "Modulo", animated = false, preloa
   animated?: boolean;
   preload?: boolean;
 }) {
-  return <Image className={`${styles.logo} ${className ?? ""}`} src={animated ? "/brand/modulo-wordmark-assemble.svg" : "/brand/modulo-wordmark-white.svg"}
+  return <Image className={`${styles.logo} ${animated ? styles.assemble : ""} ${className ?? ""}`} src={animated ? "/brand/modulo-wordmark-assemble.svg" : "/brand/modulo-wordmark-white.svg"}
     width={animated ? 1124 : 1028} height={animated ? 286 : 170} alt={alt} preload={preload} unoptimized />;
 }

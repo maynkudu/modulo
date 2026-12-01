@@ -5,3 +5,8 @@
   height: auto;
   user-select: none;
 }
+.assemble {
+  object-fit: cover;
+  object-position: left center;
+  transform: translateX(-4.27%);
+}
