@@ -429,6 +429,7 @@ export const nissanGTRR35 = {
   registryDependencies: [],
   files: [
     { path: "src/registry/nissan-gtr-r35/nismo-scene.ts", target: "components/nissan-gtr-r35/nismo-scene.ts", type: "registry:lib" },
+    { path: "src/registry/nissan-gtr-r35/nismo-input.ts", target: "components/nissan-gtr-r35/nismo-input.ts", type: "registry:lib" },
   ],
 } satisfies RegistryItem;
 
