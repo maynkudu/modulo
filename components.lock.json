@@ -998,11 +998,11 @@
     {
         "name": "cd-collection",
         "repository": "maynkudu/modulo-cd-collection",
-        "revision": "4e6c8f63bebd1529bcd7eacd1694e857b33c4210",
+        "revision": "39f8af613d68aeb194c832034de4447e50903af8",
         "files": [
             {
                 "path": "CdCollection.tsx",
-                "sha256": "1256b9060e4f4b5eacf799b9b1e2972a31607770799894365e21bf242bd781f3"
+                "sha256": "0ffdc74acb78b014bdc11422c4ebd861b11fe0b9d8021ff2ad7287d7e6aabb09"
             },
             {
                 "path": "CdCollection.module.css",
@@ -1010,7 +1010,7 @@
             },
             {
                 "path": "README.md",
-                "sha256": "a25ee72de1f74d47ad9addda1190cafcb0e8d3a48a528835de8c299272e2a837"
+                "sha256": "6aacff9bf65f344f4bab5c314d5ab1e6177237108969599d23400e9913a2617f"
             },
             {
                 "path": "assets/amnesiac-cover.jpg",
