@@ -204,14 +204,14 @@ if (!encodeOnly) {
   .cd-collection-media{width:100%;height:100%;min-height:0!important;overflow:hidden;background:#000}
   .cd-collection-media>.cd-collection-media{height:100%;min-height:0!important}
   .harmonium-media{width:100%;height:100%;overflow:hidden;--font-geist-sans:GeistSans,sans-serif}
-  .harmonium-media>.harmonium{width:100%;height:100%;min-height:100%;padding:20px}
+  .harmonium-media>.harmonium{width:100%;height:100%;min-height:100%;padding:16px;--h-scene-height:170px;--h-key-height:148px}
   .harmonium-media .h-header h1{font-size:20px}
-  .harmonium-media .h-workspace{margin:auto;width:100%;padding:10px 0}
-  .harmonium-media .h-topline{margin-bottom:10px}
-  .harmonium-media .h-keys{height:120px}
-  .harmonium-media .h-lesson{height:180px}
-  .harmonium-media .h-transport{margin-top:14px}
-  .harmonium-media .h-bottom,.harmonium-media .h-credit,.harmonium-media .h-waiting{display:none}
+  .harmonium-media .h-workspace{margin:auto;width:100%;padding:6px 0}
+  .harmonium-media .h-keyboard-track{min-width:0}
+  .harmonium-media .h-console{grid-template-columns:1fr;margin-top:12px;min-height:44px;gap:0}
+  .harmonium-media .h-modes{min-width:252px}
+  .harmonium-media .h-modes button{padding:8px 16px;font-size:12px}
+  .harmonium-media .h-octave,.harmonium-media .h-sound,.harmonium-media .h-playback,.harmonium-media .h-mobile-navigation,.harmonium-media .h-instruction,.harmonium-media .h-message{display:none}
   .liquid-glass-media{width:100%;height:100%;display:grid;place-items:center;background:#e8e8e8}
   .liquid-glass-media .media-scene{width:min(100%,calc(100vh * 20 / 21))!important;height:min(100%,calc(100vw * 21 / 20))!important;max-width:100%;max-height:100%;aspect-ratio:20/21}
   .liquid-input-media{--background:#090909;--surface:#242424;--butter:#f4f4f2;--quiet:#a7a7a4;--radius:2px;--liquid-placeholder:var(--quiet);width:100%;height:100%;display:grid;place-items:center;padding:60px;background:var(--background);color:var(--butter);font-family:GeistSans,sans-serif;color-scheme:dark}

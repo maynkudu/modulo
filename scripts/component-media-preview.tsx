@@ -138,6 +138,7 @@ function HarmoniumCapture() {
     if (!value) return;
     value.mode("listen");
     value.seek(0);
+    value.play();
     void document.fonts.ready.then(() => {
       requestAnimationFrame(() => requestAnimationFrame(() => {
         if (generation.current === revision) markReady(true);
