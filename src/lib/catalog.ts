@@ -690,6 +690,26 @@ export const thermalImage = {
   ],
 } satisfies RegistryItem;
 
+export const liquidGold = {
+  name: "liquid-gold" as const,
+  type: "registry:component",
+  title: "Liquid gold",
+  description: "Flowing gold reflections on black, with copper, platinum and refraction variations.",
+  dependencies: [],
+  registryDependencies: [],
+  files: [
+    { path: "src/registry/liquid-gold/LiquidGold.tsx", target: "components/liquid-gold/LiquidGold.tsx", type: "registry:component" },
+    ...["create-liquid-gold.ts", "liquid-gold-shaders.ts", "frame-source.ts", "poster.ts"].map(file => ({
+      path: `src/registry/liquid-gold/${file}`, target: `components/liquid-gold/${file}`, type: "registry:lib" as const,
+    })),
+    ...Array.from({ length: 9 }, (_, index) => `part-${String(index).padStart(2, "0")}.ts`).map(file => ({
+      path: `src/registry/liquid-gold/frames/${file}`, target: `components/liquid-gold/frames/${file}`, type: "registry:lib" as const,
+    })),
+    { path: "src/registry/liquid-gold/liquid-gold.css", target: "components/liquid-gold/liquid-gold.css", type: "registry:file" },
+    { path: "src/registry/liquid-gold/CREDITS.md", target: "components/liquid-gold/CREDITS.md", type: "registry:file" },
+  ],
+} satisfies RegistryItem;
+
 export const shaderCatalogItems = [{
   component: {
     name: "brick-noise" as const,
@@ -733,6 +753,13 @@ export const shaderCatalogItems = [{
   keywords: ["shader", "effect", "thermal", "heatmap", "image", "spectrum", "blur", "wave", "grain", "webgl", "upload", "studio"],
   seoDescription: "Rotate a 3D Porsche 911 GT3 RS or upload a photo to explore four thermal shader looks in React. Install with an active Modulo key.",
   media: componentMedia({ name: thermalImage.name, alt: "A 3D GT3 RS turning beneath moving thermal bands.", height: 534, duration: 6 }),
+}, {
+  component: liquidGold,
+  addedAt: "2026-12-07",
+  keywords: ["shader", "gold", "liquid", "texture", "webgl", "loop", "copper", "platinum", "refraction"],
+  seoDescription: "A source-backed liquid gold texture rendered with WebGL. Try original timing, shader variations and frame blending, then install with an active Modulo key.",
+  attribution: { name: "Pinterest reference, saved by mooody", url: "https://www.pinterest.com/Arabawy_chat/", source: "https://www.pinterest.com/pin/955115033481934282/" },
+  media: componentMedia({ name: liquidGold.name, alt: "Thin gold reflections flowing through black with bright amber pools.", height: 1200, duration: 5.75 }),
 }] satisfies CatalogItem[];
 
 export const brickNoise = shaderCatalogItems[0].component;

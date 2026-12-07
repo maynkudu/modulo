@@ -1411,6 +1411,114 @@
       "type": "registry:component"
     },
     {
+      "name": "liquid-gold",
+      "title": "Liquid gold",
+      "description": "Flowing gold reflections on black, with copper, platinum and refraction variations.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/liquid-gold/LiquidGold.tsx",
+          "type": "registry:component",
+          "target": "components/liquid-gold/LiquidGold.tsx"
+        },
+        {
+          "path": "src/registry/liquid-gold/create-liquid-gold.ts",
+          "type": "registry:lib",
+          "target": "components/liquid-gold/create-liquid-gold.ts"
+        },
+        {
+          "path": "src/registry/liquid-gold/liquid-gold-shaders.ts",
+          "type": "registry:lib",
+          "target": "components/liquid-gold/liquid-gold-shaders.ts"
+        },
+        {
+          "path": "src/registry/liquid-gold/frame-source.ts",
+          "type": "registry:lib",
+          "target": "components/liquid-gold/frame-source.ts"
+        },
+        {
+          "path": "src/registry/liquid-gold/poster.ts",
+          "type": "registry:lib",
+          "target": "components/liquid-gold/poster.ts"
+        },
+        {
+          "path": "src/registry/liquid-gold/frames/part-00.ts",
+          "type": "registry:lib",
+          "target": "components/liquid-gold/frames/part-00.ts"
+        },
+        {
+          "path": "src/registry/liquid-gold/frames/part-01.ts",
+          "type": "registry:lib",
+          "target": "components/liquid-gold/frames/part-01.ts"
+        },
+        {
+          "path": "src/registry/liquid-gold/frames/part-02.ts",
+          "type": "registry:lib",
+          "target": "components/liquid-gold/frames/part-02.ts"
+        },
+        {
+          "path": "src/registry/liquid-gold/frames/part-03.ts",
+          "type": "registry:lib",
+          "target": "components/liquid-gold/frames/part-03.ts"
+        },
+        {
+          "path": "src/registry/liquid-gold/frames/part-04.ts",
+          "type": "registry:lib",
+          "target": "components/liquid-gold/frames/part-04.ts"
+        },
+        {
+          "path": "src/registry/liquid-gold/frames/part-05.ts",
+          "type": "registry:lib",
+          "target": "components/liquid-gold/frames/part-05.ts"
+        },
+        {
+          "path": "src/registry/liquid-gold/frames/part-06.ts",
+          "type": "registry:lib",
+          "target": "components/liquid-gold/frames/part-06.ts"
+        },
+        {
+          "path": "src/registry/liquid-gold/frames/part-07.ts",
+          "type": "registry:lib",
+          "target": "components/liquid-gold/frames/part-07.ts"
+        },
+        {
+          "path": "src/registry/liquid-gold/frames/part-08.ts",
+          "type": "registry:lib",
+          "target": "components/liquid-gold/frames/part-08.ts"
+        },
+        {
+          "path": "src/registry/liquid-gold/liquid-gold.css",
+          "type": "registry:file",
+          "target": "components/liquid-gold/liquid-gold.css"
+        },
+        {
+          "path": "src/registry/liquid-gold/CREDITS.md",
+          "type": "registry:file",
+          "target": "components/liquid-gold/CREDITS.md"
+        }
+      ],
+      "meta": {
+        "media": {
+          "thumbnail": {
+            "alt": "Thin gold reflections flowing through black with bright amber pools.",
+            "width": 720,
+            "height": 720,
+            "type": "image/jpeg",
+            "url": "https://modulo-maynkudu.vercel.app/media/liquid-gold.jpg"
+          },
+          "video": {
+            "width": 720,
+            "height": 720,
+            "type": "video/mp4",
+            "duration": 5.75,
+            "url": "https://modulo-maynkudu.vercel.app/media/liquid-gold.mp4"
+          }
+        }
+      },
+      "type": "registry:component"
+    },
+    {
       "name": "porsche-gt3rs",
       "title": "Porsche GT3RS",
       "description": "A configurable 992 GT3 RS with a dark studio floor, softbox reflections, paint colors and wheel finishes.",
