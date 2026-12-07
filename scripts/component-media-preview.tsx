@@ -12,6 +12,8 @@ import { Diwali26, type Diwali26Controller, type FrameState } from "../src/regis
 import { RootInfection } from "../src/registry/root-infection/RootInfection";
 import { TexturedGlass } from "../src/registry/textured-glass/TexturedGlass";
 import { Game2048, type Game2048Controller } from "../src/registry/2048/Game2048";
+import { Harmonium, type HarmoniumController } from "../src/registry/harmonium/Harmonium";
+import { demoScore } from "../src/registry/harmonium/score";
 import { ElasticSlider, type ElasticSliderController } from "../src/registry/elastic-slider/ElasticSlider";
 import { SnapRail, type SnapRailController } from "../src/registry/snap-rail/SnapRail";
 import { LiquidCluster, type LiquidClusterController } from "../src/registry/liquid-cluster/LiquidCluster";
@@ -125,6 +127,50 @@ function LiquidGoldCapture() {
   return <section className="liquid-gold-media" style={{ width: "100%", height: "100%", background: "#000" }}>
     <LiquidGold animate={false} className="media-scene" onReady={ready} />
   </section>;
+}
+
+function HarmoniumCapture() {
+  const controller = useRef<HarmoniumController | null>(null);
+  const generation = useRef(0);
+  const ready = useCallback((value: HarmoniumController | null) => {
+    controller.current = value;
+    const revision = ++generation.current;
+    if (!value) return;
+    value.mode("listen");
+    value.seek(0);
+    void document.fonts.ready.then(() => {
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (generation.current === revision) markReady(true);
+      }));
+    });
+  }, []);
+
+  useEffect(() => {
+    const held = new Set<string>();
+    function advance(event: Event) {
+      const seconds: unknown = event instanceof CustomEvent ? event.detail : null;
+      const value = controller.current;
+      if (typeof seconds !== "number" || !Number.isFinite(seconds) || !value) return;
+      for (const owner of held) value.release(owner);
+      held.clear();
+      value.seek(seconds);
+      for (const note of demoScore.notes) {
+        if (note.start > seconds || note.start + note.duration <= seconds) continue;
+        const owner = `capture-note:${note.id}`;
+        value.press(note.midi, owner);
+        held.add(owner);
+      }
+    }
+    window.addEventListener("modulo-media-time", advance);
+    return () => {
+      generation.current += 1;
+      window.removeEventListener("modulo-media-time", advance);
+      for (const owner of held) controller.current?.release(owner);
+      held.clear();
+    };
+  }, []);
+
+  return <section className="harmonium-media"><Harmonium embedded silent onReady={ready} /></section>;
 }
 
 let diwaliController: Diwali26Controller | null = null;
@@ -500,6 +546,7 @@ function MediaPreview() {
   if (name === "image-mosaic") return <ImageMosaicCapture />;
   if (name === "liquid-glass") return <LiquidGlassCapture />;
   if (name === "liquid-gold") return <LiquidGoldCapture />;
+  if (name === "harmonium") return <HarmoniumCapture />;
   if (name === "liquid-input") return <LiquidInputCapture />;
   if (name === "halftone") return <section className="halftone-media">
     <Halftone className="media-scene" onReady={markReady} />
