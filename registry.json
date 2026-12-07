@@ -1825,6 +1825,86 @@
       "type": "registry:component"
     },
     {
+      "name": "harmonium",
+      "title": "Harmonium",
+      "description": "Play a harmonium, follow falling MIDI notes, or learn at your own pace.",
+      "dependencies": [
+        "runeicons-react@^0.1.1"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/harmonium/Harmonium.tsx",
+          "type": "registry:component",
+          "target": "components/harmonium/Harmonium.tsx"
+        },
+        {
+          "path": "src/registry/harmonium/audio.ts",
+          "type": "registry:lib",
+          "target": "components/harmonium/audio.ts"
+        },
+        {
+          "path": "src/registry/harmonium/score.ts",
+          "type": "registry:lib",
+          "target": "components/harmonium/score.ts"
+        },
+        {
+          "path": "src/registry/harmonium/midi.ts",
+          "type": "registry:lib",
+          "target": "components/harmonium/midi.ts"
+        },
+        {
+          "path": "src/registry/harmonium/transport.ts",
+          "type": "registry:lib",
+          "target": "components/harmonium/transport.ts"
+        },
+        {
+          "path": "src/registry/harmonium/keyboard.ts",
+          "type": "registry:lib",
+          "target": "components/harmonium/keyboard.ts"
+        },
+        {
+          "path": "src/registry/harmonium/notes-canvas.ts",
+          "type": "registry:lib",
+          "target": "components/harmonium/notes-canvas.ts"
+        },
+        {
+          "path": "src/registry/harmonium/harmonium.css",
+          "type": "registry:file",
+          "target": "components/harmonium/harmonium.css"
+        },
+        {
+          "path": "src/registry/harmonium/CREDITS.md",
+          "type": "registry:file",
+          "target": "components/harmonium/CREDITS.md"
+        },
+        {
+          "path": "src/registry/harmonium/page.tsx",
+          "type": "registry:page",
+          "target": "app/harmonium/page.tsx"
+        }
+      ],
+      "meta": {
+        "media": {
+          "thumbnail": {
+            "alt": "A minimal harmonium keyboard with note labels and amber falling notes.",
+            "width": 720,
+            "height": 480,
+            "type": "image/jpeg",
+            "url": "https://modulo-maynkudu.vercel.app/media/harmonium.jpg"
+          },
+          "video": {
+            "width": 720,
+            "height": 480,
+            "type": "video/mp4",
+            "duration": 5,
+            "url": "https://modulo-maynkudu.vercel.app/media/harmonium.mp4"
+          }
+        }
+      },
+      "type": "registry:block"
+    },
+    {
       "name": "sprite-racer",
       "title": "Switchback",
       "description": "A sprite-stacked driving game with six cars, five circuits and a drift yard.",

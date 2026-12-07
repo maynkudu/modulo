@@ -1149,6 +1149,53 @@
           "sha256": "e2148379a5c5bd7f95b58321a0d92d306e343a8888d462c42d3bb93a8550fa72"
         }
       ]
+    },
+    {
+      "name": "harmonium",
+      "repository": "maynkudu/modulo-harmonium",
+      "revision": "e300142b74fcda158989be46cf2d8185a00381f7",
+      "files": [
+        {
+          "path": "Harmonium.tsx",
+          "sha256": "f036b580aafded17dcdc0e74e45644986a6727c2b899759bb97c25f12bd5809e"
+        },
+        {
+          "path": "audio.ts",
+          "sha256": "94828c581b17cde436816f943cc318081c00d4f8102dc414c1920379a1dd4132"
+        },
+        {
+          "path": "score.ts",
+          "sha256": "51b7f6f1a6f6e4bed8790a27080aac30478d317b7cce8f0c982561298ce04757"
+        },
+        {
+          "path": "midi.ts",
+          "sha256": "ce79b9f2d8c675d502d18d3904ea1bac7b251d201a6c63a32694df20bc7b86e2"
+        },
+        {
+          "path": "transport.ts",
+          "sha256": "8b321f158a6a837b88a0137c9d25b70e376b7fc588066fdabc6c46e91a562d64"
+        },
+        {
+          "path": "keyboard.ts",
+          "sha256": "5edfb1a29a143c91b47e5676efb354451731bcab93cfe368c57d0c8b23cf4632"
+        },
+        {
+          "path": "notes-canvas.ts",
+          "sha256": "89260139387246151c891013246b2f1b3657a0f2be9aadad6c498c47391d396f"
+        },
+        {
+          "path": "harmonium.css",
+          "sha256": "525492f046f8695e33022d11e022355169e42f59a65513bd788a33fafe5c2a7e"
+        },
+        {
+          "path": "CREDITS.md",
+          "sha256": "0a5b53b7fd2bf8c5c9832b97562bec423f12433ca11079dbc6768429d8d48fae"
+        },
+        {
+          "path": "page.tsx",
+          "sha256": "b34ff105e0f1bf4072247924b12712b8461233b7704ebf14cffcef1ad91faf11"
+        }
+      ]
     }
   ]
 }

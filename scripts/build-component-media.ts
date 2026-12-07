@@ -61,6 +61,7 @@ const specifications = [
   { name: "snap-rail", flow: "snap-rail-retarget", pause: 8000, seek: .3, movePointer: false },
   { name: "liquid-cluster", flow: "liquid-cluster-separate", pause: 8000, seek: .3, movePointer: false },
   { name: "2048", flow: "2048-merges", pause: 8000, seek: .4, movePointer: false },
+  { name: "harmonium", flow: "harmonium-midi-lesson", pause: 5000, seek: 0, thumbnailSeek: 1.5, movePointer: false },
   { name: "textured-glass", flow: "textured-glass-light", pause: 6500, seek: 1, movePointer: false },
   { name: "diwali-26", flow: "diwali-skyshots", pause: 6500, seek: .75, movePointer: false },
   { name: "root-infection", flow: "root-growth", pause: 13000, seek: 8, movePointer: true },
@@ -202,6 +203,15 @@ if (!encodeOnly) {
   .cube-archive-media{width:100%;height:100%;background:#fff}
   .cd-collection-media{width:100%;height:100%;min-height:0!important;overflow:hidden;background:#000}
   .cd-collection-media>.cd-collection-media{height:100%;min-height:0!important}
+  .harmonium-media{width:100%;height:100%;overflow:hidden;--font-geist-sans:GeistSans,sans-serif}
+  .harmonium-media>.harmonium{width:100%;height:100%;min-height:100%;padding:20px}
+  .harmonium-media .h-header h1{font-size:20px}
+  .harmonium-media .h-workspace{margin:auto;width:100%;padding:10px 0}
+  .harmonium-media .h-topline{margin-bottom:10px}
+  .harmonium-media .h-keys{height:120px}
+  .harmonium-media .h-lesson{height:180px}
+  .harmonium-media .h-transport{margin-top:14px}
+  .harmonium-media .h-bottom,.harmonium-media .h-credit,.harmonium-media .h-waiting{display:none}
   .liquid-glass-media{width:100%;height:100%;display:grid;place-items:center;background:#e8e8e8}
   .liquid-glass-media .media-scene{width:min(100%,calc(100vh * 20 / 21))!important;height:min(100%,calc(100vw * 21 / 20))!important;max-width:100%;max-height:100%;aspect-ratio:20/21}
   .liquid-input-media{--background:#090909;--surface:#242424;--butter:#f4f4f2;--quiet:#a7a7a4;--radius:2px;--liquid-placeholder:var(--quiet);width:100%;height:100%;display:grid;place-items:center;padding:60px;background:var(--background);color:var(--butter);font-family:GeistSans,sans-serif;color-scheme:dark}

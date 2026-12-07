@@ -98,3 +98,5 @@ next-env.d.ts
 /public/artwork/bmw-m5-competition-black.glb
 /public/artwork/proving-ground-m5-hd.glb
 /public/artwork/nissan-gtr-r35.glb
+
+/src/registry/harmonium/

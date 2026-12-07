@@ -156,6 +156,24 @@ export const game2048 = {
   ],
 } satisfies RegistryItem;
 
+export const harmonium = {
+  name: "harmonium" as const,
+  type: "registry:block",
+  title: "Harmonium",
+  description: "Play a harmonium, follow falling MIDI notes, or learn at your own pace.",
+  dependencies: ["runeicons-react@^0.1.1"],
+  registryDependencies: [],
+  files: [
+    { path: "src/registry/harmonium/Harmonium.tsx", target: "components/harmonium/Harmonium.tsx", type: "registry:component" },
+    ...["audio.ts", "score.ts", "midi.ts", "transport.ts", "keyboard.ts", "notes-canvas.ts"].map(file => ({
+      path: `src/registry/harmonium/${file}`, target: `components/harmonium/${file}`, type: "registry:lib" as const,
+    })),
+    { path: "src/registry/harmonium/harmonium.css", target: "components/harmonium/harmonium.css", type: "registry:file" },
+    { path: "src/registry/harmonium/CREDITS.md", target: "components/harmonium/CREDITS.md", type: "registry:file" },
+    { path: "src/registry/harmonium/page.tsx", target: "app/harmonium/page.tsx", type: "registry:page" },
+  ],
+} satisfies RegistryItem;
+
 export const elasticSlider = {
   name: "elastic-slider" as const,
   type: "registry:component",
@@ -597,6 +615,12 @@ export const pageCatalogItems = [{
   keywords: ["2048", "game", "puzzle", "tiles", "merge", "score", "keyboard", "swipe", "audio"],
   seoDescription: "Play a minimal 2048 game with grayscale tiles, animated merges, score meters, undo, local saves, and procedural sounds. Install the complete React page with an active Modulo key.",
   media: componentMedia({ name: game2048.name, alt: "Grayscale 2048 tiles beneath score and best meters on an almost-white background.", height: 800 }),
+}, {
+  component: harmonium,
+  addedAt: "2026-12-07",
+  keywords: ["harmonium", "instrument", "music", "MIDI", "keyboard", "sargam", "notes", "practice", "lesson", "audio"],
+  seoDescription: "Play a browser harmonium with keyboard or touch, open local MIDI files, and learn with falling notes in Listen and Practice modes. Includes note labels, themes, key lighting and a Sa drone.",
+  media: componentMedia({ name: harmonium.name, alt: "A minimal harmonium keyboard with note labels and amber falling notes.", outputHeight: 480, duration: 5 }),
 }, {
   component: spriteRacer,
   addedAt: "2026-11-21",
