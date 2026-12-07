@@ -1,9 +1,10 @@
 import { Halftone } from "../src/registry/halftone/Halftone";
+import { LiquidGold } from "../src/registry/liquid-gold/LiquidGold";
 import { ImageMosaic } from "../src/registry/image-mosaic/ImageMosaic";
 import { PortraitWave } from "../src/registry/portrait-wave/PortraitWave";
 import { EyeSpice, type EyeSpiceController } from "../src/registry/eyespice/EyeSpice";
 import { BrickNoise } from "../src/registry/brick-noise/BrickNoise";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type ComponentProps } from "react";
 import { createRoot } from "react-dom/client";
 import { GardenCanvas } from "../src/registry/interactive-art/examples/GardenCanvas";
 import { Nilkamal } from "../src/registry/nilkamal/Nilkamal";
@@ -72,6 +73,58 @@ const switchbackReady: SwitchbackPageProps["onReady"] = controller => {
 
 function markReady(controller: unknown) {
   if (controller) document.body.dataset.ready = "true";
+}
+
+declare global {
+  interface Window {
+    waitForCapturePaint?: () => Promise<void>;
+  }
+}
+
+function LiquidGoldCapture() {
+  type Controller = Parameters<NonNullable<ComponentProps<typeof LiquidGold>["onReady"]>>[0];
+  const controller = useRef<Controller>(null);
+  const pending = useRef(Promise.resolve());
+  const generation = useRef(0);
+  const ready = useCallback((value: Controller) => {
+    controller.current = value;
+    const revision = ++generation.current;
+    if (!value) return;
+    pending.current = value.preload().then(() => value.seek(0)).then(() => {
+      if (generation.current === revision) markReady(true);
+    });
+    void pending.current.catch(error => {
+      document.body.dataset.captureError = error instanceof Error ? error.message : "Liquid gold capture failed.";
+    });
+  }, []);
+
+  useEffect(() => {
+    const waitForPaint = window.waitForCapturePaint;
+    if (!waitForPaint) throw new Error("Liquid gold capture requires the offline paint clock.");
+    // Finish the async texture seek before the recorder takes its screenshot.
+    const waitForTexturePaint = async () => {
+      await pending.current;
+      await waitForPaint();
+    };
+    window.waitForCapturePaint = waitForTexturePaint;
+    function advance(event: Event) {
+      const seconds: unknown = event instanceof CustomEvent ? event.detail : null;
+      const value = controller.current;
+      if (typeof seconds !== "number" || !value) return;
+      pending.current = pending.current.then(() => value.seek(seconds));
+    }
+    window.addEventListener("modulo-media-time", advance);
+    return () => {
+      generation.current += 1;
+      controller.current = null;
+      window.removeEventListener("modulo-media-time", advance);
+      if (window.waitForCapturePaint === waitForTexturePaint) window.waitForCapturePaint = waitForPaint;
+    };
+  }, []);
+
+  return <section className="liquid-gold-media" style={{ width: "100%", height: "100%", background: "#000" }}>
+    <LiquidGold animate={false} className="media-scene" onReady={ready} />
+  </section>;
 }
 
 let diwaliController: Diwali26Controller | null = null;
@@ -446,6 +499,7 @@ function MediaPreview() {
   if (name === "dot-orb") return <DotOrbCapture />;
   if (name === "image-mosaic") return <ImageMosaicCapture />;
   if (name === "liquid-glass") return <LiquidGlassCapture />;
+  if (name === "liquid-gold") return <LiquidGoldCapture />;
   if (name === "liquid-input") return <LiquidInputCapture />;
   if (name === "halftone") return <section className="halftone-media">
     <Halftone className="media-scene" onReady={markReady} />

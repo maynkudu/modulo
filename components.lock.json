@@ -1078,6 +1078,77 @@
                 "publicAsset": "artwork/cd-collection-the-bends-cover.jpg"
             }
         ]
+    },
+    {
+      "name": "liquid-gold",
+      "repository": "maynkudu/modulo-liquid-gold",
+      "revision": "22bc8931fd0a8c8e3d9f333463c58165d5f7b80e",
+      "files": [
+        {
+          "path": "LiquidGold.tsx",
+          "sha256": "1070bd13a21f52a5a0b7371f0a0023a41814968245a1f7e71d98dd82d53f363d"
+        },
+        {
+          "path": "create-liquid-gold.ts",
+          "sha256": "925f39f0bbbfc86ed27c5c1c59a0477596d3832f8f3fa3e69858d456c54fba53"
+        },
+        {
+          "path": "liquid-gold-shaders.ts",
+          "sha256": "79a33296dac04be5423d1afefd7d20946faa567f821c822915b2d9fda1909e93"
+        },
+        {
+          "path": "frame-source.ts",
+          "sha256": "17c834a9869350d253bee0de91f5957f0112b29a01ee29e8639aecb6f636d1ce"
+        },
+        {
+          "path": "poster.ts",
+          "sha256": "a558a834c74614127d4e568ccf4219cc471ca3d514cfd14fafd16a8dfd0c8e22"
+        },
+        {
+          "path": "liquid-gold.css",
+          "sha256": "40340b25ab3ffd04a680eb5c56be9ecdfdf009fd27975be74fdc7ad0798faa6f"
+        },
+        {
+          "path": "CREDITS.md",
+          "sha256": "34dc313015f47e7cba7574ba40da342bc847cc8c98afede5268dd80d37b31e98"
+        },
+        {
+          "path": "frames/part-00.ts",
+          "sha256": "1e61fbfcec392b0ab0df6a10f1d2e91d91c9e775282dbdb550a382d36ca7390a"
+        },
+        {
+          "path": "frames/part-01.ts",
+          "sha256": "782b6d417d60b9e8019b3ee9cdfa4a5f138fb5e4b6f72a2ea3a5edf6407e027f"
+        },
+        {
+          "path": "frames/part-02.ts",
+          "sha256": "194ef6299f00d407ec3d15d1fcf968b1cc2531e31b4f18dd56adc8932fbdd617"
+        },
+        {
+          "path": "frames/part-03.ts",
+          "sha256": "949a5f90b207205dd1a7ab7ed53dd98c479891a992eb737c0c61adc525ac6da0"
+        },
+        {
+          "path": "frames/part-04.ts",
+          "sha256": "09f508ca10b79b34a1c48af52eec4eddb5c05e1015c023bed8ede3905c7ff4ce"
+        },
+        {
+          "path": "frames/part-05.ts",
+          "sha256": "da4dbd23470c8275346da7a148dbf412bcb4ca1b7e5de64a02f178f3ce1639ea"
+        },
+        {
+          "path": "frames/part-06.ts",
+          "sha256": "dea316039fe659e02307471076468689ec698587915f046dfdaef41f91428ee3"
+        },
+        {
+          "path": "frames/part-07.ts",
+          "sha256": "8701d89734b2dd8816d3551f9b137a7695faa46b8f39e5da12d6547fe2c27f59"
+        },
+        {
+          "path": "frames/part-08.ts",
+          "sha256": "e2148379a5c5bd7f95b58321a0d92d306e343a8888d462c42d3bb93a8550fa72"
+        }
+      ]
     }
   ]
 }

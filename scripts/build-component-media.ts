@@ -45,6 +45,7 @@ const specifications = [
   { name: "thermal-image", flow: "thermal-image-model-orbit", pause: 6500, seek: .1, thumbnailSeek: 2.5, movePointer: false },
   { name: "cube-archive", flow: "cube-archive-case-return", pause: 1800, seek: 0, thumbnailSeek: 2, movePointer: false },
   { name: "halftone", flow: "halftone-hover-trail", pause: 7000, seek: .1, thumbnailSeek: 2, movePointer: false },
+  { name: "liquid-gold", flow: "liquid-gold-reference-loop", pause: 5750, seek: 0, thumbnailSeek: .48, movePointer: false },
   { name: "portrait-wave", flow: "portrait-wave-loop", pause: 6500, seek: .5, thumbnailSeek: 0, movePointer: false },
   { name: "eyespice", flow: "eyespice-gaze-close-retreat", pause: 4500, seek: .1, thumbnailSeek: 0, movePointer: false },
   { name: "brick-noise", flow: "brick-noise-loop", pause: 6500, seek: .1, thumbnailSeek: 0, movePointer: false },

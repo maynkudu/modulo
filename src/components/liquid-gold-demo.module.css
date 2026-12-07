@@ -1,0 +1,5 @@
+.preview { display: grid; grid-template-columns: minmax(0, 1fr) 288px; align-items: start; gap: 32px; width: 100%; min-width: 0; }
+.stage { min-width: 0; }
+.surface { width: min(100%, 720px); margin-inline: auto; background: #000; }
+.stage p { width: min(100%, 720px); margin: 14px auto 0; color: var(--quiet); font-size: 13px; line-height: 1.5; }
+@media (max-width: 860px) { .preview { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
