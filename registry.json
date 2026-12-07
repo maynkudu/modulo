@@ -1844,6 +1844,11 @@
           "target": "components/harmonium/audio.ts"
         },
         {
+          "path": "src/registry/harmonium/reverb.ts",
+          "type": "registry:lib",
+          "target": "components/harmonium/reverb.ts"
+        },
+        {
           "path": "src/registry/harmonium/score.ts",
           "type": "registry:lib",
           "target": "components/harmonium/score.ts"

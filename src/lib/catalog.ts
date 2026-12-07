@@ -165,7 +165,7 @@ export const harmonium = {
   registryDependencies: [],
   files: [
     { path: "src/registry/harmonium/Harmonium.tsx", target: "components/harmonium/Harmonium.tsx", type: "registry:component" },
-    ...["audio.ts", "score.ts", "midi.ts", "transport.ts", "keyboard.ts", "notes-canvas.ts"].map(file => ({
+    ...["audio.ts", "reverb.ts", "score.ts", "midi.ts", "transport.ts", "keyboard.ts", "notes-canvas.ts"].map(file => ({
       path: `src/registry/harmonium/${file}`, target: `components/harmonium/${file}`, type: "registry:lib" as const,
     })),
     { path: "src/registry/harmonium/harmonium.css", target: "components/harmonium/harmonium.css", type: "registry:file" },
