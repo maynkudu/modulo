@@ -1153,15 +1153,15 @@
     {
       "name": "harmonium",
       "repository": "maynkudu/modulo-harmonium",
-      "revision": "2924e1c4f0b471d60533c3bc19f9c37812727ef2",
+      "revision": "ba646ea2d68ebda1c28dd775f9c2126a26ef23e4",
       "files": [
         {
           "path": "Harmonium.tsx",
-          "sha256": "c0c617895f42c0b5e774f934fbeb0992adfff077b78066a1fabb70332d19d617"
+          "sha256": "39fce3ea8c169c2ced2860fb6d1a50c89abffe167822c800c38d7d57aa439e6d"
         },
         {
           "path": "audio.ts",
-          "sha256": "3d9acd78241455e36681a67a83ccbf91727d8766a952b91e9fbc340e020f8310"
+          "sha256": "c5d46f70f80762ca1764ec126f80ce011498c815e4d88f984d7f8be99bddbaa6"
         },
         {
           "path": "reverb.ts",
@@ -1188,12 +1188,28 @@
           "sha256": "c95722218136afb8bb2fdc35b8ca2bcbef9fc6a3ddbed5f8d4c6c051ca270877"
         },
         {
+          "path": "lessons.ts",
+          "sha256": "9342aa828515e570ff281eb9dd560991f6c95570f32524ebe90b78d95192bbef"
+        },
+        {
+          "path": "lesson-timing.ts",
+          "sha256": "875be9857f33de12e07f447e20f3ff7e3f1a0200a8519050f9db8712faed2870"
+        },
+        {
+          "path": "font.css",
+          "sha256": "e3cf2177de6a1fd44728a1e241f0715f366b584ffe4dd05185ca1163cd4e8d89"
+        },
+        {
           "path": "harmonium.css",
-          "sha256": "2a0d07c45074cacd5a07dfe98282ba2e866cdcbba7103e94a77cebf9a0e037d2"
+          "sha256": "bdcbe34788d979f32b7fc4ad3015be5fb8c64ef9a5b087ac508d316f761796f5"
+        },
+        {
+          "path": "FONT_LICENSE.txt",
+          "sha256": "580df76c95a1ec5ab878ceb25bb3d85c6a076804e9c970c8c6972aea775fdf65"
         },
         {
           "path": "CREDITS.md",
-          "sha256": "9b882e4b7a3d16217bd2571177e4c488c5b84896d40749d963f0d07b3407613a"
+          "sha256": "b0dd0a33823a90123910741ceb88138b84453fef5be90430b71a8a315358f9f3"
         },
         {
           "path": "page.tsx",

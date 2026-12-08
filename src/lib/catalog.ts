@@ -160,15 +160,16 @@ export const harmonium = {
   name: "harmonium" as const,
   type: "registry:block",
   title: "Harmonium",
-  description: "Play a harmonium, follow falling MIDI notes, or learn at your own pace.",
+  description: "Play a harmonium, learn notes, or practice Arz Kiya Hai in time with a metronome.",
   dependencies: ["runeicons-react@^0.1.1"],
   registryDependencies: [],
   files: [
     { path: "src/registry/harmonium/Harmonium.tsx", target: "components/harmonium/Harmonium.tsx", type: "registry:component" },
-    ...["audio.ts", "reverb.ts", "score.ts", "midi.ts", "transport.ts", "keyboard.ts", "notes-canvas.ts"].map(file => ({
+    ...["audio.ts", "reverb.ts", "score.ts", "midi.ts", "transport.ts", "keyboard.ts", "notes-canvas.ts", "lessons.ts", "lesson-timing.ts", "font.css"].map(file => ({
       path: `src/registry/harmonium/${file}`, target: `components/harmonium/${file}`, type: "registry:lib" as const,
     })),
     { path: "src/registry/harmonium/harmonium.css", target: "components/harmonium/harmonium.css", type: "registry:file" },
+    { path: "src/registry/harmonium/FONT_LICENSE.txt", target: "components/harmonium/FONT_LICENSE.txt", type: "registry:file" },
     { path: "src/registry/harmonium/CREDITS.md", target: "components/harmonium/CREDITS.md", type: "registry:file" },
     { path: "src/registry/harmonium/page.tsx", target: "app/harmonium/page.tsx", type: "registry:page" },
   ],
@@ -618,8 +619,8 @@ export const pageCatalogItems = [{
 }, {
   component: harmonium,
   addedAt: "2026-12-07",
-  keywords: ["harmonium", "instrument", "music", "MIDI", "keyboard", "sargam", "notes", "practice", "lesson", "audio"],
-  seoDescription: "Play a browser harmonium with keyboard or touch, open local MIDI files, and learn with falling notes in Listen and Practice modes. Includes note labels, themes, key lighting and a Sa drone.",
+  keywords: ["harmonium", "instrument", "music", "MIDI", "keyboard", "sargam", "notes", "practice", "lesson", "rhythm", "timing", "metronome", "Arz Kiya Hai", "Anuv Jain", "audio"],
+  seoDescription: "Play a browser harmonium by keyboard or touch, open local MIDI files, or practice a timed phrase from Arz Kiya Hai with a count-in, metronome and red wrong-note feedback.",
   media: componentMedia({ name: harmonium.name, alt: "A minimal harmonium keyboard with note labels and amber falling notes.", outputHeight: 480, duration: 5 }),
 }, {
   component: spriteRacer,

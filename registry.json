@@ -1827,7 +1827,7 @@
     {
       "name": "harmonium",
       "title": "Harmonium",
-      "description": "Play a harmonium, follow falling MIDI notes, or learn at your own pace.",
+      "description": "Play a harmonium, learn notes, or practice Arz Kiya Hai in time with a metronome.",
       "dependencies": [
         "runeicons-react@^0.1.1"
       ],
@@ -1874,9 +1874,29 @@
           "target": "components/harmonium/notes-canvas.ts"
         },
         {
+          "path": "src/registry/harmonium/lessons.ts",
+          "type": "registry:lib",
+          "target": "components/harmonium/lessons.ts"
+        },
+        {
+          "path": "src/registry/harmonium/lesson-timing.ts",
+          "type": "registry:lib",
+          "target": "components/harmonium/lesson-timing.ts"
+        },
+        {
+          "path": "src/registry/harmonium/font.css",
+          "type": "registry:lib",
+          "target": "components/harmonium/font.css"
+        },
+        {
           "path": "src/registry/harmonium/harmonium.css",
           "type": "registry:file",
           "target": "components/harmonium/harmonium.css"
+        },
+        {
+          "path": "src/registry/harmonium/FONT_LICENSE.txt",
+          "type": "registry:file",
+          "target": "components/harmonium/FONT_LICENSE.txt"
         },
         {
           "path": "src/registry/harmonium/CREDITS.md",
