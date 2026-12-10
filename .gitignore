@@ -88,6 +88,7 @@ next-env.d.ts
 /src/registry/cube-archive/
 /src/registry/liquid-glass/
 /src/registry/liquid-input/
+/src/registry/liquid-datepicker/
 /.private-registry/
 /public/r/
 /.data/

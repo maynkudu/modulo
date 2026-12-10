@@ -332,6 +332,20 @@ export const liquidInput = {
   ],
 } satisfies RegistryItem;
 
+/** A calendar that unfolds from a date trigger through a liquid droplet spread. */
+export const liquidDatepicker = {
+  name: "liquid-datepicker" as const,
+  type: "registry:component",
+  title: "Liquid datepicker",
+  description: "A date picker that opens into a month grid through a liquid droplet transition.",
+  dependencies: [],
+  registryDependencies: [],
+  files: [
+    { path: "src/registry/liquid-datepicker/LiquidDatepicker.tsx", target: "components/liquid-datepicker/LiquidDatepicker.tsx", type: "registry:component" },
+    { path: "src/registry/liquid-datepicker/liquid-datepicker.css", target: "components/liquid-datepicker/liquid-datepicker.css", type: "registry:file" },
+  ],
+} satisfies RegistryItem;
+
 /** Pill download button that carries its own progress readout. */
 export const inlineDownload = {
   name: "inline-download" as const,
@@ -512,6 +526,13 @@ export const catalogItems = [{
   keywords: ["aftertype", "input", "typing", "cursor", "caret", "liquid", "morph", "ghost", "ribbon", "form", "text", "animation"],
   seoDescription: "Aftertype is a native React input with Fluid, Ribbon, Elastic, Ghost and Droplet typing effects. Try the live preview and install with an active Modulo key.",
   media: componentMedia({ name: liquidInput.name, alt: "Letters forming behind a fluid cursor in a dark input.", height: 800, duration: 6 }),
+}, {
+  component: liquidDatepicker,
+  addedAt: "2026-12-10",
+  keywords: ["date picker", "calendar", "date selection", "liquid", "droplet", "animation", "month grid", "React"],
+  seoDescription: "A React date picker with a fluid droplet opening, a navigable month grid, a year overview, keyboard controls and reduced motion. Preview it and install with an active Modulo key.",
+  attribution: { name: "Divyansh", url: "https://x.com/wtfdivyansh/status/2130546634132172960", source: "https://x.com/wtfdivyansh/status/2130546634132172960" },
+  media: componentMedia({ name: liquidDatepicker.name, alt: "A liquid calendar unfolding from a date button into a month grid.", height: 900, duration: 6 }),
 }, {
   component: inlineDownload,
   addedAt: "2026-11-24",

@@ -37,6 +37,7 @@ import { CubeArchivePage } from "../src/registry/cube-archive/CubeArchivePage";
 import { cubeArchiveProjects } from "../src/lib/cube-archive-projects";
 import { LiquidGlass } from "../src/registry/liquid-glass/liquid-glass";
 import { LiquidInput } from "../src/registry/liquid-input/LiquidInput";
+import { LiquidDatepicker } from "../src/registry/liquid-datepicker/LiquidDatepicker";
 import { Circe } from "../src/registry/circe/Circe";
 import { CdCollection, cdAlbums, type CdLayout } from "../src/registry/cd-collection/CdCollection";
 import { Cache } from "three";
@@ -549,6 +550,7 @@ function MediaPreview() {
   if (name === "liquid-gold") return <LiquidGoldCapture />;
   if (name === "harmonium") return <HarmoniumCapture />;
   if (name === "liquid-input") return <LiquidInputCapture />;
+  if (name === "liquid-datepicker") return <LiquidDatepickerCapture />;
   if (name === "halftone") return <section className="halftone-media">
     <Halftone className="media-scene" onReady={markReady} />
     <span className="halftone-start" aria-hidden="true" /><span className="halftone-end" aria-hidden="true" />
@@ -755,6 +757,35 @@ function DownloadCapture() {
   return <section className="download-media">
     <MultiStepDownload size={153} state={state} onActivate={() => start()} />
     <span className="download-media-rest" aria-hidden="true" />
+  </section>;
+}
+
+function LiquidDatepickerCapture() {
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    let didOpen = false;
+    let didSelect = false;
+    let didClose = false;
+    void document.fonts.ready.then(() => markReady(true));
+    function update(event: Event) {
+      const seconds: unknown = event instanceof CustomEvent ? event.detail : null;
+      if (typeof seconds !== "number") return;
+      if (!didOpen && seconds >= .35) {
+        setOpen(true);
+        didOpen = true;
+      } else if (!didSelect && seconds >= 1.9) {
+        document.querySelector<HTMLButtonElement>('[data-date="2026-11-15"]')?.click();
+        didSelect = true;
+      } else if (!didClose && seconds >= 3.8) {
+        setOpen(false);
+        didClose = true;
+      }
+    }
+    window.addEventListener("modulo-media-time", update);
+    return () => window.removeEventListener("modulo-media-time", update);
+  }, []);
+  return <section className="datepicker-media">
+    <LiquidDatepicker className="ld-modulo" today={new Date(2026, 11, 9)} open={open} onOpenChange={setOpen} />
   </section>;
 }
 
