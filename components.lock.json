@@ -1235,11 +1235,11 @@
     {
       "name": "pond",
       "repository": "maynkudu/modulo-pond",
-      "revision": "aaf0350ae8b08360105978dbc7d8e0a072a33986",
+      "revision": "28ccb32e1d4364b370eac1ddce49b6cf2e997f53",
       "files": [
         {
           "path": "CREDITS.md",
-          "sha256": "5012da224d9aa73d2aa6fba9e0162c57264cdea62f177c95fb767a29ce6449e0"
+          "sha256": "d4bb3bc28a32da03219a10265ae5e059ce5cd970022867b272639328526ed6ff"
         },
         {
           "path": "INTER_OFL.txt",
@@ -1255,7 +1255,7 @@
         },
         {
           "path": "README.md",
-          "sha256": "3df493ff9081ba0ea7e2d4fff954fdad8d66e92811f95affe7f06d16687b57c5"
+          "sha256": "521c2d7d4129b0d7e55167afde8bb29e7f4cfc3db52a23f565b556d74e85e374"
         },
         {
           "path": "page.tsx",
@@ -1267,7 +1267,7 @@
         },
         {
           "path": "pond-runtime.ts",
-          "sha256": "a1b290a797368e74dc093104ea8e5dd03dd412716db712ff60c66e489833ac5d"
+          "sha256": "9c573d4002484b2581626dcc640e979cb1bebe4015ad036e19c9e8a4ecc1628d"
         },
         {
           "path": "pond-styles.ts",
@@ -1275,15 +1275,15 @@
         },
         {
           "path": "pond-water.ts",
-          "sha256": "13460f86a0ee014a79aacd8816cec266cb9df4a568a56827366e9f7995f3382a"
+          "sha256": "b59d85ad707d47cd119a6de8dd3f04d15a944cb7086e8955c41927ee605d58d1"
         },
         {
           "path": "types.ts",
-          "sha256": "07bce3d4772e50e51742412f7988f33b48d8237afebc9bb83d8a7fa086dcbe6a"
+          "sha256": "50fac18d65df677c92dc7fc19699aa7159c327e1aeeeccb7b358dbeca576f7d7"
         },
         {
           "path": "verify-source.mjs",
-          "sha256": "ffc5c960239d11b91b7d798acf83faf7d74ef40547fadaf81ba445d7873d7c69"
+          "sha256": "5e1f43d03b9bddb96b99feaa0967fe8af29fa777bf234ea57012b208ad1209b0"
         }
       ]
     }
