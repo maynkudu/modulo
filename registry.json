@@ -204,6 +204,44 @@
       "type": "registry:component"
     },
     {
+      "name": "liquid-datepicker",
+      "title": "Liquid datepicker",
+      "description": "A date picker that opens into a month grid through a liquid droplet transition.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/liquid-datepicker/LiquidDatepicker.tsx",
+          "type": "registry:component",
+          "target": "components/liquid-datepicker/LiquidDatepicker.tsx"
+        },
+        {
+          "path": "src/registry/liquid-datepicker/liquid-datepicker.css",
+          "type": "registry:file",
+          "target": "components/liquid-datepicker/liquid-datepicker.css"
+        }
+      ],
+      "meta": {
+        "media": {
+          "thumbnail": {
+            "alt": "A liquid calendar unfolding from a date button into a month grid.",
+            "width": 720,
+            "height": 540,
+            "type": "image/jpeg",
+            "url": "https://modulo-maynkudu.vercel.app/media/liquid-datepicker.jpg"
+          },
+          "video": {
+            "width": 720,
+            "height": 540,
+            "type": "video/mp4",
+            "duration": 6,
+            "url": "https://modulo-maynkudu.vercel.app/media/liquid-datepicker.mp4"
+          }
+        }
+      },
+      "type": "registry:component"
+    },
+    {
       "name": "inline-download",
       "title": "Inline download",
       "description": "A download button that fills with progress, counts up, then offers Open.",

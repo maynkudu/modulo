@@ -71,6 +71,7 @@ const specifications = [
   { name: "interactive-art", flow: "garden-growth", pause: 8000, seek: 2, movePointer: false },
   { name: "liquid-glass", flow: "liquid-glass-corner-refraction", pause: 4000, seek: 0, thumbnailSeek: 2, movePointer: false },
   { name: "liquid-input", flow: "liquid-input-fluid-type-erase", pause: 6000, seek: 0, thumbnailSeek: 2.7, movePointer: false },
+  { name: "liquid-datepicker", flow: "liquid-datepicker-unfold", pause: 6000, seek: 0, thumbnailSeek: 1.55, movePointer: false },
 ];
 const selectedNames = selectedComponent?.split(",");
 const unknownNames = selectedNames?.filter(name => !catalogItems.some(entry => entry.component.name === name));
@@ -227,6 +228,9 @@ if (!encodeOnly) {
   .liquid-input-media>.modulo-liquid-input{width:100%;max-width:740px;border-radius:var(--radius);background:var(--surface);font-size:52px;letter-spacing:normal}
   .liquid-input-media .liquid-input__native{padding:24px 28px;line-height:1.3}
   .liquid-input-media .liquid-input__surface[data-moving="false"] .liquid-input__caret{animation:none}
+  .datepicker-media{display:grid;width:100%;height:100%;place-items:center;overflow:hidden;background:#090909;color:#f4f4f2;font-family:Inter,sans-serif}
+  .datepicker-media .ld-viewport{height:100%;min-height:100%;font-size:20px}
+  .datepicker-media .ld-root{scale:.8}
   </style></head><body><main id="root"></main><script>${captureClock}</script><script type="module">${captureJavaScript.replaceAll("__TEXTURED_GLASS_IMAGE__", `data:image/jpeg;base64,${glassImage.toString("base64")}`).replaceAll("__TEXTURED_GLASS_DEPTH__", `data:image/png;base64,${glassDepth.toString("base64")}`).replaceAll("__LOGO_REFRACTION_IMAGE__", `data:image/png;base64,${logoImage.toString("base64")}`).replaceAll("__PORTRAIT_WAVE_A__", `data:image/jpeg;base64,${portraitA.toString("base64")}`).replaceAll("__PORTRAIT_WAVE_B__", `data:image/jpeg;base64,${portraitB.toString("base64")}`).replaceAll("__IMAGE_MOSAIC_IMAGE__", `data:image/jpeg;base64,${mosaicImage.toString("base64")}`).replaceAll("__THERMAL_MODEL__", `data:model/gltf-binary;base64,${thermalModel.toString("base64")}`).replaceAll("</script", "<\\/script")}</script></body></html>`);
 
   }

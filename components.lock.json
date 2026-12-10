@@ -739,6 +739,21 @@
       ]
     },
     {
+      "name": "liquid-datepicker",
+      "repository": "maynkudu/modulo-liquid-datepicker",
+      "revision": "50103c69b0c4f594e86a83336724d486b0183b44",
+      "files": [
+        {
+          "path": "LiquidDatepicker.tsx",
+          "sha256": "f1243acd37756dbeb5d02fbdae8ea9696afdd1aa4dc23e8355eed47d65512317"
+        },
+        {
+          "path": "liquid-datepicker.css",
+          "sha256": "d066d1ec84a9ded90b314528f019bed1dbb96ed8119fd8b7ce65e406c5c424b8"
+        }
+      ]
+    },
+    {
       "name": "bmw-m5-competition",
       "repository": "maynkudu/modulo-bmw-m5-competition",
       "revision": "a07831e479b8ddff306ce69f4b252d0192f96e5f",

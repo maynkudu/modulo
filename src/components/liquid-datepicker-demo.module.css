@@ -1,0 +1,25 @@
+.artwork {
+  display: grid;
+  min-height: 660px;
+  overflow: hidden;
+  place-items: center;
+  background: #090909;
+  color: #f4f4f2;
+  --orb-surface: #090909;
+  --orb-text: #f4f4f2;
+  --orb-muted: #a7a7a4;
+}
+
+.artwork :global(.ld-viewport) {
+  min-height: 660px;
+}
+
+@media (max-width: 860px) {
+  .artwork {
+    min-height: 540px;
+  }
+
+  .artwork :global(.ld-viewport) {
+    min-height: 540px;
+  }
+}
