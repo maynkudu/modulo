@@ -1,7 +1,7 @@
 import type { RegistryItem } from "shadcn/schema";
-import { cubeArchive, spriteRacer, provingGround } from "./page-catalog";
+import { cubeArchive, spriteRacer, provingGround, pond } from "./page-catalog";
 import { motionCatalogItems } from "./motion-catalog";
-export { cubeArchive, spriteRacer, provingGround } from "./page-catalog";
+export { cubeArchive, spriteRacer, provingGround, pond } from "./page-catalog";
 export { circe, motionCatalogItems } from "./motion-catalog";
 
 export const interactiveArt = {
@@ -611,6 +611,13 @@ export const catalogItems = [{
 }] satisfies CatalogItem[];
 
 export const pageCatalogItems = [{
+  component: pond,
+  addedAt: "2026-12-10",
+  keywords: ["page", "portfolio", "pond", "fish", "water", "ripples", "WebGL2", "refraction", "maynkudu"],
+  seoDescription: "Explore maynkudu's portfolio beneath an interactive WebGL2 pond. Stir the water, feed the fish, and browse real projects. Includes keyboard controls and reduced motion.",
+  attribution: { name: "Shu Ding", url: "https://shud.in", source: "https://x.com/yeloyen/status/2130522345064513996" },
+  media: componentMedia({ name: pond.name, alt: "Fish swimming through rippling water over maynkudu's portfolio.", outputHeight: 548, duration: 4 }),
+}, {
   component: game2048,
   addedAt: "2026-11-09",
   keywords: ["2048", "game", "puzzle", "tiles", "merge", "score", "keyboard", "swipe", "audio"],
