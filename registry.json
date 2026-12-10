@@ -1765,6 +1765,94 @@
       "type": "registry:component"
     },
     {
+      "name": "pond",
+      "title": "Pond",
+      "description": "A personal portfolio beneath a pond, with swimming fish, ripples and live text refraction.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/pond/PondPortfolio.tsx",
+          "type": "registry:component",
+          "target": "components/pond/PondPortfolio.tsx"
+        },
+        {
+          "path": "src/registry/pond/types.ts",
+          "type": "registry:lib",
+          "target": "components/pond/types.ts"
+        },
+        {
+          "path": "src/registry/pond/pond-document.ts",
+          "type": "registry:lib",
+          "target": "components/pond/pond-document.ts"
+        },
+        {
+          "path": "src/registry/pond/pond-runtime.ts",
+          "type": "registry:lib",
+          "target": "components/pond/pond-runtime.ts"
+        },
+        {
+          "path": "src/registry/pond/pond-styles.ts",
+          "type": "registry:lib",
+          "target": "components/pond/pond-styles.ts"
+        },
+        {
+          "path": "src/registry/pond/pond-water.ts",
+          "type": "registry:lib",
+          "target": "components/pond/pond-water.ts"
+        },
+        {
+          "path": "src/registry/pond/README.md",
+          "type": "registry:file",
+          "target": "components/pond/README.md"
+        },
+        {
+          "path": "src/registry/pond/CREDITS.md",
+          "type": "registry:file",
+          "target": "components/pond/CREDITS.md"
+        },
+        {
+          "path": "src/registry/pond/INTER_OFL.txt",
+          "type": "registry:file",
+          "target": "components/pond/INTER_OFL.txt"
+        },
+        {
+          "path": "src/registry/pond/LORA_OFL.txt",
+          "type": "registry:file",
+          "target": "components/pond/LORA_OFL.txt"
+        },
+        {
+          "path": "src/registry/pond/verify-source.mjs",
+          "type": "registry:file",
+          "target": "components/pond/verify-source.mjs"
+        },
+        {
+          "path": "src/registry/pond/page.tsx",
+          "type": "registry:page",
+          "target": "app/pond/page.tsx"
+        }
+      ],
+      "meta": {
+        "media": {
+          "thumbnail": {
+            "alt": "Fish swimming through rippling water over maynkudu's portfolio.",
+            "width": 720,
+            "height": 548,
+            "type": "image/jpeg",
+            "url": "https://modulo-maynkudu.vercel.app/media/pond.jpg"
+          },
+          "video": {
+            "width": 720,
+            "height": 548,
+            "type": "video/mp4",
+            "duration": 4,
+            "url": "https://modulo-maynkudu.vercel.app/media/pond.mp4"
+          }
+        }
+      },
+      "type": "registry:block"
+    },
+    {
       "name": "2048",
       "title": "2048",
       "description": "2048 with grayscale tiles, animated score meters, and merge sounds.",

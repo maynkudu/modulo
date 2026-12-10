@@ -7,6 +7,7 @@ import { allCatalogItems as catalogItems } from "../src/lib/catalog";
 
 import { verifyComponentMedia } from "./verify-component-media";
 import { componentMediaPolicy, verifyMediaMetadata } from "./component-media-policy";
+import { createPondMediaDocument } from "./pond-media-preview";
 
 const { fps, maxVideoBytes, targetVideoBytes } = componentMediaPolicy;
 
@@ -34,6 +35,7 @@ for (let index = 0; index < args.length; index++) {
 if (dryRun && encodeOnly) throw new Error("--dry-run and --encode-only cannot be combined.");
 
 const specifications = [
+  { name: "pond", flow: "pond-fish-wakes", pause: 6500, seek: 1, thumbnailSeek: 1.8, movePointer: false },
   { name: "circe", flow: "circe-eye-moon-wine", pause: 5400, seek: 0, thumbnailSeek: 1.75, movePointer: false },
   { name: "cd-collection", flow: "cd-collection-layouts-and-lid", pause: 6000, seek: 0, thumbnailSeek: 4.9, movePointer: false },
   { name: "proving-ground", flow: "proving-ground-city-drift", pause: 6500, seek: 2, thumbnailSeek: 2, movePointer: false },
@@ -81,6 +83,7 @@ const captures = selectedItems.map((entry) => {
   return { entry, specification };
 });
 const ambient = new Set(["circe", "proving-ground", "bmw-m5-competition", "porsche-gt3rs", "dot-orb", "image-mosaic", "thermal-image", "halftone", "portrait-wave", "eyespice", "brick-noise", "sprite-racer", "logo-refraction", "textured-glass", "diwali-26", "root-infection", "nilkamal", "interactive-art"]);
+ambient.add("pond");
 for (const { entry } of captures) verifyMediaMetadata(entry);
 
 const workspace = resolve(root, process.env.MODULO_MEDIA_WORKSPACE ?? resolve(homedir(), ".webreel/modulo-component-media"));
@@ -89,8 +92,14 @@ const ffmpeg = process.env.FFMPEG_PATH ?? "ffmpeg";
 const ffprobe = process.env.FFPROBE_PATH ?? "ffprobe";
 await mkdir(workspace, { recursive: true });
 const previewPath = resolve(workspace, "capture.html");
+const pondPreviewPath = resolve(workspace, "pond.html");
 const configPath = resolve(workspace, "webreel.config.json");
 if (!encodeOnly) {
+  if (captures.some(({ entry }) => entry.component.name === "pond")) {
+    const captureClock = await readFile(resolve(root, "scripts/media-capture-clock.js"), "utf8");
+    await writeFile(pondPreviewPath, createPondMediaDocument(captureClock));
+  }
+  if (selectedComponent !== "pond") {
   execFileSync("bun", ["build", "scripts/component-media-preview.tsx", "--target=browser", "--format=esm", "--production", `--outdir=${bundle}`], {
     cwd: root, stdio: "inherit",
   });
@@ -220,6 +229,7 @@ if (!encodeOnly) {
   .liquid-input-media .liquid-input__surface[data-moving="false"] .liquid-input__caret{animation:none}
   </style></head><body><main id="root"></main><script>${captureClock}</script><script type="module">${captureJavaScript.replaceAll("__TEXTURED_GLASS_IMAGE__", `data:image/jpeg;base64,${glassImage.toString("base64")}`).replaceAll("__TEXTURED_GLASS_DEPTH__", `data:image/png;base64,${glassDepth.toString("base64")}`).replaceAll("__LOGO_REFRACTION_IMAGE__", `data:image/png;base64,${logoImage.toString("base64")}`).replaceAll("__PORTRAIT_WAVE_A__", `data:image/jpeg;base64,${portraitA.toString("base64")}`).replaceAll("__PORTRAIT_WAVE_B__", `data:image/jpeg;base64,${portraitB.toString("base64")}`).replaceAll("__IMAGE_MOSAIC_IMAGE__", `data:image/jpeg;base64,${mosaicImage.toString("base64")}`).replaceAll("__THERMAL_MODEL__", `data:model/gltf-binary;base64,${thermalModel.toString("base64")}`).replaceAll("</script", "<\\/script")}</script></body></html>`);
 
+  }
   const budgets = Object.fromEntries(captures.map(({ entry, specification }) => [specification.flow, Math.max(Math.round(specification.seek * fps) + Math.round(entry.media.video.duration * fps) + (ambient.has(entry.component.name) ? 15 : 0), entry.component.name === "liquid-text-reveal" ? 420 : 300)]));
   await writeFile(resolve(workspace, "capture-frame-budgets.json"), JSON.stringify(budgets, null, 2));
   await writeFile(configPath, `${JSON.stringify({
@@ -228,7 +238,7 @@ if (!encodeOnly) {
     defaultDelay: 0,
     theme: { cursor: { size: 1 } },
     videos: Object.fromEntries(captures.map(({ entry, specification }) => [specification.flow, {
-      url: `${pathToFileURL(previewPath).href}?component=${entry.component.name}`,
+      url: `${pathToFileURL(entry.component.name === "pond" ? pondPreviewPath : previewPath).href}?component=${entry.component.name}`,
       output: `${entry.component.name}.mp4`,
       viewport: { width: entry.media.video.width, height: entry.media.video.height },
       fps,

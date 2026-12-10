@@ -1216,6 +1216,61 @@
           "sha256": "b34ff105e0f1bf4072247924b12712b8461233b7704ebf14cffcef1ad91faf11"
         }
       ]
+    },
+    {
+      "name": "pond",
+      "repository": "maynkudu/modulo-pond",
+      "revision": "aaf0350ae8b08360105978dbc7d8e0a072a33986",
+      "files": [
+        {
+          "path": "CREDITS.md",
+          "sha256": "5012da224d9aa73d2aa6fba9e0162c57264cdea62f177c95fb767a29ce6449e0"
+        },
+        {
+          "path": "INTER_OFL.txt",
+          "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+        },
+        {
+          "path": "LORA_OFL.txt",
+          "sha256": "6d6bc7bbb828514925dabcaf89e4771398d12c60dd1cb2bbb90eea129535d0f4"
+        },
+        {
+          "path": "PondPortfolio.tsx",
+          "sha256": "e60b88108d68ab1ef9b1e97f8f57cc702e30ea7d2217710103a31556dff87ec3"
+        },
+        {
+          "path": "README.md",
+          "sha256": "3df493ff9081ba0ea7e2d4fff954fdad8d66e92811f95affe7f06d16687b57c5"
+        },
+        {
+          "path": "page.tsx",
+          "sha256": "3e0b2b7a11dd3207149e474e294d243c994946e8564041eecac7cc438b1798c4"
+        },
+        {
+          "path": "pond-document.ts",
+          "sha256": "ca54dc9723ba179ed98f1e63325d4992b162f11ca11ef54a0fa48c03d27e36c9"
+        },
+        {
+          "path": "pond-runtime.ts",
+          "sha256": "a1b290a797368e74dc093104ea8e5dd03dd412716db712ff60c66e489833ac5d"
+        },
+        {
+          "path": "pond-styles.ts",
+          "sha256": "5234a3570c65fb21aa08fb7aa6b645156da89a6d387a172f4f760b8d594bb954"
+        },
+        {
+          "path": "pond-water.ts",
+          "sha256": "13460f86a0ee014a79aacd8816cec266cb9df4a568a56827366e9f7995f3382a"
+        },
+        {
+          "path": "types.ts",
+          "sha256": "07bce3d4772e50e51742412f7988f33b48d8237afebc9bb83d8a7fa086dcbe6a"
+        },
+        {
+          "path": "verify-source.mjs",
+          "sha256": "ffc5c960239d11b91b7d798acf83faf7d74ef40547fadaf81ba445d7873d7c69"
+        }
+      ]
     }
   ]
 }
