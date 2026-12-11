@@ -1504,6 +1504,57 @@
           "sha256": "4d253d9677bb956624501242a5fdabe60c0cb8f12feeecc5daf1ebeffea50ce4"
         }
       ]
+    },
+    {
+      "name": "scenery-footer",
+      "repository": "maynkudu/modulo-scenery-footer",
+      "revision": "b73e1e422f4e24049d5481a89d7c0d935d5a38d1",
+      "files": [
+        {
+          "path": "assets/template/ValleyFooter.tsx",
+          "sha256": "39ffa06f56426ab8500d60f81d030d6c7e344caad0ec833b958f434f5db9684f"
+        },
+        {
+          "path": "assets/template/valley-scene.ts",
+          "sha256": "fabd7c16c9bb4179886ba3dfc180bb349dfd77603e518240501ed6a5ee1436de"
+        },
+        {
+          "path": "assets/template/valley-assets.ts",
+          "sha256": "926ef94ac7a43a30e01d262afd5d89ef1f68691d8c5375266eab8f707a1f79d4"
+        },
+        {
+          "path": "assets/template/scenery-art.ts",
+          "sha256": "b600364a77d40e65d096717d2357fbe278fb4f061e873ef5a86ad452fa0ae917"
+        },
+        {
+          "path": "assets/template/painting-palettes.ts",
+          "sha256": "5730ce5712756578490e69fe267f3de7d100053c758999ba256b3044129e4065"
+        },
+        {
+          "path": "assets/template/scenery-presets.ts",
+          "sha256": "0245f53e41d1ca8e869d1cf864c415bf0277f094dd00b3764933fc146fbe3461"
+        },
+        {
+          "path": "assets/template/scenery-static.ts",
+          "sha256": "0636d5313de99913500ac1760c18f9db4c7fc41e244834a36fde344934416736"
+        },
+        {
+          "path": "assets/template/valley-fonts.css",
+          "sha256": "14cf7fcab8d968c3463398381bfdfa9d946b99ae63ccd6f7862c0bfd90dc8b5c"
+        },
+        {
+          "path": "assets/template/valley-footer.css",
+          "sha256": "3d604a1b1e9d9104db7a7cec6ae28b616f96c2d9c5f793835ad0463b8bdabb8f"
+        },
+        {
+          "path": "references/provenance.md",
+          "sha256": "241582e6b913b57be7889acc507e33e892f6a3d05356eb3e1f38f5b917ec85ea"
+        },
+        {
+          "path": "references/artwork-sources.json",
+          "sha256": "e79fd371a9a5c7504c38b48d27af2c985db17bb7d8232b13317c3b76f4039235"
+        }
+      ]
     }
   ]
 }

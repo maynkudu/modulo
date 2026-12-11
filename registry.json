@@ -4,6 +4,89 @@
   "homepage": "https://modulo-maynkudu.vercel.app",
   "items": [
     {
+      "name": "scenery-footer",
+      "title": "Scenery footer",
+      "description": "Painted landscapes with a wordmark behind the terrain, interactive dithering and a day-to-night cycle.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/scenery-footer/assets/template/ValleyFooter.tsx",
+          "type": "registry:component",
+          "target": "components/scenery-footer/ValleyFooter.tsx"
+        },
+        {
+          "path": "src/registry/scenery-footer/assets/template/valley-scene.ts",
+          "type": "registry:lib",
+          "target": "components/scenery-footer/valley-scene.ts"
+        },
+        {
+          "path": "src/registry/scenery-footer/assets/template/valley-assets.ts",
+          "type": "registry:lib",
+          "target": "components/scenery-footer/valley-assets.ts"
+        },
+        {
+          "path": "src/registry/scenery-footer/assets/template/scenery-art.ts",
+          "type": "registry:lib",
+          "target": "components/scenery-footer/scenery-art.ts"
+        },
+        {
+          "path": "src/registry/scenery-footer/assets/template/painting-palettes.ts",
+          "type": "registry:lib",
+          "target": "components/scenery-footer/painting-palettes.ts"
+        },
+        {
+          "path": "src/registry/scenery-footer/assets/template/scenery-presets.ts",
+          "type": "registry:lib",
+          "target": "components/scenery-footer/scenery-presets.ts"
+        },
+        {
+          "path": "src/registry/scenery-footer/assets/template/scenery-static.ts",
+          "type": "registry:lib",
+          "target": "components/scenery-footer/scenery-static.ts"
+        },
+        {
+          "path": "src/registry/scenery-footer/assets/template/valley-fonts.css",
+          "type": "registry:file",
+          "target": "components/scenery-footer/valley-fonts.css"
+        },
+        {
+          "path": "src/registry/scenery-footer/assets/template/valley-footer.css",
+          "type": "registry:file",
+          "target": "components/scenery-footer/valley-footer.css"
+        },
+        {
+          "path": "src/registry/scenery-footer/references/provenance.md",
+          "type": "registry:file",
+          "target": "components/scenery-footer/PROVENANCE.md"
+        },
+        {
+          "path": "src/registry/scenery-footer/references/artwork-sources.json",
+          "type": "registry:file",
+          "target": "components/scenery-footer/artwork-sources.json"
+        }
+      ],
+      "meta": {
+        "media": {
+          "thumbnail": {
+            "alt": "The maynkudu wordmark behind a painted alpine meadow with a dithered sky.",
+            "width": 720,
+            "height": 480,
+            "type": "image/jpeg",
+            "url": "https://modulo-maynkudu.vercel.app/media/scenery-footer.jpg"
+          },
+          "video": {
+            "width": 720,
+            "height": 480,
+            "type": "video/mp4",
+            "duration": 5,
+            "url": "https://modulo-maynkudu.vercel.app/media/scenery-footer.mp4"
+          }
+        }
+      },
+      "type": "registry:component"
+    },
+    {
       "name": "morphing-reply-bar",
       "title": "Morphing reply bar",
       "description": "A compact action bar that expands into a reply field.",

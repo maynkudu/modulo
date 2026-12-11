@@ -43,6 +43,7 @@ import { LiquidDatepicker } from "../src/registry/liquid-datepicker/LiquidDatepi
 import { Circe } from "../src/registry/circe/Circe";
 import { CdCollection, cdAlbums, type CdLayout } from "../src/registry/cd-collection/CdCollection";
 import { Cache } from "three";
+import { SceneryFooterCapture } from "./scenery-footer-media";
 
 const cubeArchiveCaptureSources = new Map([
   ["india-main.avif", "__CUBE_ARCHIVE_INDIA_MAIN__"],
@@ -539,6 +540,7 @@ function TrackCapture() {
 function MediaPreview() {
   const name = new URLSearchParams(location.search).get("component");
   if (name && ["morphing-reply-bar", "pull-to-search", "particle-reveal", "ripple-transition", "pull-theme-changer"].includes(name)) return <ReferenceComponentsCapture name={name} />;
+  if (name === "scenery-footer") return <SceneryFooterCapture />;
   if (name === "gemini-image-preloader") return <GeminiPreloaderCapture />;
   if (name === "circe") return <Circe capture startAt={3} onReady={() => markReady(true)} />;
   if (name === "cd-collection") return <CdCollectionCapture />;
