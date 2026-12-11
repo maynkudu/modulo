@@ -1306,6 +1306,165 @@
           "sha256": "362f4eeb8d10bf1aea1d94ff406be9ea7bcff0b5f43d7ea4c0da84cb219a0ef3"
         }
       ]
+    },
+    {
+      "name": "morphing-reply-bar",
+      "repository": "maynkudu/modulo-morphing-reply-bar",
+      "files": [
+        {
+          "path": "CREDITS.md",
+          "sha256": "f8daf13bde96b706f5fc61336ba9f49e55bd4aea51cf8d78c93eeb8da22fa06b"
+        },
+        {
+          "path": "ReferenceReplyBar.tsx",
+          "sha256": "1e9fcd9b938e7b611d482c240ab1b687a3e66a581de85f6ccff0f4bd8cf70f17"
+        },
+        {
+          "path": "reference-icons.tsx",
+          "sha256": "3712486dca0b21dcb88c66115b918c9eb2a8e98b42af2cff8632cd1503c4fdea"
+        },
+        {
+          "path": "reference-reply-bar.module.css",
+          "sha256": "f86baf112deef04fb10958051a2cdf35d2003578e152c74aa594fc743bcc4520"
+        }
+      ],
+      "revision": "b4c92d892b4b4e309c5dcfdbd19a239c741f5df7"
+    },
+    {
+      "name": "pull-to-search",
+      "repository": "maynkudu/modulo-pull-to-search",
+      "files": [
+        {
+          "path": "CREDITS.md",
+          "sha256": "7f31d505f90bd5b4d06b64864f1e78ff72b1c970cea9e1e791b8a11ae09ae062"
+        },
+        {
+          "path": "PullToSearch.tsx",
+          "sha256": "63fd9d7161d5102bbc05da7a5ed37ca94e240a89361b50e955d2731ea617caa7"
+        },
+        {
+          "path": "pull-to-search.module.css",
+          "sha256": "267ee9965175872700faeb28b4eb996d3bad1254e31c4f38adb9d91074302e79"
+        }
+      ],
+      "revision": "50f95a22cdef05b956d3e044775f78fce024346c"
+    },
+    {
+      "name": "ripple-transition",
+      "repository": "maynkudu/modulo-ripple-transition",
+      "files": [
+        {
+          "path": "CREDITS.md",
+          "sha256": "de4127531703f887cf1bdb272d6d53499eb61c419cc11b747bd98a04a5c90be7"
+        },
+        {
+          "path": "images.ts",
+          "sha256": "435de9ef4cba35831a3b85330db05055f8b88a02143100fdeb302ce353f2d6a3"
+        },
+        {
+          "path": "kitesmotion-ripple-preview.module.css",
+          "sha256": "ad06248dfceceef82ab5389d7251359f5990c6998163d9b961379bd4c814419a"
+        },
+        {
+          "path": "kitesmotion-ripple-preview.tsx",
+          "sha256": "a438753a3e286931543b9a25b86d28b6e4e157981e8927b90c9ab04f00a5e4c9"
+        },
+        {
+          "path": "ripple-renderer.ts",
+          "sha256": "f54841889023ba41ca307c138d58bc5b9367cefdd6f1a4c4ed0f8b7595b85bf6"
+        },
+        {
+          "path": "ripple-sequence.ts",
+          "sha256": "551c69a024f53c709b9b6f33c3157c573b4559b4b136e2e5caae1e53a7be5175"
+        },
+        {
+          "path": "ripple-shaders.ts",
+          "sha256": "a3afb2ae96f47ac3d44eed1c024790ae6d2b73e6aed3c9d79ef26818d8899cc4"
+        }
+      ],
+      "revision": "15aa4b52fcec5b2c95abed5679c0a00e37f143f0"
+    },
+    {
+      "name": "pull-theme-changer",
+      "repository": "maynkudu/modulo-pull-theme-changer",
+      "files": [
+        {
+          "path": "CREDITS.md",
+          "sha256": "f49f88c6fb90ea59c71f51c55e787abe6731fdaed816fe1cd97b662b21af2688"
+        },
+        {
+          "path": "SeanRevised.tsx",
+          "sha256": "663af567f7717d74b0bd57ffe3c4ac91b1270dce23f9b0c073e1e4ebccc37d62"
+        },
+        {
+          "path": "baseline-dots.json",
+          "sha256": "46ad943da4196163135220d12a4243224eda511644a0ed45938060681b08bb95"
+        },
+        {
+          "path": "control-dots.json",
+          "sha256": "677cf45169d3b6240a5229b74c58a04c0fd1a7d481b8678a041c45c378817a1b"
+        },
+        {
+          "path": "sean-revised.module.css",
+          "sha256": "16359708d65084d93ac1a81da111bf8ad8f69297546de3b26fd5628fe4aa4327"
+        }
+      ],
+      "revision": "8349951a67a919ede352b58c1b48024e95549f13"
+    },
+    {
+      "name": "particle-reveal",
+      "repository": "maynkudu/modulo-particle-reveal",
+      "files": [
+        {
+          "path": "CREDITS.md",
+          "sha256": "943a4e50398ef714928a0b3ba0498e02b958704375d5a6a49c2edd194d2f09df"
+        },
+        {
+          "path": "ParticleReveal.tsx",
+          "sha256": "857296a9f351c6bd1a3476d1258a8dfb759a31aaf3651dbb25d72bcaad241ce4"
+        },
+        {
+          "path": "player-document.ts",
+          "sha256": "43ed72cc929e251cfce9216b872562e66594cc85bd8ff78936fdd3862154ed2f"
+        },
+        {
+          "path": "player.css",
+          "sha256": "eeba3641ff1bc7390885bd6eb7d96b7ad1961b6cf2110cf4cc5c539299d9634d"
+        },
+        {
+          "path": "player.jsx",
+          "sha256": "2d9ab7ee4d782bb5f70cb774cbb821ca4b9e7c32ac2cfef9fef4fa2687200784"
+        },
+        {
+          "path": "recovered/control-classes.mjs",
+          "sha256": "b907fa805b1578767b5ffea2ebc6fd14ba58f8efeb7d75447e4f95343b8b1593"
+        },
+        {
+          "path": "recovered/controls.mjs",
+          "sha256": "138292a0a2a408f4020b5b33ff1cf7d14ef541bd752438a03b395c0bacca345d"
+        },
+        {
+          "path": "recovered/particle.mjs",
+          "sha256": "efc3c6f4e1dc714461bdc6a61b19a478d8f41972c44039db4c864c3d1ccf3325"
+        },
+        {
+          "path": "recovered/runtime.mjs",
+          "sha256": "5c5a17783faad4fbe84b70f4f59fa153171eef93a2bd58d915282ae0f70f58a7"
+        },
+        {
+          "path": "recovered/settings.mjs",
+          "sha256": "3c1654c996d9e0bd507ed7ed43bd28f90c32452b11a3af37bd9c1ab2062bab20"
+        },
+        {
+          "path": "recovered/store.mjs",
+          "sha256": "1cf5b2595faee03db9170ea0c1a023acf4029280e55eb920c2bc35987f06a716"
+        },
+        {
+          "path": "recovered/three.mjs",
+          "sha256": "184905f168666cbbe0a8e6382bfc1c210fbafd080973abc885a8579f011232f1"
+        }
+      ],
+      "revision": "841e8e6bfaefa5f9fc2a1d05aeace2e4a38d7431"
     }
   ]
 }

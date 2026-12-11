@@ -4,6 +4,305 @@
   "homepage": "https://modulo-maynkudu.vercel.app",
   "items": [
     {
+      "name": "morphing-reply-bar",
+      "title": "Morphing reply bar",
+      "description": "A compact action bar that expands into a reply field.",
+      "dependencies": [
+        "runeicons-react@^0.1.1"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/morphing-reply-bar/CREDITS.md",
+          "type": "registry:file",
+          "target": "components/morphing-reply-bar/CREDITS.md"
+        },
+        {
+          "path": "src/registry/morphing-reply-bar/ReferenceReplyBar.tsx",
+          "type": "registry:component",
+          "target": "components/morphing-reply-bar/ReferenceReplyBar.tsx"
+        },
+        {
+          "path": "src/registry/morphing-reply-bar/reference-icons.tsx",
+          "type": "registry:component",
+          "target": "components/morphing-reply-bar/reference-icons.tsx"
+        },
+        {
+          "path": "src/registry/morphing-reply-bar/reference-reply-bar.module.css",
+          "type": "registry:file",
+          "target": "components/morphing-reply-bar/reference-reply-bar.module.css"
+        }
+      ],
+      "meta": {
+        "media": {
+          "thumbnail": {
+            "alt": "A compact action bar that expands into a reply field.",
+            "width": 720,
+            "height": 480,
+            "type": "image/jpeg",
+            "url": "https://modulo-maynkudu.vercel.app/media/morphing-reply-bar.jpg"
+          },
+          "video": {
+            "width": 720,
+            "height": 480,
+            "type": "video/mp4",
+            "duration": 5,
+            "url": "https://modulo-maynkudu.vercel.app/media/morphing-reply-bar.mp4"
+          }
+        }
+      },
+      "type": "registry:component"
+    },
+    {
+      "name": "pull-to-search",
+      "title": "Pull to search",
+      "description": "Pull down to expand a search field over a filterable catalog.",
+      "dependencies": [
+        "runeicons-react@^0.1.1"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/pull-to-search/CREDITS.md",
+          "type": "registry:file",
+          "target": "components/pull-to-search/CREDITS.md"
+        },
+        {
+          "path": "src/registry/pull-to-search/PullToSearch.tsx",
+          "type": "registry:component",
+          "target": "components/pull-to-search/PullToSearch.tsx"
+        },
+        {
+          "path": "src/registry/pull-to-search/pull-to-search.module.css",
+          "type": "registry:file",
+          "target": "components/pull-to-search/pull-to-search.module.css"
+        }
+      ],
+      "meta": {
+        "media": {
+          "thumbnail": {
+            "alt": "Pull down to expand a search field over a filterable catalog.",
+            "width": 720,
+            "height": 720,
+            "type": "image/jpeg",
+            "url": "https://modulo-maynkudu.vercel.app/media/pull-to-search.jpg"
+          },
+          "video": {
+            "width": 720,
+            "height": 720,
+            "type": "video/mp4",
+            "duration": 5,
+            "url": "https://modulo-maynkudu.vercel.app/media/pull-to-search.mp4"
+          }
+        }
+      },
+      "type": "registry:component"
+    },
+    {
+      "name": "particle-reveal",
+      "title": "Particle reveal",
+      "description": "Falling particles build an image before resolving into the photograph.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/particle-reveal/CREDITS.md",
+          "type": "registry:file",
+          "target": "components/particle-reveal/CREDITS.md"
+        },
+        {
+          "path": "src/registry/particle-reveal/ParticleReveal.tsx",
+          "type": "registry:component",
+          "target": "components/particle-reveal/ParticleReveal.tsx"
+        },
+        {
+          "path": "src/registry/particle-reveal/player-document.ts",
+          "type": "registry:lib",
+          "target": "components/particle-reveal/player-document.ts"
+        },
+        {
+          "path": "src/registry/particle-reveal/player.css",
+          "type": "registry:file",
+          "target": "components/particle-reveal/player.css"
+        },
+        {
+          "path": "src/registry/particle-reveal/player.jsx",
+          "type": "registry:component",
+          "target": "components/particle-reveal/player.jsx"
+        },
+        {
+          "path": "src/registry/particle-reveal/recovered/control-classes.mjs",
+          "type": "registry:lib",
+          "target": "components/particle-reveal/recovered/control-classes.mjs"
+        },
+        {
+          "path": "src/registry/particle-reveal/recovered/controls.mjs",
+          "type": "registry:lib",
+          "target": "components/particle-reveal/recovered/controls.mjs"
+        },
+        {
+          "path": "src/registry/particle-reveal/recovered/particle.mjs",
+          "type": "registry:lib",
+          "target": "components/particle-reveal/recovered/particle.mjs"
+        },
+        {
+          "path": "src/registry/particle-reveal/recovered/runtime.mjs",
+          "type": "registry:lib",
+          "target": "components/particle-reveal/recovered/runtime.mjs"
+        },
+        {
+          "path": "src/registry/particle-reveal/recovered/settings.mjs",
+          "type": "registry:lib",
+          "target": "components/particle-reveal/recovered/settings.mjs"
+        },
+        {
+          "path": "src/registry/particle-reveal/recovered/store.mjs",
+          "type": "registry:lib",
+          "target": "components/particle-reveal/recovered/store.mjs"
+        },
+        {
+          "path": "src/registry/particle-reveal/recovered/three.mjs",
+          "type": "registry:lib",
+          "target": "components/particle-reveal/recovered/three.mjs"
+        }
+      ],
+      "meta": {
+        "media": {
+          "thumbnail": {
+            "alt": "Falling particles build an image before resolving into the photograph.",
+            "width": 720,
+            "height": 720,
+            "type": "image/jpeg",
+            "url": "https://modulo-maynkudu.vercel.app/media/particle-reveal.jpg"
+          },
+          "video": {
+            "width": 720,
+            "height": 720,
+            "type": "video/mp4",
+            "duration": 5,
+            "url": "https://modulo-maynkudu.vercel.app/media/particle-reveal.mp4"
+          }
+        }
+      },
+      "type": "registry:component"
+    },
+    {
+      "name": "ripple-transition",
+      "title": "Ripple transition",
+      "description": "Change photos through a ripple that starts where you press.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/ripple-transition/CREDITS.md",
+          "type": "registry:file",
+          "target": "components/ripple-transition/CREDITS.md"
+        },
+        {
+          "path": "src/registry/ripple-transition/images.ts",
+          "type": "registry:lib",
+          "target": "components/ripple-transition/images.ts"
+        },
+        {
+          "path": "src/registry/ripple-transition/kitesmotion-ripple-preview.module.css",
+          "type": "registry:file",
+          "target": "components/ripple-transition/kitesmotion-ripple-preview.module.css"
+        },
+        {
+          "path": "src/registry/ripple-transition/kitesmotion-ripple-preview.tsx",
+          "type": "registry:component",
+          "target": "components/ripple-transition/kitesmotion-ripple-preview.tsx"
+        },
+        {
+          "path": "src/registry/ripple-transition/ripple-renderer.ts",
+          "type": "registry:lib",
+          "target": "components/ripple-transition/ripple-renderer.ts"
+        },
+        {
+          "path": "src/registry/ripple-transition/ripple-sequence.ts",
+          "type": "registry:lib",
+          "target": "components/ripple-transition/ripple-sequence.ts"
+        },
+        {
+          "path": "src/registry/ripple-transition/ripple-shaders.ts",
+          "type": "registry:lib",
+          "target": "components/ripple-transition/ripple-shaders.ts"
+        }
+      ],
+      "meta": {
+        "media": {
+          "thumbnail": {
+            "alt": "Change photos through a ripple that starts where you press.",
+            "width": 720,
+            "height": 720,
+            "type": "image/jpeg",
+            "url": "https://modulo-maynkudu.vercel.app/media/ripple-transition.jpg"
+          },
+          "video": {
+            "width": 720,
+            "height": 720,
+            "type": "video/mp4",
+            "duration": 5,
+            "url": "https://modulo-maynkudu.vercel.app/media/ripple-transition.mp4"
+          }
+        }
+      },
+      "type": "registry:component"
+    },
+    {
+      "name": "pull-theme-changer",
+      "title": "Pull theme changer",
+      "description": "A spring cord cycles through Night, Dawn, Day and Dusk.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/pull-theme-changer/CREDITS.md",
+          "type": "registry:file",
+          "target": "components/pull-theme-changer/CREDITS.md"
+        },
+        {
+          "path": "src/registry/pull-theme-changer/SeanRevised.tsx",
+          "type": "registry:component",
+          "target": "components/pull-theme-changer/SeanRevised.tsx"
+        },
+        {
+          "path": "src/registry/pull-theme-changer/baseline-dots.json",
+          "type": "registry:file",
+          "target": "components/pull-theme-changer/baseline-dots.json"
+        },
+        {
+          "path": "src/registry/pull-theme-changer/control-dots.json",
+          "type": "registry:file",
+          "target": "components/pull-theme-changer/control-dots.json"
+        },
+        {
+          "path": "src/registry/pull-theme-changer/sean-revised.module.css",
+          "type": "registry:file",
+          "target": "components/pull-theme-changer/sean-revised.module.css"
+        }
+      ],
+      "meta": {
+        "media": {
+          "thumbnail": {
+            "alt": "A spring cord cycles through Night, Dawn, Day and Dusk.",
+            "width": 720,
+            "height": 720,
+            "type": "image/jpeg",
+            "url": "https://modulo-maynkudu.vercel.app/media/pull-theme-changer.jpg"
+          },
+          "video": {
+            "width": 720,
+            "height": 720,
+            "type": "video/mp4",
+            "duration": 5,
+            "url": "https://modulo-maynkudu.vercel.app/media/pull-theme-changer.mp4"
+          }
+        }
+      },
+      "type": "registry:component"
+    },
+    {
       "name": "dot-orb",
       "title": "Dot orb",
       "description": "An interactive dot orb that reacts to your microphone or an audio file.",

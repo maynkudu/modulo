@@ -20,6 +20,11 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
     ".plannotator/**",
+    ".private-registry/**",
+    // Recovered browser modules and their generated player retain upstream code.
+    "src/registry/particle-reveal/recovered/**",
+    "src/registry/particle-reveal/player.jsx",
+    "src/registry/particle-reveal/player-document.ts",
     "reference/**",
   ]),
 ]);
