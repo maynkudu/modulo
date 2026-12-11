@@ -206,7 +206,7 @@
     {
       "name": "liquid-datepicker",
       "title": "Liquid datepicker",
-      "description": "A date picker that opens into a month grid through a liquid droplet transition.",
+      "description": "A date picker with bubble droplets and a liquid surface that grows around the calendar.",
       "dependencies": [],
       "registryDependencies": [],
       "files": [
@@ -224,7 +224,7 @@
       "meta": {
         "media": {
           "thumbnail": {
-            "alt": "A bubble calendar unfolds, then a liquid field flows across the dates.",
+            "alt": "A December 2026 calendar open beneath its pearl date trigger.",
             "width": 720,
             "height": 540,
             "type": "image/jpeg",

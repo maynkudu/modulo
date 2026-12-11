@@ -766,7 +766,7 @@ function LiquidDatepickerCapture() {
   const [revision, setRevision] = useState(0);
   useEffect(() => {
     let didOpen = false;
-    let didNavigate = false;
+    let monthMoves = 0;
     let didSelect = false;
     let didCloseBubble = false;
     let didOpenFluid = false;
@@ -780,41 +780,28 @@ function LiquidDatepickerCapture() {
         setOpen(true);
         didOpen = true;
       }
-      if (!didNavigate && seconds >= 1.65) {
+      if (seconds >= 1.65 && monthMoves < 7) {
         document.querySelector<HTMLButtonElement>('[aria-label="Previous month"]')?.click();
-        didNavigate = true;
+        monthMoves += 1;
       }
       if (!didSelect && seconds >= 1.9) {
-        document.querySelector<HTMLButtonElement>('[data-date="2026-10-15"]')?.click();
+        document.querySelector<HTMLButtonElement>('[data-date="2026-4-15"]')?.click();
         didSelect = true;
       }
-      if (!didCloseBubble && seconds >= 3.8) {
+      if (!didCloseBubble && seconds >= 2.9) {
         setOpen(false);
         didCloseBubble = true;
       }
-      if (seconds >= 4.6) setVariant("fluid");
+      if (seconds >= 4.55) setVariant("fluid");
       if (!didOpenFluid && seconds >= 5.0) {
         setOpen(true);
         didOpenFluid = true;
       }
-      if (typeof seconds === "number" && seconds >= 5.8 && seconds < 7.4) {
-        const root = document.querySelector<HTMLElement>(".datepicker-media .ld-root");
-        const bounds = root?.getBoundingClientRect();
-        if (root && bounds) {
-          const progress = (seconds - 5.8) / 1.6;
-          root.dispatchEvent(new PointerEvent("pointermove", {
-            bubbles: true,
-            pointerType: "mouse",
-            clientX: bounds.left + bounds.width * (.12 + .76 * progress),
-            clientY: bounds.top + bounds.height * (.42 + .14 * Math.sin(progress * Math.PI * 2)),
-          }));
-        }
-      }
-      if (!didCloseFluid && seconds >= 7.9) {
+      if (!didCloseFluid && seconds >= 7.2) {
         setOpen(false);
         didCloseFluid = true;
       }
-      if (!didReset && seconds >= 9.1) {
+      if (!didReset && seconds >= 8.6) {
         setOpen(false);
         setVariant("bubble");
         setRevision(value => value + 1);
