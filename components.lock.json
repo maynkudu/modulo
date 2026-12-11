@@ -1465,6 +1465,45 @@
         }
       ],
       "revision": "841e8e6bfaefa5f9fc2a1d05aeace2e4a38d7431"
+    },
+    {
+      "name": "gemini-image-preloader",
+      "repository": "maynkudu/modulo-gemini-image-preloader",
+      "revision": "5005380ea941252286bf98168b731c68a84248c1",
+      "files": [
+        {
+          "path": "ImagePreloader.tsx",
+          "sha256": "42f162215e77d2f0d041eac8acfbfe57319b0139076b87a7f320b6b16b89d858"
+        },
+        {
+          "path": "engine.ts",
+          "sha256": "0ebd336bee4d290adb7127854f623a9c233175c1895fa63e1664ce26652b3540"
+        },
+        {
+          "path": "shaders.ts",
+          "sha256": "ecb4c8222b462b50641eb2a5857310911c7ffa99e1d043abc537323ca75196de"
+        },
+        {
+          "path": "mask.ts",
+          "sha256": "8bffaf00bf2070be512e23c27da6b435c170f7bbb16e75abd8c5b9780fc8eb0a"
+        },
+        {
+          "path": "image-preloader.css",
+          "sha256": "8c1420859f2c3f798d8478aff3d9ec8a2a4763c9ec2dc8a1df7c2bf7e2183b0d"
+        },
+        {
+          "path": "CREDITS.md",
+          "sha256": "6c36ae9db2a8ad36ef55a74ff327cd8931ded8159da8f0675221a4a0ff956143"
+        },
+        {
+          "path": "provenance.json",
+          "sha256": "a5c1ef8d2fcf317974da1df17aa949eb1348d3a48f7bd9e34b891eb0eb966818"
+        },
+        {
+          "path": "README.md",
+          "sha256": "4d253d9677bb956624501242a5fdabe60c0cb8f12feeecc5daf1ebeffea50ce4"
+        }
+      ]
     }
   ]
 }

@@ -41,6 +41,7 @@ const specifications = [
   { name: "ripple-transition", flow: "ripple-transition-interaction", pause: 5500, seek: 0, thumbnailSeek: 1.2, movePointer: false },
   { name: "pull-theme-changer", flow: "pull-theme-changer-interaction", pause: 5500, seek: 0, thumbnailSeek: 1.2, movePointer: false },
 
+  { name: "gemini-image-preloader", flow: "gemini-rgb-loading-loop", pause: 5500, seek: 0, thumbnailSeek: 1.25, movePointer: false },
   { name: "pond", flow: "pond-fish-wakes", pause: 6500, seek: 1, thumbnailSeek: 1.8, movePointer: false },
   { name: "circe", flow: "circe-eye-moon-wine", pause: 5400, seek: 0, thumbnailSeek: 1.75, movePointer: false },
   { name: "cd-collection", flow: "cd-collection-layouts-and-lid", pause: 6000, seek: 0, thumbnailSeek: 4.9, movePointer: false },
@@ -91,6 +92,7 @@ const captures = selectedItems.map((entry) => {
 });
 const ambient = new Set(["circe", "proving-ground", "bmw-m5-competition", "porsche-gt3rs", "dot-orb", "image-mosaic", "thermal-image", "halftone", "portrait-wave", "eyespice", "brick-noise", "sprite-racer", "logo-refraction", "textured-glass", "diwali-26", "root-infection", "nilkamal", "interactive-art"]);
 ambient.add("pond");
+ambient.add("gemini-image-preloader");
 for (const { entry } of captures) verifyMediaMetadata(entry);
 
 const workspace = resolve(root, process.env.MODULO_MEDIA_WORKSPACE ?? resolve(homedir(), ".webreel/modulo-component-media"));

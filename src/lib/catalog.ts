@@ -334,6 +334,20 @@ export const liquidInput = {
   ],
 } satisfies RegistryItem;
 
+export const geminiImagePreloader = {
+  name: "gemini-image-preloader" as const,
+  type: "registry:component",
+  title: "Gemini image preloader",
+  description: "RGB particles reveal a loaded image or gather into a question mark when loading fails.",
+  dependencies: [],
+  registryDependencies: [],
+  files: [
+    { path: "src/registry/gemini-image-preloader/ImagePreloader.tsx", target: "components/gemini-image-preloader/ImagePreloader.tsx", type: "registry:component" },
+    ...["engine.ts", "shaders.ts", "mask.ts"].map(file => ({ path: `src/registry/gemini-image-preloader/${file}`, target: `components/gemini-image-preloader/${file}`, type: "registry:lib" as const })),
+    ...["image-preloader.css", "CREDITS.md", "provenance.json", "README.md"].map(file => ({ path: `src/registry/gemini-image-preloader/${file}`, target: `components/gemini-image-preloader/${file}`, type: "registry:file" as const })),
+  ],
+} satisfies RegistryItem;
+
 /** Date picker with bubble droplets and a connected liquid surface mode. */
 export const liquidDatepicker = {
   name: "liquid-datepicker" as const,
@@ -543,6 +557,13 @@ export const catalogItems = [{
   seoDescription: "A spring cord cycles through Night, Dawn, Day and Dusk. Try the interactive preview and install with an active Modulo key.",
   attribution: { name: "Sean", url: "https://x.com/seanaiux", source: "https://x.com/seanaiux/status/2130683386759176557" },
   media: componentMedia({ name: pullThemeChanger.name, alt: "A spring cord cycles through Night, Dawn, Day and Dusk.", height: 1200, duration: 5 }),
+}, {
+  component: geminiImagePreloader,
+  addedAt: "2026-12-11",
+  keywords: ["image", "preloader", "loading", "RGB", "particles", "reveal", "error", "Gemini", "WebGL"],
+  seoDescription: "A React image preloader with an RGB particle field, luma-based image reveal, question-mark failure state, retry and reduced motion.",
+  attribution: { name: "Gemini, shared by Mark Ridder", url: "https://gemini.google.com/", source: "https://x.com/ridder_mark/status/2130965772524744716" },
+  media: componentMedia({ name: geminiImagePreloader.name, alt: "RGB dots flowing across a softly feathered square.", height: 1200, duration: 5 }),
 }, {
   component: dotOrb,
   addedAt: "2026-11-26",

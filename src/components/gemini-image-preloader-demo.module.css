@@ -1,0 +1,2 @@
+.artwork { display: grid; place-items: center; min-width: 0; padding: clamp(16px, 4vw, 40px); background: #0f0f0f; color: #ddd; }
+.artwork > :global(.gemini-image-preloader) { width: 100%; max-width: 600px; }
