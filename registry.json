@@ -1805,7 +1805,7 @@
     {
       "name": "pond",
       "title": "Pond",
-      "description": "A personal portfolio beneath a pond, with swimming fish, ripples and live text refraction.",
+      "description": "A personal portfolio beneath a pond, with swimming fish, project previews, experience and a butterfly that flies and returns.",
       "dependencies": [],
       "registryDependencies": [],
       "files": [
@@ -1840,14 +1840,24 @@
           "target": "components/pond/pond-water.ts"
         },
         {
+          "path": "src/registry/pond/pond-enhancements.ts",
+          "type": "registry:lib",
+          "target": "components/pond/pond-enhancements.ts"
+        },
+        {
+          "path": "src/registry/pond/pond-garden.ts",
+          "type": "registry:lib",
+          "target": "components/pond/pond-garden.ts"
+        },
+        {
+          "path": "src/registry/pond/pond-project-media.ts",
+          "type": "registry:lib",
+          "target": "components/pond/pond-project-media.ts"
+        },
+        {
           "path": "src/registry/pond/README.md",
           "type": "registry:file",
           "target": "components/pond/README.md"
-        },
-        {
-          "path": "src/registry/pond/CREDITS.md",
-          "type": "registry:file",
-          "target": "components/pond/CREDITS.md"
         },
         {
           "path": "src/registry/pond/INTER_OFL.txt",

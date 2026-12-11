@@ -1235,12 +1235,8 @@
     {
       "name": "pond",
       "repository": "maynkudu/modulo-pond",
-      "revision": "4c35c702ee624070257215a4efc2c14485f5bdfe",
+      "revision": "4ff558e3ad4dc0cb80a0328aea1c1144ebce0089",
       "files": [
-        {
-          "path": "CREDITS.md",
-          "sha256": "d4bb3bc28a32da03219a10265ae5e059ce5cd970022867b272639328526ed6ff"
-        },
         {
           "path": "INTER_OFL.txt",
           "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
@@ -1255,7 +1251,7 @@
         },
         {
           "path": "README.md",
-          "sha256": "521c2d7d4129b0d7e55167afde8bb29e7f4cfc3db52a23f565b556d74e85e374"
+          "sha256": "96d5cf29d3ae6c5ba91e2b4b2b1d75417824a0b152caf575abc8dc27b4d4c64a"
         },
         {
           "path": "page.tsx",
@@ -1263,11 +1259,11 @@
         },
         {
           "path": "pond-document.ts",
-          "sha256": "a845f09b7219cddffaf96828c247514d1d9e09ac5d6d8e2829ca855fae55b12f"
+          "sha256": "666ddb85aae2c226b365934c18689fc5281bd32915a410fc9f204c06695328a1"
         },
         {
           "path": "pond-runtime.ts",
-          "sha256": "9c573d4002484b2581626dcc640e979cb1bebe4015ad036e19c9e8a4ecc1628d"
+          "sha256": "0f97ca4ea6ad23351d22ab0fe6d5be0f2038d352016ffc7cf7667a4716badf88"
         },
         {
           "path": "pond-styles.ts",
@@ -1275,15 +1271,27 @@
         },
         {
           "path": "pond-water.ts",
-          "sha256": "b59d85ad707d47cd119a6de8dd3f04d15a944cb7086e8955c41927ee605d58d1"
+          "sha256": "5b1f1a66c683cc2f1cb1bfe45b91d860d31dad56aaaf603329254210d5791e5e"
         },
         {
           "path": "types.ts",
-          "sha256": "50fac18d65df677c92dc7fc19699aa7159c327e1aeeeccb7b358dbeca576f7d7"
+          "sha256": "b6b296809156525e013f58a630fc5fd168100deb52b06a9eea3460a8fa37c715"
         },
         {
           "path": "verify-source.mjs",
-          "sha256": "5e1f43d03b9bddb96b99feaa0967fe8af29fa777bf234ea57012b208ad1209b0"
+          "sha256": "a76da1dccaccd6e5adb6b8be96e8a5b95cbbf75ea57f83aa3faf393540d9a46d"
+        },
+        {
+          "path": "pond-enhancements.ts",
+          "sha256": "ab6f90f7c9bc6eae203e26a074142855c43f13af8b06a4d039f415fe36096541"
+        },
+        {
+          "path": "pond-garden.ts",
+          "sha256": "db6f412fbd986fd98617aabaa61abb8ab6c56b75ed8c043fd1ac17d9f1282e60"
+        },
+        {
+          "path": "pond-project-media.ts",
+          "sha256": "362f4eeb8d10bf1aea1d94ff406be9ea7bcff0b5f43d7ea4c0da84cb219a0ef3"
         }
       ]
     }
