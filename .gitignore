@@ -102,3 +102,8 @@ next-env.d.ts
 
 /src/registry/harmonium/
 /src/registry/pond/
+/src/registry/morphing-reply-bar/
+/src/registry/pull-to-search/
+/src/registry/particle-reveal/
+/src/registry/ripple-transition/
+/src/registry/pull-theme-changer/

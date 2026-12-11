@@ -1,3 +1,5 @@
+import { morphingReplyBar, pullToSearch, particleReveal, rippleTransition, pullThemeChanger } from "./reference-components";
+export { morphingReplyBar, pullToSearch, particleReveal, rippleTransition, pullThemeChanger } from "./reference-components";
 import type { RegistryItem } from "shadcn/schema";
 import { cubeArchive, spriteRacer, provingGround, pond } from "./page-catalog";
 import { motionCatalogItems } from "./motion-catalog";
@@ -507,6 +509,41 @@ export const renderCatalogItems = [{
 }] satisfies CatalogItem[];
 
 export const catalogItems = [{
+  component: morphingReplyBar,
+  addedAt: "2026-12-11",
+  keywords: ["morphing", "reply", "bar", "React", "interaction", "animation"],
+  seoDescription: "A compact action bar that expands into a reply field. Try the interactive preview and install with an active Modulo key.",
+  attribution: { name: "Marked", url: "https://x.com/trymarked", source: "https://x.com/trymarked/status/2130983408058736750" },
+  media: componentMedia({ name: morphingReplyBar.name, alt: "A compact action bar that expands into a reply field.", height: 800, duration: 5 }),
+}, {
+  component: pullToSearch,
+  addedAt: "2026-12-11",
+  keywords: ["pull", "to", "search", "React", "interaction", "animation"],
+  seoDescription: "Pull down to expand a search field over a filterable catalog. Try the interactive preview and install with an active Modulo key.",
+  attribution: { name: "Kavsoft", url: "https://x.com/_Kavsoft", source: "https://x.com/_Kavsoft/status/2131084914615525436" },
+  media: componentMedia({ name: pullToSearch.name, alt: "Pull down to expand a search field over a filterable catalog.", height: 1200, duration: 5 }),
+}, {
+  component: particleReveal,
+  addedAt: "2026-12-11",
+  keywords: ["particle", "reveal", "React", "interaction", "animation"],
+  seoDescription: "Falling particles build an image before resolving into the photograph. Try the interactive preview and install with an active Modulo key.",
+  attribution: { name: "Wojciech Zielinski", url: "https://x.com/zielinskiwoj", source: "https://x.com/zielinskiwoj/status/2130687200396279934" },
+  media: componentMedia({ name: particleReveal.name, alt: "Falling particles build an image before resolving into the photograph.", height: 1200, duration: 5 }),
+}, {
+  component: rippleTransition,
+  addedAt: "2026-12-11",
+  keywords: ["ripple", "transition", "React", "interaction", "animation"],
+  seoDescription: "Change photos through a ripple that starts where you press. Try the interactive preview and install with an active Modulo key.",
+  attribution: { name: "Kites Motion", url: "https://x.com/kitesmotion", source: "https://x.com/kitesmotion/status/2131135360050848007" },
+  media: componentMedia({ name: rippleTransition.name, alt: "Change photos through a ripple that starts where you press.", height: 1200, duration: 5 }),
+}, {
+  component: pullThemeChanger,
+  addedAt: "2026-12-11",
+  keywords: ["pull", "theme", "changer", "React", "interaction", "animation"],
+  seoDescription: "A spring cord cycles through Night, Dawn, Day and Dusk. Try the interactive preview and install with an active Modulo key.",
+  attribution: { name: "Sean", url: "https://x.com/seanaiux", source: "https://x.com/seanaiux/status/2130683386759176557" },
+  media: componentMedia({ name: pullThemeChanger.name, alt: "A spring cord cycles through Night, Dawn, Day and Dusk.", height: 1200, duration: 5 }),
+}, {
   component: dotOrb,
   addedAt: "2026-11-26",
   keywords: ["orb", "dots", "audio", "voice", "microphone", "equalizer", "visualizer", "canvas", "interactive", "hover"],

@@ -29,6 +29,14 @@ mkdirSync(outDir, { recursive: true });
 let active = null;
 let frameLimit = Infinity;
 const waits = [];
+async function bounded(promise, stage) {
+  let timer;
+  try {
+    return await Promise.race([promise, new Promise((_, reject) => {
+      timer = setTimeout(() => reject(new Error(`Capture stalled during ${stage}.`)), 20000);
+    })]);
+  } finally { clearTimeout(timer); }
+}
 
 globalThis.waitForCaptureFrames = ms => {
   if (!active) return new Promise(resolve => setTimeout(resolve, ms));
@@ -46,13 +54,13 @@ Recorder.prototype.captureLoop = async function (client) {
   try {
     while (this.running && this.frameCount < frameLimit) {
       this.timeline?.tick();
-      await client.Runtime.evaluate({ expression: `window.advanceOfflineCapture(${this.frameCount * 1000 / this.fps})` });
-      await client.Runtime.evaluate({ expression: "window.waitForCapturePaint()", awaitPromise: true });
-      const result = await this.raceStop(client.Page.captureScreenshot({ format: "jpeg", quality: 95, optimizeForSpeed: true }));
+      await bounded(client.Runtime.evaluate({ expression: `window.advanceOfflineCapture(${this.frameCount * 1000 / this.fps})` }), "animation advance");
+      await bounded(client.Runtime.evaluate({ expression: "window.waitForCapturePaint()", awaitPromise: true }), "paint");
+      const result = await bounded(this.raceStop(client.Page.captureScreenshot({ format: "jpeg", quality: 95, optimizeForSpeed: true })), "screenshot");
       if (!result) break;
       const bytes = Buffer.from(result.data, "base64");
       hashes.add(createHash("sha256").update(bytes).digest("hex"));
-      await this.writeFrame(bytes);
+      await bounded(this.writeFrame(bytes), "encoder write");
       this.frameCount++;
       for (let i = waits.length - 1; i >= 0; i--) if (this.frameCount >= waits[i].target) waits.splice(i, 1)[0].resolve();
       if (this.frameCount % 60 === 0) console.log(`Captured ${this.frameCount} frame samples`);

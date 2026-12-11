@@ -1,3 +1,4 @@
+import { ReferenceComponentsCapture } from "./reference-components-media";
 import { Halftone } from "../src/registry/halftone/Halftone";
 import { LiquidGold } from "../src/registry/liquid-gold/LiquidGold";
 import { ImageMosaic } from "../src/registry/image-mosaic/ImageMosaic";
@@ -536,6 +537,7 @@ function TrackCapture() {
 
 function MediaPreview() {
   const name = new URLSearchParams(location.search).get("component");
+  if (name && ["morphing-reply-bar", "pull-to-search", "particle-reveal", "ripple-transition", "pull-theme-changer"].includes(name)) return <ReferenceComponentsCapture name={name} />;
   if (name === "circe") return <Circe capture startAt={3} onReady={() => markReady(true)} />;
   if (name === "cd-collection") return <CdCollectionCapture />;
   if (name === "proving-ground") return <TrackCapture />;

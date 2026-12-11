@@ -35,6 +35,12 @@ for (let index = 0; index < args.length; index++) {
 if (dryRun && encodeOnly) throw new Error("--dry-run and --encode-only cannot be combined.");
 
 const specifications = [
+  { name: "morphing-reply-bar", flow: "morphing-reply-bar-interaction", pause: 5500, seek: 0, thumbnailSeek: 1.2, movePointer: false },
+  { name: "pull-to-search", flow: "pull-to-search-interaction", pause: 5500, seek: 0, thumbnailSeek: 1.2, movePointer: false },
+  { name: "particle-reveal", flow: "particle-reveal-interaction", pause: 5500, seek: 0, thumbnailSeek: 1.3, movePointer: false },
+  { name: "ripple-transition", flow: "ripple-transition-interaction", pause: 5500, seek: 0, thumbnailSeek: 1.2, movePointer: false },
+  { name: "pull-theme-changer", flow: "pull-theme-changer-interaction", pause: 5500, seek: 0, thumbnailSeek: 1.2, movePointer: false },
+
   { name: "pond", flow: "pond-fish-wakes", pause: 6500, seek: 1, thumbnailSeek: 1.8, movePointer: false },
   { name: "circe", flow: "circe-eye-moon-wine", pause: 5400, seek: 0, thumbnailSeek: 1.75, movePointer: false },
   { name: "cd-collection", flow: "cd-collection-layouts-and-lid", pause: 6000, seek: 0, thumbnailSeek: 4.9, movePointer: false },
@@ -182,6 +188,11 @@ if (!encodeOnly) {
   @font-face{font-family:GeistSans;src:url(data:font/woff2;base64,${geistFont.toString("base64")}) format("woff2")}
   @font-face{font-family:GlassDisplay;src:url(data:font/woff2;base64,${glassDisplayFont.toString("base64")}) format("woff2");font-weight:200 700}
   @font-face{font-family:GlassSerif;src:url(data:font/woff2;base64,${glassSerifFont.toString("base64")}) format("woff2")}
+  .reference-media{width:100%;height:100%;display:grid;place-items:center;overflow:hidden;font-family:Inter,Arial,sans-serif;background:#090909;color:#eee}
+  .reference-media-morphing-reply-bar{background:#f1f1f1;color:#282828;padding:32px}
+  .reference-media-pull-theme-changer{background:#05090a}
+  .reference-media-ripple-transition{padding:28px;background:#fafafa;color:#182126}.reference-media-ripple-transition>section{grid-template-columns:minmax(0,1.35fr) minmax(220px,.65fr);align-items:center}.reference-media input:focus,.reference-media section:focus{outline:none}
+  .reference-media-particle-reveal{background:#000}
   *{box-sizing:border-box}html,body,#root{margin:0;width:100%;height:100%;overflow:hidden;background:#050304;color:#c9bfc1;font-family:GeistMono,monospace}
   .media-scene{width:100%!important;height:100%!important;min-height:0!important;aspect-ratio:auto!important}
   #root>.m5-studio{width:100%;height:100%;border-radius:0}
