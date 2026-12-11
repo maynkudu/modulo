@@ -38,6 +38,7 @@ import { CubeArchivePage } from "../src/registry/cube-archive/CubeArchivePage";
 import { cubeArchiveProjects } from "../src/lib/cube-archive-projects";
 import { LiquidGlass } from "../src/registry/liquid-glass/liquid-glass";
 import { LiquidInput } from "../src/registry/liquid-input/LiquidInput";
+import { ImagePreloader } from "../src/registry/gemini-image-preloader/ImagePreloader";
 import { LiquidDatepicker } from "../src/registry/liquid-datepicker/LiquidDatepicker";
 import { Circe } from "../src/registry/circe/Circe";
 import { CdCollection, cdAlbums, type CdLayout } from "../src/registry/cd-collection/CdCollection";
@@ -538,6 +539,7 @@ function TrackCapture() {
 function MediaPreview() {
   const name = new URLSearchParams(location.search).get("component");
   if (name && ["morphing-reply-bar", "pull-to-search", "particle-reveal", "ripple-transition", "pull-theme-changer"].includes(name)) return <ReferenceComponentsCapture name={name} />;
+  if (name === "gemini-image-preloader") return <GeminiPreloaderCapture />;
   if (name === "circe") return <Circe capture startAt={3} onReady={() => markReady(true)} />;
   if (name === "cd-collection") return <CdCollectionCapture />;
   if (name === "proving-ground") return <TrackCapture />;
@@ -759,6 +761,24 @@ function DownloadCapture() {
   return <section className="download-media">
     <MultiStepDownload size={153} state={state} onActivate={() => start()} />
     <span className="download-media-rest" aria-hidden="true" />
+  </section>;
+}
+
+function GeminiPreloaderCapture() {
+  useEffect(() => {
+    function ready() {
+      if (document.querySelector('.gemini-preloader-media canvas[data-renderer="ready"]')) {
+        observer.disconnect();
+        markReady(true);
+      }
+    }
+    const observer = new MutationObserver(ready);
+    observer.observe(document.body, { subtree: true, attributes: true, attributeFilter: ["data-renderer"] });
+    ready();
+    return () => observer.disconnect();
+  }, []);
+  return <section className="gemini-preloader-media" style={{ display: "grid", placeItems: "center", width: "100%", height: "100%", padding: 24, background: "#0f0f0f" }}>
+    <ImagePreloader alt="Image loading" />
   </section>;
 }
 

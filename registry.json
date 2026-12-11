@@ -303,6 +303,74 @@
       "type": "registry:component"
     },
     {
+      "name": "gemini-image-preloader",
+      "title": "Gemini image preloader",
+      "description": "RGB particles reveal a loaded image or gather into a question mark when loading fails.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/gemini-image-preloader/ImagePreloader.tsx",
+          "type": "registry:component",
+          "target": "components/gemini-image-preloader/ImagePreloader.tsx"
+        },
+        {
+          "path": "src/registry/gemini-image-preloader/engine.ts",
+          "type": "registry:lib",
+          "target": "components/gemini-image-preloader/engine.ts"
+        },
+        {
+          "path": "src/registry/gemini-image-preloader/shaders.ts",
+          "type": "registry:lib",
+          "target": "components/gemini-image-preloader/shaders.ts"
+        },
+        {
+          "path": "src/registry/gemini-image-preloader/mask.ts",
+          "type": "registry:lib",
+          "target": "components/gemini-image-preloader/mask.ts"
+        },
+        {
+          "path": "src/registry/gemini-image-preloader/image-preloader.css",
+          "type": "registry:file",
+          "target": "components/gemini-image-preloader/image-preloader.css"
+        },
+        {
+          "path": "src/registry/gemini-image-preloader/CREDITS.md",
+          "type": "registry:file",
+          "target": "components/gemini-image-preloader/CREDITS.md"
+        },
+        {
+          "path": "src/registry/gemini-image-preloader/provenance.json",
+          "type": "registry:file",
+          "target": "components/gemini-image-preloader/provenance.json"
+        },
+        {
+          "path": "src/registry/gemini-image-preloader/README.md",
+          "type": "registry:file",
+          "target": "components/gemini-image-preloader/README.md"
+        }
+      ],
+      "meta": {
+        "media": {
+          "thumbnail": {
+            "alt": "RGB dots flowing across a softly feathered square.",
+            "width": 720,
+            "height": 720,
+            "type": "image/jpeg",
+            "url": "https://modulo-maynkudu.vercel.app/media/gemini-image-preloader.jpg"
+          },
+          "video": {
+            "width": 720,
+            "height": 720,
+            "type": "video/mp4",
+            "duration": 5,
+            "url": "https://modulo-maynkudu.vercel.app/media/gemini-image-preloader.mp4"
+          }
+        }
+      },
+      "type": "registry:component"
+    },
+    {
       "name": "dot-orb",
       "title": "Dot orb",
       "description": "An interactive dot orb that reacts to your microphone or an audio file.",

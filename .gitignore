@@ -107,3 +107,5 @@ next-env.d.ts
 /src/registry/particle-reveal/
 /src/registry/ripple-transition/
 /src/registry/pull-theme-changer/
+
+/src/registry/gemini-image-preloader/
