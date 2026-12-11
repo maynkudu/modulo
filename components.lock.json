@@ -1355,7 +1355,7 @@
       "files": [
         {
           "path": "CREDITS.md",
-          "sha256": "de4127531703f887cf1bdb272d6d53499eb61c419cc11b747bd98a04a5c90be7"
+          "sha256": "46ffa66ea05ff2ac457ff7fed8e48e9bb06983b0187be6b0df0fe20120d7bea6"
         },
         {
           "path": "images.ts",
@@ -1371,18 +1371,18 @@
         },
         {
           "path": "ripple-renderer.ts",
-          "sha256": "f54841889023ba41ca307c138d58bc5b9367cefdd6f1a4c4ed0f8b7595b85bf6"
+          "sha256": "d8973031741dc75d79cbb5b47c421f065449e1e0a93cf1c94944ac41cb8a89f5"
         },
         {
           "path": "ripple-sequence.ts",
-          "sha256": "551c69a024f53c709b9b6f33c3157c573b4559b4b136e2e5caae1e53a7be5175"
+          "sha256": "f8e5c2a0ab86807bfed451b4b99ddb63871a816d1a1a0c10341d082ec1e2760d"
         },
         {
           "path": "ripple-shaders.ts",
-          "sha256": "a3afb2ae96f47ac3d44eed1c024790ae6d2b73e6aed3c9d79ef26818d8899cc4"
+          "sha256": "96d334a0ec08b572fa35129fb7d42378313cba8be592ec1d530a2e786409b80b"
         }
       ],
-      "revision": "15aa4b52fcec5b2c95abed5679c0a00e37f143f0"
+      "revision": "e8c6e083d4350e1014887e13f2b50f5d60a3848b"
     },
     {
       "name": "pull-theme-changer",
