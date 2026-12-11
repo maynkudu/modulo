@@ -1235,7 +1235,7 @@
     {
       "name": "pond",
       "repository": "maynkudu/modulo-pond",
-      "revision": "28ccb32e1d4364b370eac1ddce49b6cf2e997f53",
+      "revision": "4c35c702ee624070257215a4efc2c14485f5bdfe",
       "files": [
         {
           "path": "CREDITS.md",
@@ -1263,7 +1263,7 @@
         },
         {
           "path": "pond-document.ts",
-          "sha256": "ca54dc9723ba179ed98f1e63325d4992b162f11ca11ef54a0fa48c03d27e36c9"
+          "sha256": "a845f09b7219cddffaf96828c247514d1d9e09ac5d6d8e2829ca855fae55b12f"
         },
         {
           "path": "pond-runtime.ts",

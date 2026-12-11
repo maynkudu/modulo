@@ -636,7 +636,6 @@ export const pageCatalogItems = [{
   addedAt: "2026-12-10",
   keywords: ["page", "portfolio", "pond", "fish", "water", "ripples", "WebGL2", "refraction", "maynkudu"],
   seoDescription: "Explore maynkudu's portfolio beneath an interactive WebGL2 pond. Stir the water, feed the fish, and browse real projects. Includes keyboard controls and reduced motion.",
-  attribution: { name: "Shu Ding", url: "https://shud.in", source: "https://x.com/yeloyen/status/2130522345064513996" },
   media: componentMedia({ name: pond.name, alt: "Fish swimming through rippling water over maynkudu's portfolio.", outputHeight: 548, duration: 4 }),
 }, {
   component: game2048,
