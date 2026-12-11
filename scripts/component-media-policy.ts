@@ -14,6 +14,7 @@ export const componentMediaPolicy = {
 /** The approved Liquid Glass reel needs its full duration and original detail. */
 export function mediaLimitsFor(name: string) {
   if (name === "liquid-glass") return { ...componentMediaPolicy, maxDuration: 9.6, maxVideoBytes: 3_000_000 };
+  if (name === "liquid-datepicker") return { ...componentMediaPolicy, maxDuration: 10 };
   return componentMediaPolicy;
 }
 

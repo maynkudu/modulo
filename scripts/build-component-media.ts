@@ -71,7 +71,7 @@ const specifications = [
   { name: "interactive-art", flow: "garden-growth", pause: 8000, seek: 2, movePointer: false },
   { name: "liquid-glass", flow: "liquid-glass-corner-refraction", pause: 4000, seek: 0, thumbnailSeek: 2, movePointer: false },
   { name: "liquid-input", flow: "liquid-input-fluid-type-erase", pause: 6000, seek: 0, thumbnailSeek: 2.7, movePointer: false },
-  { name: "liquid-datepicker", flow: "liquid-datepicker-unfold", pause: 6000, seek: 0, thumbnailSeek: 1.55, movePointer: false },
+  { name: "liquid-datepicker", flow: "liquid-datepicker-bubble-and-fluid", pause: 10000, seek: 0, thumbnailSeek: 1.55, movePointer: false },
 ];
 const selectedNames = selectedComponent?.split(",");
 const unknownNames = selectedNames?.filter(name => !catalogItems.some(entry => entry.component.name === name));

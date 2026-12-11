@@ -762,10 +762,16 @@ function DownloadCapture() {
 
 function LiquidDatepickerCapture() {
   const [open, setOpen] = useState(false);
+  const [variant, setVariant] = useState<"bubble" | "fluid">("bubble");
+  const [revision, setRevision] = useState(0);
   useEffect(() => {
     let didOpen = false;
+    let didNavigate = false;
     let didSelect = false;
-    let didClose = false;
+    let didCloseBubble = false;
+    let didOpenFluid = false;
+    let didCloseFluid = false;
+    let didReset = false;
     void document.fonts.ready.then(() => markReady(true));
     function update(event: Event) {
       const seconds: unknown = event instanceof CustomEvent ? event.detail : null;
@@ -773,19 +779,53 @@ function LiquidDatepickerCapture() {
       if (!didOpen && seconds >= .35) {
         setOpen(true);
         didOpen = true;
-      } else if (!didSelect && seconds >= 1.9) {
-        document.querySelector<HTMLButtonElement>('[data-date="2026-11-15"]')?.click();
+      }
+      if (!didNavigate && seconds >= 1.65) {
+        document.querySelector<HTMLButtonElement>('[aria-label="Previous month"]')?.click();
+        didNavigate = true;
+      }
+      if (!didSelect && seconds >= 1.9) {
+        document.querySelector<HTMLButtonElement>('[data-date="2026-10-15"]')?.click();
         didSelect = true;
-      } else if (!didClose && seconds >= 3.8) {
+      }
+      if (!didCloseBubble && seconds >= 3.8) {
         setOpen(false);
-        didClose = true;
+        didCloseBubble = true;
+      }
+      if (seconds >= 4.6) setVariant("fluid");
+      if (!didOpenFluid && seconds >= 5.0) {
+        setOpen(true);
+        didOpenFluid = true;
+      }
+      if (typeof seconds === "number" && seconds >= 5.8 && seconds < 7.4) {
+        const root = document.querySelector<HTMLElement>(".datepicker-media .ld-root");
+        const bounds = root?.getBoundingClientRect();
+        if (root && bounds) {
+          const progress = (seconds - 5.8) / 1.6;
+          root.dispatchEvent(new PointerEvent("pointermove", {
+            bubbles: true,
+            pointerType: "mouse",
+            clientX: bounds.left + bounds.width * (.12 + .76 * progress),
+            clientY: bounds.top + bounds.height * (.42 + .14 * Math.sin(progress * Math.PI * 2)),
+          }));
+        }
+      }
+      if (!didCloseFluid && seconds >= 7.9) {
+        setOpen(false);
+        didCloseFluid = true;
+      }
+      if (!didReset && seconds >= 9.1) {
+        setOpen(false);
+        setVariant("bubble");
+        setRevision(value => value + 1);
+        didReset = true;
       }
     }
     window.addEventListener("modulo-media-time", update);
     return () => window.removeEventListener("modulo-media-time", update);
   }, []);
   return <section className="datepicker-media">
-    <LiquidDatepicker className="ld-modulo" today={new Date(2026, 11, 9)} open={open} onOpenChange={setOpen} />
+    <LiquidDatepicker key={revision} className="ld-modulo" today={new Date(2026, 11, 9)} open={open} onOpenChange={setOpen} variant={variant} />
   </section>;
 }
 
