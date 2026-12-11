@@ -1,6 +1,8 @@
 import { morphingReplyBar, pullToSearch, particleReveal, rippleTransition, pullThemeChanger } from "./reference-components";
 export { morphingReplyBar, pullToSearch, particleReveal, rippleTransition, pullThemeChanger } from "./reference-components";
 import type { RegistryItem } from "shadcn/schema";
+import { sceneryFooter } from "./scenery-footer-catalog";
+export { sceneryFooter } from "./scenery-footer-catalog";
 import { cubeArchive, spriteRacer, provingGround, pond } from "./page-catalog";
 import { motionCatalogItems } from "./motion-catalog";
 export { cubeArchive, spriteRacer, provingGround, pond } from "./page-catalog";
@@ -523,6 +525,13 @@ export const renderCatalogItems = [{
 }] satisfies CatalogItem[];
 
 export const catalogItems = [{
+  component: sceneryFooter,
+  addedAt: "2026-12-11",
+  keywords: ["footer", "scenery", "landscape", "painting", "dither", "wordmark", "day", "night", "WebGL", "React"],
+  seoDescription: "Eight painted landscape footers for React, with layered typography, interactive dithering, day-to-night light, pause controls, keyboard input and reduced motion.",
+  attribution: { name: "Palak", url: "https://github.com/palakonweb/Rewamp-UI", source: "https://x.com/Palakonweb/status/2131306647515730258" },
+  media: componentMedia({ name: sceneryFooter.name, alt: "The maynkudu wordmark behind a painted alpine meadow with a dithered sky.", outputHeight: 480, duration: 5 }),
+}, {
   component: morphingReplyBar,
   addedAt: "2026-12-11",
   keywords: ["morphing", "reply", "bar", "React", "interaction", "animation"],

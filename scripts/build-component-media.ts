@@ -35,6 +35,7 @@ for (let index = 0; index < args.length; index++) {
 if (dryRun && encodeOnly) throw new Error("--dry-run and --encode-only cannot be combined.");
 
 const specifications = [
+  { name: "scenery-footer", flow: "scenery-footer-pointer-dither", pause: 5750, seek: 0, thumbnailSeek: 1.5, movePointer: false },
   { name: "morphing-reply-bar", flow: "morphing-reply-bar-interaction", pause: 5500, seek: 0, thumbnailSeek: 1.2, movePointer: false },
   { name: "pull-to-search", flow: "pull-to-search-interaction", pause: 5500, seek: 0, thumbnailSeek: 1.2, movePointer: false },
   { name: "particle-reveal", flow: "particle-reveal-interaction", pause: 5500, seek: 0, thumbnailSeek: 1.3, movePointer: false },
@@ -93,6 +94,7 @@ const captures = selectedItems.map((entry) => {
 const ambient = new Set(["circe", "proving-ground", "bmw-m5-competition", "porsche-gt3rs", "dot-orb", "image-mosaic", "thermal-image", "halftone", "portrait-wave", "eyespice", "brick-noise", "sprite-racer", "logo-refraction", "textured-glass", "diwali-26", "root-infection", "nilkamal", "interactive-art"]);
 ambient.add("pond");
 ambient.add("gemini-image-preloader");
+ambient.add("scenery-footer");
 for (const { entry } of captures) verifyMediaMetadata(entry);
 
 const workspace = resolve(root, process.env.MODULO_MEDIA_WORKSPACE ?? resolve(homedir(), ".webreel/modulo-component-media"));

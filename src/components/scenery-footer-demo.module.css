@@ -1,0 +1,10 @@
+.demo { width: 100%; min-width: 0; }
+.artwork { width: 100%; min-width: 0; background: #fff; }
+.artwork > :global(.valley-footer) { height: clamp(440px, 50vw, 760px); }
+.artwork.full > :global(.valley-footer) { height: max(440px, 100dvh); }
+.panel { width: min(100%, 320px); padding-top: 24px; }
+
+@media (max-width: 599px) {
+  .artwork > :global(.valley-footer) { height: 700px; }
+  .panel { width: 100%; }
+}

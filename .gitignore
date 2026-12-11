@@ -109,3 +109,5 @@ next-env.d.ts
 /src/registry/pull-theme-changer/
 
 /src/registry/gemini-image-preloader/
+
+/src/registry/scenery-footer/
