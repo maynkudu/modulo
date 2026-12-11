@@ -741,15 +741,19 @@
     {
       "name": "liquid-datepicker",
       "repository": "maynkudu/modulo-liquid-datepicker",
-      "revision": "3f83e42aec890dc134bcb7d362875863b317e92d",
+      "revision": "a885e47da6e9ed0d07e84a8854bf7a8ccebfdbf1",
       "files": [
         {
           "path": "LiquidDatepicker.tsx",
-          "sha256": "489c5bf5dd4ad35be086ee57f2f817fd3871f356290af8c455c68c26e739888b"
+          "sha256": "c9706efe815231f16dfaaa5e11d907ba6e0336f382fdc2c4b440c6c7090416cd"
         },
         {
           "path": "liquid-datepicker.css",
-          "sha256": "b04b490b1d94cb2d435335a2fb522fd507eba7277123821cdb900ebe81ee189f"
+          "sha256": "661c139810277b6b5d0a7d906c1369ea19beb82c608fbbd27050ac7c6e966f7c"
+        },
+        {
+          "path": "bubble-keyframes.ts",
+          "sha256": "def587974ec93153b8d2f63655c59cf671d8b98b4f3d1dae59f3abd1a2e633f6"
         }
       ]
     },

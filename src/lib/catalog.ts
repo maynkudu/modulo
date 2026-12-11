@@ -342,6 +342,7 @@ export const liquidDatepicker = {
   registryDependencies: [],
   files: [
     { path: "src/registry/liquid-datepicker/LiquidDatepicker.tsx", target: "components/liquid-datepicker/LiquidDatepicker.tsx", type: "registry:component" },
+    { path: "src/registry/liquid-datepicker/bubble-keyframes.ts", target: "components/liquid-datepicker/bubble-keyframes.ts", type: "registry:lib" },
     { path: "src/registry/liquid-datepicker/liquid-datepicker.css", target: "components/liquid-datepicker/liquid-datepicker.css", type: "registry:file" },
   ],
 } satisfies RegistryItem;
@@ -380,17 +381,18 @@ export const eyeSpice = {
   ],
 } satisfies RegistryItem;
 
-function componentMedia({ name, alt, height = 630, duration = 4, outputHeight: requestedHeight }: {
+function componentMedia({ name, alt, height = 630, duration = 4, outputHeight: requestedHeight, outputWidth = 720 }: {
   name: string;
   alt: string;
   height?: number;
   duration?: number;
   outputHeight?: number;
+  outputWidth?: number;
 }) {
   const outputHeight = requestedHeight ?? Math.round(height * .6 / 2) * 2;
   return {
-    thumbnail: { src: `/media/${name}.jpg`, alt, width: 720, height: outputHeight, type: "image/jpeg" },
-    video: { src: `/media/${name}.mp4`, width: 720, height: outputHeight, type: "video/mp4", duration },
+    thumbnail: { src: `/media/${name}.jpg`, alt, width: outputWidth, height: outputHeight, type: "image/jpeg" },
+    video: { src: `/media/${name}.mp4`, width: outputWidth, height: outputHeight, type: "video/mp4", duration },
   };
 }
 
@@ -532,7 +534,7 @@ export const catalogItems = [{
   keywords: ["date picker", "calendar", "date selection", "liquid", "droplet", "animation", "month grid", "React"],
   seoDescription: "A date picker with Bubble and Fluid opening and closing transitions, a month grid, year overview, keyboard controls and reduced motion. Preview it and install with an active Modulo key.",
   attribution: { name: "Divyansh", url: "https://x.com/wtfdivyansh/status/2130546634132172960", source: "https://x.com/wtfdivyansh/status/2130546634132172960" },
-  media: componentMedia({ name: liquidDatepicker.name, alt: "A December 2026 calendar open beneath its pearl date trigger.", height: 900, duration: 10 }),
+  media: componentMedia({ name: liquidDatepicker.name, alt: "A December 2026 calendar opening beneath its pearl date trigger.", outputWidth: 960, outputHeight: 720, duration: 10 }),
 }, {
   component: inlineDownload,
   addedAt: "2026-11-24",

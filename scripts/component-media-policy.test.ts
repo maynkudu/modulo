@@ -50,7 +50,7 @@ test("allows the approved Liquid Glass reel duration and size only for that modu
   assert.throws(() => verifyMediaMetadata({ ...glass, media: { ...media, video: { ...media.video, duration: 9.7 } } }), /Invalid media metadata/);
 });
 
-test("allows the requested ten-second datepicker demo while retaining the standard size limit", async context => {
+test("matches the pinned reference dimensions for the ten-second datepicker demo", async context => {
   const datepicker = allCatalogItems.find(item => item.component.name === "liquid-datepicker");
   assert.ok(datepicker);
   const directory = await fixture(context);
@@ -59,6 +59,8 @@ test("allows the requested ten-second datepicker demo while retaining the standa
   const datepickerVideo = basename(datepicker.media.video.src);
   const datepickerPoster = basename(datepicker.media.thumbnail.src);
   const media = { ...datepicker.media, video: { ...datepicker.media.video, duration: 10 } };
+  assert.equal(media.video.width, 960);
+  assert.equal(media.video.height, 720);
   verifyMediaMetadata({ ...datepicker, media });
   await writeFile(join(directory, datepickerVideo), Buffer.alloc(componentMediaPolicy.maxVideoBytes));
   await writeFile(join(directory, datepickerPoster), "poster");
