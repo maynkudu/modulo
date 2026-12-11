@@ -50,15 +50,15 @@ export const pond = {
   name: "pond",
   type: "registry:block",
   title: "Pond",
-  description: "A personal portfolio beneath a pond, with swimming fish, ripples and live text refraction.",
+  description: "A personal portfolio beneath a pond, with swimming fish, project previews, experience and a butterfly that flies and returns.",
   dependencies: [],
   registryDependencies: [],
   files: [
     { path: "src/registry/pond/PondPortfolio.tsx", target: "components/pond/PondPortfolio.tsx", type: "registry:component" },
-    ...["types.ts", "pond-document.ts", "pond-runtime.ts", "pond-styles.ts", "pond-water.ts"].map(file => ({
+    ...["types.ts", "pond-document.ts", "pond-runtime.ts", "pond-styles.ts", "pond-water.ts", "pond-enhancements.ts", "pond-garden.ts", "pond-project-media.ts"].map(file => ({
       path: `src/registry/pond/${file}`, target: `components/pond/${file}`, type: "registry:lib" as const,
     })),
-    ...["README.md", "CREDITS.md", "INTER_OFL.txt", "LORA_OFL.txt", "verify-source.mjs"].map(file => ({
+    ...["README.md", "INTER_OFL.txt", "LORA_OFL.txt", "verify-source.mjs"].map(file => ({
       path: `src/registry/pond/${file}`, target: `components/pond/${file}`, type: "registry:file" as const,
     })),
     { path: "src/registry/pond/page.tsx", target: "app/pond/page.tsx", type: "registry:page" },
