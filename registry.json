@@ -216,6 +216,11 @@
           "target": "components/liquid-datepicker/LiquidDatepicker.tsx"
         },
         {
+          "path": "src/registry/liquid-datepicker/bubble-keyframes.ts",
+          "type": "registry:lib",
+          "target": "components/liquid-datepicker/bubble-keyframes.ts"
+        },
+        {
           "path": "src/registry/liquid-datepicker/liquid-datepicker.css",
           "type": "registry:file",
           "target": "components/liquid-datepicker/liquid-datepicker.css"
@@ -224,15 +229,15 @@
       "meta": {
         "media": {
           "thumbnail": {
-            "alt": "A December 2026 calendar open beneath its pearl date trigger.",
-            "width": 720,
-            "height": 540,
+            "alt": "A December 2026 calendar opening beneath its pearl date trigger.",
+            "width": 960,
+            "height": 720,
             "type": "image/jpeg",
             "url": "https://modulo-maynkudu.vercel.app/media/liquid-datepicker.jpg"
           },
           "video": {
-            "width": 720,
-            "height": 540,
+            "width": 960,
+            "height": 720,
             "type": "video/mp4",
             "duration": 10,
             "url": "https://modulo-maynkudu.vercel.app/media/liquid-datepicker.mp4"

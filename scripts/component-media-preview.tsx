@@ -766,11 +766,14 @@ function LiquidDatepickerCapture() {
   const [revision, setRevision] = useState(0);
   useEffect(() => {
     let didOpen = false;
-    let monthMoves = 0;
+    let didChangeMonth = false;
     let didSelect = false;
     let didCloseBubble = false;
     let didOpenFluid = false;
     let didCloseFluid = false;
+    let didOpenYear = false;
+    let didChooseMonth = false;
+    let didCloseYear = false;
     let didReset = false;
     void document.fonts.ready.then(() => markReady(true));
     function update(event: Event) {
@@ -780,28 +783,42 @@ function LiquidDatepickerCapture() {
         setOpen(true);
         didOpen = true;
       }
-      if (seconds >= 1.65 && monthMoves < 7) {
-        document.querySelector<HTMLButtonElement>('[aria-label="Previous month"]')?.click();
-        monthMoves += 1;
+      if (!didChangeMonth && seconds >= 1.25) {
+        document.querySelector<HTMLButtonElement>('[aria-label="Next month"]')?.click();
+        didChangeMonth = true;
       }
-      if (!didSelect && seconds >= 1.9) {
-        document.querySelector<HTMLButtonElement>('[data-date="2026-4-15"]')?.click();
+      if (!didSelect && seconds >= 1.8) {
+        document.querySelector<HTMLButtonElement>('[data-date="2027-0-15"]')?.click();
         didSelect = true;
       }
-      if (!didCloseBubble && seconds >= 2.9) {
+      if (!didCloseBubble && seconds >= 2.55) {
         setOpen(false);
         didCloseBubble = true;
       }
-      if (seconds >= 4.55) setVariant("fluid");
-      if (!didOpenFluid && seconds >= 5.0) {
+      if (seconds >= 3.35) setVariant("fluid");
+      if (!didOpenFluid && seconds >= 3.75) {
         setOpen(true);
         didOpenFluid = true;
       }
-      if (!didCloseFluid && seconds >= 7.2) {
+      if (!didCloseFluid && seconds >= 5.75) {
         setOpen(false);
         didCloseFluid = true;
       }
-      if (!didReset && seconds >= 8.6) {
+      if (seconds >= 6.35) setVariant("bubble");
+      if (!didOpenYear && seconds >= 6.55) {
+        setOpen(true);
+        didOpenYear = true;
+      }
+      if (didOpenYear && !didChooseMonth && seconds >= 7.35) {
+        document.querySelector<HTMLButtonElement>('[aria-label^="Choose month and year"]')?.click();
+        didChooseMonth = true;
+      }
+      if (didChooseMonth && !didCloseYear && seconds >= 8.85) {
+        document.querySelector<HTMLButtonElement>('[aria-label="March 2027"]')?.click();
+        setOpen(false);
+        didCloseYear = true;
+      }
+      if (didCloseYear && !didReset && seconds >= 9.65) {
         setOpen(false);
         setVariant("bubble");
         setRevision(value => value + 1);
