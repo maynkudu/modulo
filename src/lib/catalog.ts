@@ -332,12 +332,12 @@ export const liquidInput = {
   ],
 } satisfies RegistryItem;
 
-/** A calendar that unfolds from a date trigger through a liquid droplet spread. */
+/** Date picker with bubble droplets and a connected liquid surface mode. */
 export const liquidDatepicker = {
   name: "liquid-datepicker" as const,
   type: "registry:component",
   title: "Liquid datepicker",
-  description: "A date picker that opens into a month grid through a liquid droplet transition.",
+  description: "A date picker with bubble droplets and a liquid surface that grows around the calendar.",
   dependencies: [],
   registryDependencies: [],
   files: [
@@ -530,9 +530,9 @@ export const catalogItems = [{
   component: liquidDatepicker,
   addedAt: "2026-12-10",
   keywords: ["date picker", "calendar", "date selection", "liquid", "droplet", "animation", "month grid", "React"],
-  seoDescription: "A React date picker with a fluid droplet opening, a navigable month grid, a year overview, keyboard controls and reduced motion. Preview it and install with an active Modulo key.",
+  seoDescription: "A date picker with Bubble and Fluid opening and closing transitions, a month grid, year overview, keyboard controls and reduced motion. Preview it and install with an active Modulo key.",
   attribution: { name: "Divyansh", url: "https://x.com/wtfdivyansh/status/2130546634132172960", source: "https://x.com/wtfdivyansh/status/2130546634132172960" },
-  media: componentMedia({ name: liquidDatepicker.name, alt: "A bubble calendar unfolds, then a liquid field flows across the dates.", height: 900, duration: 10 }),
+  media: componentMedia({ name: liquidDatepicker.name, alt: "A December 2026 calendar open beneath its pearl date trigger.", height: 900, duration: 10 }),
 }, {
   component: inlineDownload,
   addedAt: "2026-11-24",
