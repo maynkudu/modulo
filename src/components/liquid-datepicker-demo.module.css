@@ -11,7 +11,7 @@
 }
 
 .artwork :global(.ld-viewport) {
-  min-height: 660px;
+  min-height: 720px;
 }
 
 @media (max-width: 860px) {
@@ -20,6 +20,6 @@
   }
 
   .artwork :global(.ld-viewport) {
-    min-height: 540px;
+    min-height: 560px;
   }
 }

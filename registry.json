@@ -224,7 +224,7 @@
       "meta": {
         "media": {
           "thumbnail": {
-            "alt": "A liquid calendar unfolding from a date button into a month grid.",
+            "alt": "A bubble calendar unfolds, then a liquid field flows across the dates.",
             "width": 720,
             "height": 540,
             "type": "image/jpeg",
@@ -234,7 +234,7 @@
             "width": 720,
             "height": 540,
             "type": "video/mp4",
-            "duration": 6,
+            "duration": 10,
             "url": "https://modulo-maynkudu.vercel.app/media/liquid-datepicker.mp4"
           }
         }

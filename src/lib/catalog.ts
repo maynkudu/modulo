@@ -532,7 +532,7 @@ export const catalogItems = [{
   keywords: ["date picker", "calendar", "date selection", "liquid", "droplet", "animation", "month grid", "React"],
   seoDescription: "A React date picker with a fluid droplet opening, a navigable month grid, a year overview, keyboard controls and reduced motion. Preview it and install with an active Modulo key.",
   attribution: { name: "Divyansh", url: "https://x.com/wtfdivyansh/status/2130546634132172960", source: "https://x.com/wtfdivyansh/status/2130546634132172960" },
-  media: componentMedia({ name: liquidDatepicker.name, alt: "A liquid calendar unfolding from a date button into a month grid.", height: 900, duration: 6 }),
+  media: componentMedia({ name: liquidDatepicker.name, alt: "A bubble calendar unfolds, then a liquid field flows across the dates.", height: 900, duration: 10 }),
 }, {
   component: inlineDownload,
   addedAt: "2026-11-24",

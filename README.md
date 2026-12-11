@@ -187,7 +187,7 @@ Use this workflow for Pages, Components, and Shaders. Install Node.js 24, Bun, F
 1. Add the slug to its category in `src/lib/catalog.ts`. Set its real aspect ratio and a short duration. `componentMedia` scales the existing 1200 px reference dimensions to a 720 px output with an even height.
 2. Add its actual interactive implementation to `scripts/component-media-preview.tsx`. Mark the page ready after fonts, images, and the renderer initialize. Keep demo data deterministic and disable audio.
 3. Add a named shot specification and any scripted interaction to `scripts/build-component-media.ts`. Start with the subject ready, show one interaction and its outcome, then return to the starting state. For ambient scenes, use the existing wrap blend. Omit startup waits, unrelated controls, tutorial key overlays, and added captions. Match the current demo's fonts, colors, and background.
-4. Aim for a 3.5 to 6 second loop. Keep standard previews within six seconds and on a whole 60 fps frame boundary. Preserve 60 fps when compressing. Trim the shot or simplify its framing when it exceeds the size limit.
+4. Aim for a 3.5 to 6 second loop. Keep standard previews within six seconds and on a whole 60 fps frame boundary. Preserve 60 fps when compressing. Trim the shot or simplify its framing when it exceeds the size limit. The datepicker's two-motion comparison is an approved 10-second exception.
 5. Sync source and inspect a targeted dry-run. Replace `state-buttons` in these commands with the new slug:
 
 ```sh
@@ -205,7 +205,7 @@ bun run media:verify
 bun run registry:build
 ```
 
-The shared limits live in `scripts/component-media-policy.ts`. Each output is a silent 60 fps H.264 MP4 with `yuv420p` pixels and fast-start metadata. Videos are 720 px wide and preserve the aspect ratio. JPG posters have matching dimensions. The standard video limit is **1,000,000 bytes**, with an 850,000-byte encoding target for headroom. The approved Liquid Glass preview is 9.6 seconds and may use up to 3,000,000 bytes to preserve its full 60 fps scene changes. Keep simple previews below 500,000 bytes when possible. The encoder retries oversized output with two-pass compression and refuses to publish files that still exceed the applicable limit.
+The shared limits live in `scripts/component-media-policy.ts`. Each output is a silent 60 fps H.264 MP4 with `yuv420p` pixels and fast-start metadata. Videos are 720 px wide and preserve the aspect ratio. JPG posters have matching dimensions. The standard video limit is **1,000,000 bytes**, with an 850,000-byte encoding target for headroom. The datepicker comparison is 10 seconds at the standard size limit. The approved Liquid Glass preview is 9.6 seconds and may use up to 3,000,000 bytes to preserve its full 60 fps scene changes. Keep simple previews below 500,000 bytes when possible. The encoder retries oversized output with two-pass compression and refuses to publish files that still exceed the applicable limit.
 
 Registry generation, typecheck, and production builds run a lightweight check for the file list, sizes, and catalog metadata. This rejects GIFs, raw captures, missing files, uncataloged files, and invalid dimensions or duration without requiring FFmpeg on the deployment host. `media:verify` additionally probes the real codecs, frame counts, dimensions, and duration, then decodes every video with FFmpeg.
 
