@@ -216,6 +216,11 @@
           "target": "components/liquid-datepicker/LiquidDatepicker.tsx"
         },
         {
+          "path": "src/registry/liquid-datepicker/bubble-morph.ts",
+          "type": "registry:lib",
+          "target": "components/liquid-datepicker/bubble-morph.ts"
+        },
+        {
           "path": "src/registry/liquid-datepicker/bubble-keyframes.ts",
           "type": "registry:lib",
           "target": "components/liquid-datepicker/bubble-keyframes.ts"

@@ -765,65 +765,35 @@ function LiquidDatepickerCapture() {
   const [variant, setVariant] = useState<"bubble" | "fluid">("bubble");
   const [revision, setRevision] = useState(0);
   useEffect(() => {
-    let didOpen = false;
-    let didChangeMonth = false;
-    let didSelect = false;
-    let didCloseBubble = false;
-    let didOpenFluid = false;
-    let didCloseFluid = false;
-    let didOpenYear = false;
-    let didChooseMonth = false;
-    let didCloseYear = false;
-    let didReset = false;
+    function click(selector: string) {
+      const button = document.querySelector<HTMLButtonElement>(selector);
+      if (!button) throw new Error(`Datepicker capture control is missing: ${selector}`);
+      button.dispatchEvent(new MouseEvent("click", { bubbles: true, detail: 1 }));
+    }
+    const actions = [
+      { at: .35, run: () => setOpen(true) },
+      { at: 1.3, run: () => click('[aria-label="Next month"]') },
+      { at: 1.85, run: () => click('[aria-label^="Choose month and year"]') },
+      { at: 2.4, run: () => click('[aria-label="Next year"]') },
+      { at: 2.95, run: () => click('[aria-label="May 2028"]') },
+      { at: 3.5, run: () => click('[data-date="2028-4-15"]') },
+      { at: 3.95, run: () => setOpen(false) },
+      { at: 4.7, run: () => setVariant("fluid") },
+      { at: 4.9, run: () => setOpen(true) },
+      { at: 5.9, run: () => click('[aria-label="Next month"]') },
+      { at: 6.4, run: () => click('[aria-label^="Choose month and year"]') },
+      { at: 7, run: () => click('[aria-label="Next year"]') },
+      { at: 7.55, run: () => click('[aria-label="December 2029"]') },
+      { at: 8.15, run: () => click('[data-date="2029-11-9"]') },
+      { at: 8.8, run: () => setOpen(false) },
+      { at: 9.8, run: () => { setVariant("bubble"); setRevision(value => value + 1); } },
+    ];
+    let nextAction = 0;
     void document.fonts.ready.then(() => markReady(true));
     function update(event: Event) {
       const seconds: unknown = event instanceof CustomEvent ? event.detail : null;
       if (typeof seconds !== "number") return;
-      if (!didOpen && seconds >= .35) {
-        setOpen(true);
-        didOpen = true;
-      }
-      if (!didChangeMonth && seconds >= 1.25) {
-        document.querySelector<HTMLButtonElement>('[aria-label="Next month"]')?.click();
-        didChangeMonth = true;
-      }
-      if (!didSelect && seconds >= 1.8) {
-        document.querySelector<HTMLButtonElement>('[data-date="2027-0-15"]')?.click();
-        didSelect = true;
-      }
-      if (!didCloseBubble && seconds >= 2.55) {
-        setOpen(false);
-        didCloseBubble = true;
-      }
-      if (seconds >= 3.35) setVariant("fluid");
-      if (!didOpenFluid && seconds >= 3.75) {
-        setOpen(true);
-        didOpenFluid = true;
-      }
-      if (!didCloseFluid && seconds >= 5.75) {
-        setOpen(false);
-        didCloseFluid = true;
-      }
-      if (seconds >= 6.35) setVariant("bubble");
-      if (!didOpenYear && seconds >= 6.55) {
-        setOpen(true);
-        didOpenYear = true;
-      }
-      if (didOpenYear && !didChooseMonth && seconds >= 7.35) {
-        document.querySelector<HTMLButtonElement>('[aria-label^="Choose month and year"]')?.click();
-        didChooseMonth = true;
-      }
-      if (didChooseMonth && !didCloseYear && seconds >= 8.85) {
-        document.querySelector<HTMLButtonElement>('[aria-label="March 2027"]')?.click();
-        setOpen(false);
-        didCloseYear = true;
-      }
-      if (didCloseYear && !didReset && seconds >= 9.65) {
-        setOpen(false);
-        setVariant("bubble");
-        setRevision(value => value + 1);
-        didReset = true;
-      }
+      while (actions[nextAction] && seconds >= actions[nextAction].at) actions[nextAction++].run();
     }
     window.addEventListener("modulo-media-time", update);
     return () => window.removeEventListener("modulo-media-time", update);

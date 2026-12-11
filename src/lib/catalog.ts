@@ -342,6 +342,7 @@ export const liquidDatepicker = {
   registryDependencies: [],
   files: [
     { path: "src/registry/liquid-datepicker/LiquidDatepicker.tsx", target: "components/liquid-datepicker/LiquidDatepicker.tsx", type: "registry:component" },
+    { path: "src/registry/liquid-datepicker/bubble-morph.ts", target: "components/liquid-datepicker/bubble-morph.ts", type: "registry:lib" },
     { path: "src/registry/liquid-datepicker/bubble-keyframes.ts", target: "components/liquid-datepicker/bubble-keyframes.ts", type: "registry:lib" },
     { path: "src/registry/liquid-datepicker/liquid-datepicker.css", target: "components/liquid-datepicker/liquid-datepicker.css", type: "registry:file" },
   ],
