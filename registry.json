@@ -4,6 +4,64 @@
   "homepage": "https://modulo-maynkudu.vercel.app",
   "items": [
     {
+      "name": "leaf-light",
+      "title": "Leaf light",
+      "description": "Sunlight through a moving canopy, with adjustable wind and weather.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/leaf-light/LeafLight.tsx",
+          "type": "registry:component",
+          "target": "components/leaf-light/LeafLight.tsx"
+        },
+        {
+          "path": "src/registry/leaf-light/leaf-light-engine.ts",
+          "type": "registry:lib",
+          "target": "components/leaf-light/leaf-light-engine.ts"
+        },
+        {
+          "path": "src/registry/leaf-light/canopy.json",
+          "type": "registry:file",
+          "target": "components/leaf-light/canopy.json"
+        },
+        {
+          "path": "src/registry/leaf-light/leaf-light.css",
+          "type": "registry:file",
+          "target": "components/leaf-light/leaf-light.css"
+        },
+        {
+          "path": "src/registry/leaf-light/CREDITS.md",
+          "type": "registry:file",
+          "target": "components/leaf-light/CREDITS.md"
+        },
+        {
+          "path": "src/registry/leaf-light/README.md",
+          "type": "registry:file",
+          "target": "components/leaf-light/README.md"
+        }
+      ],
+      "meta": {
+        "media": {
+          "thumbnail": {
+            "alt": "Sunlight through green leaves above a dark foreground silhouette.",
+            "width": 720,
+            "height": 720,
+            "type": "image/jpeg",
+            "url": "https://modulo-maynkudu.vercel.app/media/leaf-light.jpg"
+          },
+          "video": {
+            "width": 720,
+            "height": 720,
+            "type": "video/mp4",
+            "duration": 5,
+            "url": "https://modulo-maynkudu.vercel.app/media/leaf-light.mp4"
+          }
+        }
+      },
+      "type": "registry:component"
+    },
+    {
       "name": "scenery-footer",
       "title": "Scenery footer",
       "description": "Painted landscapes with a wordmark behind the terrain, interactive dithering and a day-to-night cycle.",

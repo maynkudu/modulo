@@ -563,7 +563,31 @@ export const renderCatalogItems = [{
   media: componentMedia({ name: nissanGTRR35.name, height: 675, duration: 5, alt: "Mechanical-only GT-R R35 assembly with the unibody, rear suspension, front steering and wheels." }),
 }] satisfies CatalogItem[];
 
+export const leafLight = {
+  name: "leaf-light" as const,
+  type: "registry:component",
+  title: "Leaf light",
+  description: "Sunlight through a moving canopy, with adjustable wind and weather.",
+  dependencies: [],
+  registryDependencies: [],
+  files: [
+    { path: "src/registry/leaf-light/LeafLight.tsx", target: "components/leaf-light/LeafLight.tsx", type: "registry:component" },
+    { path: "src/registry/leaf-light/leaf-light-engine.ts", target: "components/leaf-light/leaf-light-engine.ts", type: "registry:lib" },
+    { path: "src/registry/leaf-light/canopy.json", target: "components/leaf-light/canopy.json", type: "registry:file" },
+    { path: "src/registry/leaf-light/leaf-light.css", target: "components/leaf-light/leaf-light.css", type: "registry:file" },
+    { path: "src/registry/leaf-light/CREDITS.md", target: "components/leaf-light/CREDITS.md", type: "registry:file" },
+    { path: "src/registry/leaf-light/README.md", target: "components/leaf-light/README.md", type: "registry:file" },
+  ],
+} satisfies RegistryItem;
+
 export const catalogItems = [{
+  component: leafLight,
+  addedAt: "2026-12-12",
+  keywords: ["canopy", "leaves", "sunlight", "wind", "weather", "WebGL", "React"],
+  seoDescription: "A moving tree canopy for React with adjustable sunlight and wind, clear skies, overcast light, rain and golden hour. Try the preview and install with an active Modulo key.",
+  attribution: { name: "Jazlynn Kurniandra", url: "https://x.com/jazlynnkurni", source: "https://x.com/jazlynnkurni/status/2131593308485148908" },
+  media: componentMedia({ name: leafLight.name, alt: "Sunlight through green leaves above a dark foreground silhouette.", outputHeight: 720, duration: 5 }),
+}, {
   component: sceneryFooter,
   addedAt: "2026-12-11",
   keywords: ["footer", "scenery", "landscape", "painting", "dither", "wordmark", "day", "night", "WebGL", "React"],
