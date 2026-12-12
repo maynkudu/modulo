@@ -1,6 +1,37 @@
 {
   "components": [
     {
+      "name": "leaf-light",
+      "repository": "maynkudu/modulo-leaf-light",
+      "revision": "14ce8eb3f53a8c16640707822c25376a42c18d94",
+      "files": [
+        {
+          "path": "LeafLight.tsx",
+          "sha256": "f80a1041676143e1ec33b69ea208119ffdc5eb10316a2cec5bb8244c951f5a0a"
+        },
+        {
+          "path": "leaf-light-engine.ts",
+          "sha256": "63e8c53071225144f19b4c484ff4b771697082634bfe4c1600f17f30bdc19deb"
+        },
+        {
+          "path": "canopy.json",
+          "sha256": "29b590c6068dc0b16fc2387bc5f49488d1273e8ee681f47a272bcd3dcd64dc17"
+        },
+        {
+          "path": "leaf-light.css",
+          "sha256": "a97b71663546950c75b61886eec829583e6844c7887743b9241fdfdcb19179b7"
+        },
+        {
+          "path": "CREDITS.md",
+          "sha256": "3189a00154c08fa83a5ceb33d40a9e7c4852a6fef3243ebb0caea4d2c1e52cdb"
+        },
+        {
+          "path": "README.md",
+          "sha256": "9c05fbe7d9a9f4494e1dfce4d70b64c07ea5ffa6503a1dcbc41aeb2280ee1ef3"
+        }
+      ]
+    },
+    {
       "name": "circe",
       "repository": "maynkudu/modulo-circe",
       "revision": "6f0cc9642f967e5cbf4732dbe4042242b88f735f",

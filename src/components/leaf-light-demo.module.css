@@ -1,0 +1,11 @@
+.artwork {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  padding: 28px;
+  background: transparent;
+}
+
+@media (max-width: 600px) {
+  .artwork { padding: 12px 0; }
+}
