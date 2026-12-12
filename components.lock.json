@@ -1571,6 +1571,73 @@
           "sha256": "e79fd371a9a5c7504c38b48d27af2c985db17bb7d8232b13317c3b76f4039235"
         }
       ]
+    },
+    {
+      "name": "particle-feature-cards",
+      "repository": "maynkudu/modulo-particle-feature-cards",
+      "revision": "aa52184e78641bd54bbb6718294cd147077553ad",
+      "files": [
+        {
+          "path": "CREDITS.md",
+          "sha256": "9b9d411a9f63366ebdf7b16b2044db3a54c66ddcdc8afc58804cb1d4347006d7"
+        },
+        {
+          "path": "ParticleFeatureCards.tsx",
+          "sha256": "443bd2f0994720193f5b08a3e16bc1939a7ac927a62f4f9020a1f99af535ec7c"
+        },
+        {
+          "path": "README.md",
+          "sha256": "affd7ae99472dceb70abfe090c4854209db8a2cc842d33b96674831325cbda11"
+        },
+        {
+          "path": "package.json",
+          "sha256": "70dfa15f0e300964c4fe15ea44cc200175e366992c2eed9a882caf40b30b2e80"
+        },
+        {
+          "path": "particle-feature-cards-engine.ts",
+          "sha256": "0d0ff0036aea964f4ba15544f3209a8947eeb51ef35be81f8e949848edaaa4c7"
+        },
+        {
+          "path": "particle-feature-cards.css",
+          "sha256": "0ff462957275c4d68e09f29ebb6ef764be2b6ab4ece5a76a021ae54ae21bb50c"
+        },
+        {
+          "path": "particle-scenes.ts",
+          "sha256": "dc7bbb1a5a7d7b3f0f18dc915de6834cb11a6552fedf55369560d0b439ef67f8"
+        },
+        {
+          "path": "assets/inference-atlas.png",
+          "sha256": "d6fbca30a8121eea4461c6d422aeeb64e94d2cdc8e9abc84d0a7761d9f65b77e"
+        },
+        {
+          "path": "assets/inference-residual.png",
+          "sha256": "7d4256495b55ed1c8ff804d13a2b864755b09998e2156d209997ac6b4395cd86"
+        },
+        {
+          "path": "assets/routing-atlas.png",
+          "sha256": "07dcea3d4b94bfe0768a0540180638ea8d24acd61e29ca347a3063cb8a496e0e"
+        },
+        {
+          "path": "assets/routing-residual.png",
+          "sha256": "193a77d5d3cd7fc24a08cfdcdd12e95d93db64927cd610428270065f3f3d13a0"
+        },
+        {
+          "path": "assets/scaling-atlas.png",
+          "sha256": "a1c89303f2252c96bb37e7ef2c06510faee8d1987e5d0ccd5516fd731ebda017"
+        },
+        {
+          "path": "assets/scaling-residual.png",
+          "sha256": "e749c9af8a68806c0edca96e6f985e1d2d63b091ae7079f28fd3d2d73fc0076b"
+        },
+        {
+          "path": "assets/security-atlas.png",
+          "sha256": "aceff04a991e25f50ccdb70b8bd58275a77fada9e2bf364b02f104b34594d2de"
+        },
+        {
+          "path": "assets/security-residual.png",
+          "sha256": "b0b3eb6118293fc25ac2f2b961ae1d1d7c36aa03e36079e059da562c24ee8e66"
+        }
+      ]
     }
   ]
 }

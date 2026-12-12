@@ -318,6 +318,24 @@ export const stateButtons = {
   ],
 } satisfies RegistryItem;
 
+export const particleFeatureCards = {
+  name: "particle-feature-cards" as const,
+  type: "registry:component",
+  title: "Particle Feature Cards",
+  description: "Four feature cards with symbol fields that glow around a pointer. Move, touch or focus each card to explore.",
+  dependencies: [],
+  registryDependencies: [],
+  files: [
+    { path: "src/registry/particle-feature-cards/ParticleFeatureCards.tsx", target: "components/particle-feature-cards/ParticleFeatureCards.tsx", type: "registry:component" },
+    { path: "src/registry/particle-feature-cards/particle-feature-cards-engine.ts", target: "components/particle-feature-cards/particle-feature-cards-engine.ts", type: "registry:lib" },
+    { path: "src/registry/particle-feature-cards/particle-scenes.ts", target: "components/particle-feature-cards/particle-scenes.ts", type: "registry:lib" },
+    { path: "src/registry/particle-feature-cards/particle-feature-cards.css", target: "components/particle-feature-cards/particle-feature-cards.css", type: "registry:file" },
+    ...["inference-atlas.png", "inference-residual.png", "routing-atlas.png", "routing-residual.png", "scaling-atlas.png", "scaling-residual.png", "security-atlas.png", "security-residual.png"].map(file => ({
+      path: `src/registry/particle-feature-cards/assets/${file}`, target: `components/particle-feature-cards/assets/${file}`, type: "registry:file" as const,
+    })),
+  ],
+} satisfies RegistryItem;
+
 /** Animated loading state with caller-controlled outcomes and reduced motion. */
 export const thinkingState = {
   name: "thinking-state" as const,
@@ -612,6 +630,12 @@ export const catalogItems = [{
   keywords: ["button", "state", "status", "loading", "thinking", "pending", "success", "error", "animation", "canvas", "matrix"],
   seoDescription: "A controlled React button with loading, thinking, pending, success and error states. Choose six stationary light-matrix animations, accent color, size, speed and reduced motion. Preview it and install with an active Modulo key.",
   media: componentMedia({ name: stateButtons.name, alt: "A dark button labeled Thinking with a red light matrix rippling outward.", height: 800, duration: 5 }),
+}, {
+  component: particleFeatureCards,
+  addedAt: "2026-12-12",
+  keywords: ["particle", "feature", "cards", "canvas", "pointer", "hover", "touch", "keyboard", "animation"],
+  seoDescription: "Four animated React feature cards with measured symbol fields, pointer colour response, touch and keyboard support, and reduced-motion behaviour.",
+  media: componentMedia({ name: particleFeatureCards.name, alt: "Four black feature cards with animated symbol fields that respond to a pointer.", height: 1480, duration: 5 }),
 }, {
   component: thinkingState,
   addedAt: "2026-12-12",

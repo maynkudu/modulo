@@ -63,6 +63,7 @@ const specifications = [
   { name: "multi-step-download", flow: "download-complete", pause: 6500, seek: .1, thumbnailSeek: 1.5, movePointer: false },
   { name: "inline-download", flow: "inline-download-run", pause: 6600, seek: .2, thumbnailSeek: 1.7, movePointer: false },
   { name: "state-buttons", flow: "state-buttons-thinking", pause: 6500, seek: .1, thumbnailSeek: 2, movePointer: false },
+  { name: "particle-feature-cards", flow: "particle-feature-cards-hover", pause: 5000, seek: 0, thumbnailSeek: 1.25, movePointer: false },
   { name: "thinking-state", flow: "thinking-state-completion", pause: 6000, seek: 0, thumbnailSeek: 4.7, movePointer: false },
   { name: "liquid-text-reveal", flow: "liquid-text-sharpen", pause: 6500, seek: 0, thumbnailSeek: .5, movePointer: false },
   { name: "liquid-animations", flow: "liquid-account-retarget", pause: 8000, seek: .1, thumbnailSeek: 2, movePointer: false },
@@ -94,6 +95,7 @@ const captures = selectedItems.map((entry) => {
 });
 const ambient = new Set(["circe", "proving-ground", "bmw-m5-competition", "porsche-gt3rs", "dot-orb", "image-mosaic", "thermal-image", "halftone", "portrait-wave", "eyespice", "brick-noise", "sprite-racer", "logo-refraction", "textured-glass", "diwali-26", "root-infection", "nilkamal", "interactive-art"]);
 ambient.add("pond");
+ambient.add("particle-feature-cards");
 ambient.add("gemini-image-preloader");
 ambient.add("scenery-footer");
 for (const { entry } of captures) verifyMediaMetadata(entry);
@@ -224,6 +226,7 @@ if (!encodeOnly) {
   .state-buttons-media .state-button canvas{width:50px;height:50px}
   .state-buttons-media .state-button-label{min-width:155px;font-size:30px;letter-spacing:-.8px}
   .thinking-state-media{width:100%;height:100%;display:grid;place-items:center;overflow:hidden;background:#e9e1cd}
+  .particle-feature-cards-media{width:100%;height:100%;display:grid;place-items:center;overflow:hidden;background:#161616}
   .thinking-state-media>.thinking-state{width:540px;max-width:100%}
   .image-mosaic-media{width:100%;height:100%;background:#0b0c0b}
   .image-mosaic-media .image-mosaic__image{border-radius:0}

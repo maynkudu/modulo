@@ -26,6 +26,7 @@ import { LiquidTextDemo } from "../src/components/liquid-text-demo";
 import { MultiStepDownload } from "../src/registry/multi-step-download/MultiStepDownload";
 import { InlineDownload } from "../src/registry/inline-download/InlineDownload";
 import { StateButton, type StateButtonState } from "../src/registry/state-buttons/StateButton";
+import { ParticleFeatureCards } from "../src/registry/particle-feature-cards/ParticleFeatureCards";
 import { ThinkingState, type ThinkingStateHandle } from "../src/registry/thinking-state/ThinkingState";
 import { DotOrb } from "../src/registry/dot-orb/DotOrb";
 import { useDownloadPreview } from "../src/components/use-download-preview";
@@ -351,6 +352,51 @@ function StateButtonsCapture() {
   </section>;
 }
 
+function ParticleFeatureCardsCapture() {
+  useEffect(() => {
+    let active = true;
+    function move(scene: string, x: number, y: number) {
+      const canvas = document.querySelector<HTMLCanvasElement>(`[data-card="${scene}"] canvas`);
+      if (!canvas) return;
+      const bounds = canvas.getBoundingClientRect();
+      canvas.dispatchEvent(new PointerEvent("pointermove", {
+        bubbles: true,
+        pointerType: "mouse",
+        clientX: bounds.left + bounds.width * x,
+        clientY: bounds.top + bounds.height * y,
+      }));
+    }
+    function leave(scene: string) {
+      document.querySelector<HTMLCanvasElement>(`[data-card="${scene}"] canvas`)?.dispatchEvent(new PointerEvent("pointerleave", { bubbles: true, pointerType: "mouse" }));
+    }
+    function advance(event: Event) {
+      const seconds: unknown = event instanceof CustomEvent ? event.detail : null;
+      if (typeof seconds !== "number") return;
+      if (seconds < .45) leave("inference");
+      else if (seconds < 1.85) move("inference", .16 + (seconds - .45) / 1.4 * .68, .68 - (seconds - .45) / 1.4 * .34);
+      else if (seconds < 2.1) leave("inference");
+      else if (seconds < 3.45) move("routing", .18 + (seconds - 2.1) / 1.35 * .64, .7 - (seconds - 2.1) / 1.35 * .35);
+      else leave("routing");
+    }
+    const observer = new MutationObserver(() => {
+      const canvases = [...document.querySelectorAll<HTMLCanvasElement>(".particle-feature-cards-media canvas")];
+      if (canvases.length !== 4 || !canvases.every(canvas => canvas.dataset.ready === "true")) return;
+      observer.disconnect();
+      void document.fonts.ready.then(() => requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (active) markReady(true);
+      })));
+    });
+    observer.observe(document.body, { subtree: true, attributes: true, attributeFilter: ["data-ready"] });
+    window.addEventListener("modulo-media-time", advance);
+    return () => {
+      active = false;
+      observer.disconnect();
+      window.removeEventListener("modulo-media-time", advance);
+    };
+  }, []);
+  return <section className="particle-feature-cards-media"><ParticleFeatureCards brand="maynkudu" /></section>;
+}
+
 function ThinkingStateCapture() {
   const component = useRef<ThinkingStateHandle>(null);
   useEffect(() => {
@@ -584,6 +630,7 @@ function MediaPreview() {
   if (name === "multi-step-download") return <DownloadCapture />;
   if (name === "inline-download") return <InlineDownloadCapture />;
   if (name === "state-buttons") return <StateButtonsCapture />;
+  if (name === "particle-feature-cards") return <ParticleFeatureCardsCapture />;
   if (name === "thinking-state") return <ThinkingStateCapture />;
   if (name === "liquid-text-reveal") return <LiquidTextCapture />;
   if (name === "liquid-animations") {

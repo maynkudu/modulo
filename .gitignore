@@ -105,6 +105,7 @@ next-env.d.ts
 /src/registry/morphing-reply-bar/
 /src/registry/pull-to-search/
 /src/registry/particle-reveal/
+/src/registry/particle-feature-cards/
 /src/registry/ripple-transition/
 /src/registry/pull-theme-changer/
 
