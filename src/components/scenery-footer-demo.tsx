@@ -8,13 +8,13 @@ import styles from "./scenery-footer-demo.module.css";
 
 const landscapeOptions = sceneryPresets.map(preset => ({ value: preset.id, label: preset.title }));
 
-export function SceneryFooterDemo({ full = false }: { full?: boolean }) {
-  const [scene, setScene] = useState("valley");
+export function SceneryFooterDemo({ full = false, initialScene = "valley" }: { full?: boolean; initialScene?: string }) {
+  const [scene, setScene] = useState(initialScene);
   const [revision, setRevision] = useState(0);
   const preset = sceneryPresets.find(preset => preset.id === scene) ?? sceneryPresets[0];
 
   function replay() { setRevision(value => value + 1); }
-  function reset() { setScene("valley"); replay(); }
+  function reset() { setScene(initialScene); replay(); }
   const menu = [
     { kind: "action", label: "Replay", onClick: replay },
     { kind: "action", label: "Reset", onClick: reset },
