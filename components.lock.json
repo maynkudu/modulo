@@ -585,6 +585,22 @@
       ]
     },
     {
+      "name": "thinking-state",
+      "repository": "maynkudu/modulo-thinking-state",
+      "revision": "bb17025de2cbba024b5876fe73b93f9216002cf7",
+      "files": [
+        { "path": "ThinkingState.tsx", "sha256": "f1891c380b4b969dcd100864eeb6211f2fb241917536282f1c8ea6995051d5e8" },
+        { "path": "create-thinking-state.ts", "sha256": "2cd2ddf9c3d5f0bf58c0612ed26fcc6dd12876067f6da3d657d79458997a6c7e" },
+        { "path": "thinking-state-types.ts", "sha256": "aec955544b0c845103420bd164b23598c396bcac7d7ac3151113136f80009668" },
+        { "path": "thinking-state-markup.ts", "sha256": "c63e09ff674ef109911a15b25da66685f4219752d7aa9c21920e4576ef4d21b1" },
+        { "path": "thinking-state.css", "sha256": "c17ffa00013308536ec1db992a16900636b9e4c88177f7f99d4624b4740e495a" },
+        { "path": "InterVariable.woff2", "sha256": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3" },
+        { "path": "Inter-LICENSE.txt", "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a" },
+        { "path": "CREDITS.md", "sha256": "f26db24cc745b68b531c34b6759a2b772605dda87f55c0b0cc0c27270cb30cd8" },
+        { "path": "README.md", "sha256": "9bca785bd17789a71970f488abc5724b330328f2b262be1e21ed4717982f5baa" }
+      ]
+    },
+    {
       "name": "image-mosaic",
       "repository": "maynkudu/modulo-image-mosaic",
       "revision": "2ea63f46624349b50f11852f8dafab126f87b474",

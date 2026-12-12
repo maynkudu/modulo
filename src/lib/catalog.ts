@@ -318,6 +318,27 @@ export const stateButtons = {
   ],
 } satisfies RegistryItem;
 
+/** Animated loading state with caller-controlled outcomes and reduced motion. */
+export const thinkingState = {
+  name: "thinking-state" as const,
+  type: "registry:component",
+  title: "Thinking State",
+  description: "A field of cells gathers into a summary and opens into an interactive history.",
+  dependencies: [],
+  registryDependencies: [],
+  files: [
+    { path: "src/registry/thinking-state/ThinkingState.tsx", target: "components/thinking-state/ThinkingState.tsx", type: "registry:component" },
+    ...["create-thinking-state.ts", "thinking-state-types.ts", "thinking-state-markup.ts"].map(file => ({
+      path: `src/registry/thinking-state/${file}`, target: `components/thinking-state/${file}`, type: "registry:lib" as const,
+    })),
+    { path: "src/registry/thinking-state/thinking-state.css", target: "components/thinking-state/thinking-state.css", type: "registry:file" },
+    { path: "src/registry/thinking-state/InterVariable.woff2", target: "components/thinking-state/InterVariable.woff2", type: "registry:file" },
+    { path: "src/registry/thinking-state/Inter-LICENSE.txt", target: "components/thinking-state/Inter-LICENSE.txt", type: "registry:file" },
+    { path: "src/registry/thinking-state/CREDITS.md", target: "components/thinking-state/CREDITS.md", type: "registry:file" },
+    { path: "src/registry/thinking-state/README.md", target: "components/thinking-state/README.md", type: "registry:file" },
+  ],
+} satisfies RegistryItem;
+
 export const liquidInput = {
   name: "liquid-input" as const,
   type: "registry:component",
@@ -591,6 +612,13 @@ export const catalogItems = [{
   keywords: ["button", "state", "status", "loading", "thinking", "pending", "success", "error", "animation", "canvas", "matrix"],
   seoDescription: "A controlled React button with loading, thinking, pending, success and error states. Choose six stationary light-matrix animations, accent color, size, speed and reduced motion. Preview it and install with an active Modulo key.",
   media: componentMedia({ name: stateButtons.name, alt: "A dark button labeled Thinking with a red light matrix rippling outward.", height: 800, duration: 5 }),
+}, {
+  component: thinkingState,
+  addedAt: "2026-12-12",
+  keywords: ["thinking", "loading", "status", "histogram", "cells", "history", "canvas", "React", "reduced motion"],
+  seoDescription: "A React thinking state where square cells gather into a summary and rearrange into a keyboard-accessible history. Control pending, success, error, cancellation and reduced motion.",
+  attribution: { name: "Aadi Chowdhury", url: "https://x.com/AadiChowdhury7", source: "https://x.com/AadiChowdhury7/status/2130505215350849861" },
+  media: componentMedia({ name: thinkingState.name, alt: "Square cells gather into a Thought for 3s summary above a travel answer.", outputHeight: 720, duration: 6 }),
 }, {
   component: liquidInput,
   addedAt: "2026-11-28",

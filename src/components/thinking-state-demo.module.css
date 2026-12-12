@@ -1,0 +1,7 @@
+.artwork {
+  width: 100%;
+  aspect-ratio: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: #e9e1cd;
+}

@@ -63,6 +63,7 @@ const specifications = [
   { name: "multi-step-download", flow: "download-complete", pause: 6500, seek: .1, thumbnailSeek: 1.5, movePointer: false },
   { name: "inline-download", flow: "inline-download-run", pause: 6600, seek: .2, thumbnailSeek: 1.7, movePointer: false },
   { name: "state-buttons", flow: "state-buttons-thinking", pause: 6500, seek: .1, thumbnailSeek: 2, movePointer: false },
+  { name: "thinking-state", flow: "thinking-state-completion", pause: 6000, seek: 0, thumbnailSeek: 4.7, movePointer: false },
   { name: "liquid-text-reveal", flow: "liquid-text-sharpen", pause: 6500, seek: 0, thumbnailSeek: .5, movePointer: false },
   { name: "liquid-animations", flow: "liquid-account-retarget", pause: 8000, seek: .1, thumbnailSeek: 2, movePointer: false },
   { name: "overlay-navigation", flow: "overlay-navigation-open", pause: 8000, seek: 1.6, movePointer: false },
@@ -185,8 +186,9 @@ if (!encodeOnly) {
     captureJavaScript = captureJavaScript.replaceAll("__NISMO_MODEL__", `data:model/gltf-binary;base64,${nismoModel.toString("base64")}`);
   }
   for (const { token, value } of cubeArchiveDataUrls) captureJavaScript = captureJavaScript.replaceAll(token, value);
+  const captureCss = css.replace(/url\(\.\/InterVariable-[^)]+\)/g, `url(data:font/woff2;base64,${sansFont.toString("base64")})`);
   const captureClock = await readFile(resolve(root, "scripts/media-capture-clock.js"), "utf8");
-  await writeFile(previewPath, `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Modulo component media</title><style>${css}
+  await writeFile(previewPath, `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Modulo component media</title><style>${captureCss}
   @font-face{font-family:GeistMono;src:url(data:font/woff2;base64,${font.toString("base64")}) format("woff2")}
   @font-face{font-family:Inter;src:url(data:font/woff2;base64,${sansFont.toString("base64")}) format("woff2");font-weight:100 900}
   @font-face{font-family:GeistSans;src:url(data:font/woff2;base64,${geistFont.toString("base64")}) format("woff2")}
@@ -221,6 +223,8 @@ if (!encodeOnly) {
   .state-buttons-media .state-button{gap:22px;padding-inline:30px;border-radius:32px}
   .state-buttons-media .state-button canvas{width:50px;height:50px}
   .state-buttons-media .state-button-label{min-width:155px;font-size:30px;letter-spacing:-.8px}
+  .thinking-state-media{width:100%;height:100%;display:grid;place-items:center;overflow:hidden;background:#e9e1cd}
+  .thinking-state-media>.thinking-state{width:540px;max-width:100%}
   .image-mosaic-media{width:100%;height:100%;background:#0b0c0b}
   .image-mosaic-media .image-mosaic__image{border-radius:0}
   .thermal-image-media{width:100%;height:100%;background:#070707}

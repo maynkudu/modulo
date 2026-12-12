@@ -26,6 +26,7 @@ import { LiquidTextDemo } from "../src/components/liquid-text-demo";
 import { MultiStepDownload } from "../src/registry/multi-step-download/MultiStepDownload";
 import { InlineDownload } from "../src/registry/inline-download/InlineDownload";
 import { StateButton, type StateButtonState } from "../src/registry/state-buttons/StateButton";
+import { ThinkingState, type ThinkingStateHandle } from "../src/registry/thinking-state/ThinkingState";
 import { DotOrb } from "../src/registry/dot-orb/DotOrb";
 import { useDownloadPreview } from "../src/components/use-download-preview";
 import { SwitchbackPage, type SwitchbackPageProps } from "../src/registry/sprite-racer/SwitchbackPage";
@@ -350,6 +351,21 @@ function StateButtonsCapture() {
   </section>;
 }
 
+function ThinkingStateCapture() {
+  const component = useRef<ThinkingStateHandle>(null);
+  useEffect(() => {
+    function seek(event: Event) {
+      const seconds: unknown = event instanceof CustomEvent ? event.detail : null;
+      if (typeof seconds === "number") component.current?.seek(seconds * 1000);
+    }
+    window.addEventListener("modulo-media-time", seek);
+    return () => window.removeEventListener("modulo-media-time", seek);
+  }, []);
+  return <section className="thinking-state-media">
+    <ThinkingState ref={component} onReady={() => { component.current?.seek(0); markReady(true); }} />
+  </section>;
+}
+
 function LiquidInputCapture() {
   const input = useRef<HTMLInputElement>(null);
   useEffect(() => {
@@ -568,6 +584,7 @@ function MediaPreview() {
   if (name === "multi-step-download") return <DownloadCapture />;
   if (name === "inline-download") return <InlineDownloadCapture />;
   if (name === "state-buttons") return <StateButtonsCapture />;
+  if (name === "thinking-state") return <ThinkingStateCapture />;
   if (name === "liquid-text-reveal") return <LiquidTextCapture />;
   if (name === "liquid-animations") {
     return <LiquidAnimationsCapture />;

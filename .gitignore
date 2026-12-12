@@ -111,3 +111,4 @@ next-env.d.ts
 /src/registry/gemini-image-preloader/
 
 /src/registry/scenery-footer/
+/src/registry/thinking-state/
