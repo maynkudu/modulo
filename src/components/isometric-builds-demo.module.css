@@ -1,0 +1,5 @@
+.demo { display: grid; grid-template-columns: minmax(0, 1fr) 288px; align-items: start; gap: 28px; width: 100%; min-width: 0; }
+.artwork { display: grid; place-items: center; width: 100%; min-width: 0; min-height: 440px; background: #211d25; }
+.artwork iframe { height: auto; }
+@media (max-width: 1000px) { .demo { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
+@media (max-width: 599px) { .artwork { min-height: 0; } }

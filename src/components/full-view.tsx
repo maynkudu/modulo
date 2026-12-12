@@ -46,7 +46,9 @@ import styles from "./full-view.module.css";
 
 type ComponentName = (typeof catalogItems)[number]["component"]["name"];
 const SceneryFooterDemo = dynamic(() => import("./scenery-footer-demo").then(module => module.SceneryFooterDemo));
+const IsometricBuildsDemo = dynamic(() => import("./isometric-builds-demo").then(module => module.IsometricBuildsDemo));
 const views = {
+  "isometric-builds": () => <IsometricBuildsDemo />,
   "dithered-slider": () => <div className={styles.controls}><DitheredSliderDemo /></div>,
   "leaf-light": () => <div className={styles.controls}><LeafLightDemo /></div>,
   "scenery-footer": () => <SceneryFooterDemo full />,
@@ -96,7 +98,7 @@ export function FullView({ name }: { name: ComponentName }) {
   const id = useId(), viewport = useRef<HTMLElement>(null);
   const View = views[name];
   if (name === "liquid-text-reveal") return <View />;
-  const control = name === "dithered-slider" || name === "leaf-light" || name === "scenery-footer" || name === "gemini-image-preloader" || name === "morphing-reply-bar" || name === "pull-to-search" || name === "particle-reveal" || name === "ripple-transition" || name === "pull-theme-changer" || name === "elastic-slider" || name === "snap-rail" || name === "liquid-cluster" || name === "multi-step-download" || name === "inline-download" || name === "state-buttons" || name === "particle-feature-cards" || name === "thinking-state" || name === "liquid-glass" || name === "liquid-input" || name === "liquid-datepicker" || name === "cd-collection";
+  const control = name === "isometric-builds" || name === "dithered-slider" || name === "leaf-light" || name === "scenery-footer" || name === "gemini-image-preloader" || name === "morphing-reply-bar" || name === "pull-to-search" || name === "particle-reveal" || name === "ripple-transition" || name === "pull-theme-changer" || name === "elastic-slider" || name === "snap-rail" || name === "liquid-cluster" || name === "multi-step-download" || name === "inline-download" || name === "state-buttons" || name === "particle-feature-cards" || name === "thinking-state" || name === "liquid-glass" || name === "liquid-input" || name === "liquid-datepicker" || name === "cd-collection";
   const scrollable = control || name === "circe" || name === "dot-orb" || name === "image-mosaic" || name === "halftone" || name === "liquid-gold" || name === "portrait-wave" || name === "eyespice" || name === "brick-noise" || name === "logo-refraction" || name === "liquid-animations" || name === "thermal-image" || name === "porsche-gt3rs" || name === "bmw-m5-competition" || name === "nissan-gtr-r35";
   return <div className={styles.frame}>
     <main ref={viewport} id={id} className={`${styles.viewport} ${scrollable ? "liquid-scroll-viewport" : ""} ${control ? styles.controlViewport : ""} ${name === "logo-refraction" ? styles.logoViewport : ""} ${name === "liquid-animations" || name === "dot-orb" ? styles.liquidViewport : ""} ${name === "image-mosaic" ? styles.mosaicViewport : ""}`}><View /></main>

@@ -1,6 +1,137 @@
 {
   "components": [
     {
+      "name": "isometric-builds",
+      "repository": "maynkudu/modulo-isometric-builds",
+      "revision": "8f09d64607573f932c8d29818e3ba10315b22b48",
+      "files": [
+        {
+          "path": "IsometricBuilds.tsx",
+          "sha256": "7f1f251e174f440ed433cf379a4ce094e058eb2fa9f5c64370c6ce99ea89ea37"
+        },
+        {
+          "path": "SKILL.md",
+          "sha256": "e9a3920dda18bb0d54e4d360c3b2c062d7d1595221646fe107f19e67eccb87e3"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "sha256": "1722d0c740080dcd1fcfcc965038e67e5cd4bc927508f789756ab388d5bc80c4"
+        },
+        {
+          "path": "assets/construction.mjs",
+          "sha256": "ba85c7209d2f057086370b9c1efbd0e0823a20b5bcd856bda38d6a2a3a8a852a"
+        },
+        {
+          "path": "assets/examples/lighthouse/index.html",
+          "sha256": "3b6d682b17b412c6aa37f353a825d452c21226c8cea83ac557efdad3dc13d808"
+        },
+        {
+          "path": "assets/examples/lighthouse/scene.js",
+          "sha256": "863d5e610d375ec00bdd3265926d408ba01631fc3e9946c3b12b066ca8e39393"
+        },
+        {
+          "path": "assets/examples/observatory/index.html",
+          "sha256": "1a43b377e6ef14fa092935ff1b9fc8b09cebd727b3b0bdb2440a7f5316539298"
+        },
+        {
+          "path": "assets/examples/observatory/scene.js",
+          "sha256": "8855c02910f3f3f07698b2bd62401ac5b9548d745e044b5cf12df9326e8ec10c"
+        },
+        {
+          "path": "assets/examples/shared/LICENSE-pixel-plays",
+          "sha256": "8ee01d7b14659f2cb90cd33f3f259e039269b384d3970eed41805912c5a0a525"
+        },
+        {
+          "path": "assets/examples/shared/pixel-engine.js",
+          "sha256": "8630b3c804bb38d7f9c9aae65d4ae521ebf2229f577a3b7b5ee6c980c7f4f4a6"
+        },
+        {
+          "path": "assets/examples/shared/scene-runtime.js",
+          "sha256": "42b3fe750f5e1dc4c11e482a869caa83dcb536ec6e016055f13f0825b8802249"
+        },
+        {
+          "path": "assets/examples/shared/shell.html",
+          "sha256": "a767e53595266be976786b2090b1c5c67d9936bdfcb618ed6b1e8d11cc974b03"
+        },
+        {
+          "path": "assets/examples/watermill/LICENSE-pixel-plays",
+          "sha256": "8ee01d7b14659f2cb90cd33f3f259e039269b384d3970eed41805912c5a0a525"
+        },
+        {
+          "path": "assets/examples/watermill/artwork.js",
+          "sha256": "b88b404f8aa8411ae35275fa97ee2eef2872b51cbd61def052cba32590c5ae62"
+        },
+        {
+          "path": "assets/examples/watermill/ecology.js",
+          "sha256": "23363adacb9e543d6396c70c6a5a7e946b3c71cd3ef427ff39568dae29522070"
+        },
+        {
+          "path": "assets/examples/watermill/engine.js",
+          "sha256": "8630b3c804bb38d7f9c9aae65d4ae521ebf2229f577a3b7b5ee6c980c7f4f4a6"
+        },
+        {
+          "path": "assets/examples/watermill/index.html",
+          "sha256": "d5c59e7f1742377a4016c89f4a2923a59eea050e969cc1ac25fd89989591fb20"
+        },
+        {
+          "path": "assets/examples/watermill/river.js",
+          "sha256": "92f86d7601348e7535cb08b22dee320053c5f7fb3956089adaceee8a01757225"
+        },
+        {
+          "path": "assets/examples/watermill/runtime.js",
+          "sha256": "407de8c92a0d7beb28a7b8dd958720d63f364c50f1fc601deed2acd1d1aa8236"
+        },
+        {
+          "path": "assets/mechanics.mjs",
+          "sha256": "349190db00f7cfd444bc1ce98abe7feca930e53e1521c2468a94a299b56ac50d"
+        },
+        {
+          "path": "assets/player-bridge.js",
+          "sha256": "cd5349bae094bdaf1a10cdc5a5c2ccba67edac782ca85aa5f0cbed56609b205d"
+        },
+        {
+          "path": "package.json",
+          "sha256": "e81807094038d715cca93fece4777adb3c8f51c4d171bc424c473f4bc47670aa"
+        },
+        {
+          "path": "references/construction.md",
+          "sha256": "05b5d7e58534203131e56758fec9020b47cc6528fe2ed2da36a8d698549f5d1e"
+        },
+        {
+          "path": "references/example-prompts.md",
+          "sha256": "559778de3d8601bfe0520a667aeee1814947cbc916b47e06b290de86e38ea478"
+        },
+        {
+          "path": "references/physics-performance.md",
+          "sha256": "5fad568c2a7366d48c2776c82c9d6f716318f6099d04d658d4e43e7770d32351"
+        },
+        {
+          "path": "references/rendering.md",
+          "sha256": "c6dd9c86be81c0575c9367c5b884f06c43eb81cd395801a7739cdade7d909909"
+        },
+        {
+          "path": "references/source-study.md",
+          "sha256": "757d76dfa3cbf083ebc5a03adad2ebd42b7aa785be8816579c50ffedf32b6901"
+        },
+        {
+          "path": "scene-documents.ts",
+          "sha256": "4c8c616364bd2fcab99740f054f1d76510f2a0f71a4e393de79fe6cc0947c25f"
+        },
+        {
+          "path": "scripts/pack-documents.mjs",
+          "sha256": "4d0a325b7c6ae02a4a6e73fec0710a28599472c47f8e2a1329f987ed969863ee"
+        },
+        {
+          "path": "verify-scene-contract.mjs",
+          "sha256": "293be3fc0e7905d2b63d30120826995ea35da1404cf15d0e75de180a21085978"
+        },
+        {
+          "path": "verify-terrain.cjs",
+          "sha256": "12b2cdae36abece03a0f079b85f0ce483ff9d76cf4fd3ac0a87918b6723f2ac4"
+        }
+      ]
+    },
+    {
       "name": "dithered-slider",
       "repository": "maynkudu/modulo-dithered-slider",
       "revision": "8a8eb7ab3c8d8c7b8b400bf009e3ec013b49535f",

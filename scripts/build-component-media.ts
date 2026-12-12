@@ -8,6 +8,7 @@ import { allCatalogItems as catalogItems } from "../src/lib/catalog";
 import { verifyComponentMedia } from "./verify-component-media";
 import { componentMediaPolicy, verifyMediaMetadata } from "./component-media-policy";
 import { createPondMediaDocument } from "./pond-media-preview";
+import { createIsometricBuildsMediaDocument } from "./isometric-builds-media";
 
 const { fps, maxVideoBytes, targetVideoBytes } = componentMediaPolicy;
 
@@ -35,6 +36,7 @@ for (let index = 0; index < args.length; index++) {
 if (dryRun && encodeOnly) throw new Error("--dry-run and --encode-only cannot be combined.");
 
 const specifications = [
+  { name: "isometric-builds", flow: "isometric-builds-watermill-idle", pause: 5750, seek: 0, thumbnailSeek: 1.5, movePointer: false },
   { name: "dithered-slider", flow: "dithered-slider-day-night-return", pause: 6000, seek: 0, thumbnailSeek: 2.6, movePointer: false },
   { name: "leaf-light", flow: "leaf-light-canopy-sway", pause: 5500, seek: 0, thumbnailSeek: 1.5, movePointer: false },
   { name: "scenery-footer", flow: "scenery-footer-pointer-dither", pause: 5750, seek: 0, thumbnailSeek: 1.5, movePointer: false },
@@ -100,6 +102,7 @@ ambient.add("pond");
 ambient.add("particle-feature-cards");
 ambient.add("gemini-image-preloader");
 ambient.add("scenery-footer");
+ambient.add("isometric-builds");
 for (const { entry } of captures) verifyMediaMetadata(entry);
 
 const workspace = resolve(root, process.env.MODULO_MEDIA_WORKSPACE ?? resolve(homedir(), ".webreel/modulo-component-media"));
@@ -109,8 +112,13 @@ const ffprobe = process.env.FFPROBE_PATH ?? "ffprobe";
 await mkdir(workspace, { recursive: true });
 const previewPath = resolve(workspace, "capture.html");
 const pondPreviewPath = resolve(workspace, "pond.html");
+const isometricPreviewPath = resolve(workspace, "isometric-builds.html");
 const configPath = resolve(workspace, "webreel.config.json");
 if (!encodeOnly) {
+  if (captures.some(({ entry }) => entry.component.name === "isometric-builds")) {
+    const clock = await readFile(resolve(root, "scripts/media-capture-clock.js"), "utf8");
+    await writeFile(isometricPreviewPath, createIsometricBuildsMediaDocument(clock));
+  }
   if (captures.some(({ entry }) => entry.component.name === "pond")) {
     const captureClock = await readFile(resolve(root, "scripts/media-capture-clock.js"), "utf8");
     await writeFile(pondPreviewPath, createPondMediaDocument(captureClock));
@@ -130,7 +138,7 @@ if (!encodeOnly) {
     const safeScript = javascript.replaceAll("</script", "<\\/script");
     await writeFile(previewPath, `<!doctype html><html lang="en"><meta charset="utf-8"><title>Dithered slider capture</title><style>@font-face{font-family:Stack;src:url(data:font/woff2;base64,${font.toString("base64")});font-weight:200 700}html,body,#root{margin:0;width:100%;height:100%;overflow:hidden;--font-stack-notch:Stack;background:#f3e3c5}${css}</style><body><div id="root"></div><script>${clock}</script><script type="module">${safeScript}</script></body></html>`);
   }
-  if (selectedComponent !== "pond" && selectedComponent !== "leaf-light" && selectedComponent !== "dithered-slider") {
+  if (selectedComponent !== "pond" && selectedComponent !== "leaf-light" && selectedComponent !== "dithered-slider" && selectedComponent !== "isometric-builds") {
   execFileSync("bun", ["build", "scripts/component-media-preview.tsx", "--target=browser", "--format=esm", "--production", `--outdir=${bundle}`], {
     cwd: root, stdio: "inherit",
   });
@@ -281,7 +289,7 @@ if (!encodeOnly) {
     defaultDelay: 0,
     theme: { cursor: { size: 1 } },
     videos: Object.fromEntries(captures.map(({ entry, specification }) => [specification.flow, {
-      url: `${pathToFileURL(entry.component.name === "pond" ? pondPreviewPath : previewPath).href}?component=${entry.component.name}`,
+      url: `${pathToFileURL(entry.component.name === "pond" ? pondPreviewPath : entry.component.name === "isometric-builds" ? isometricPreviewPath : previewPath).href}?component=${entry.component.name}`,
       output: `${entry.component.name}.mp4`,
       viewport: { width: entry.media.video.width, height: entry.media.video.height },
       fps,

@@ -4,6 +4,174 @@
   "homepage": "https://modulo-maynkudu.vercel.app",
   "items": [
     {
+      "name": "isometric-builds",
+      "title": "Isometric builds",
+      "description": "A skill for miniature worlds that grow, build from the ground up, and keep moving. Three playable examples.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/isometric-builds/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.agents/skills/isometric-builds/SKILL.md"
+        },
+        {
+          "path": "src/registry/isometric-builds/agents/openai.yaml",
+          "type": "registry:file",
+          "target": "~/.agents/skills/isometric-builds/agents/openai.yaml"
+        },
+        {
+          "path": "src/registry/isometric-builds/references/construction.md",
+          "type": "registry:file",
+          "target": "~/.agents/skills/isometric-builds/references/construction.md"
+        },
+        {
+          "path": "src/registry/isometric-builds/references/rendering.md",
+          "type": "registry:file",
+          "target": "~/.agents/skills/isometric-builds/references/rendering.md"
+        },
+        {
+          "path": "src/registry/isometric-builds/references/physics-performance.md",
+          "type": "registry:file",
+          "target": "~/.agents/skills/isometric-builds/references/physics-performance.md"
+        },
+        {
+          "path": "src/registry/isometric-builds/references/source-study.md",
+          "type": "registry:file",
+          "target": "~/.agents/skills/isometric-builds/references/source-study.md"
+        },
+        {
+          "path": "src/registry/isometric-builds/references/example-prompts.md",
+          "type": "registry:file",
+          "target": "~/.agents/skills/isometric-builds/references/example-prompts.md"
+        },
+        {
+          "path": "src/registry/isometric-builds/assets/construction.mjs",
+          "type": "registry:file",
+          "target": "~/.agents/skills/isometric-builds/assets/construction.mjs"
+        },
+        {
+          "path": "src/registry/isometric-builds/assets/mechanics.mjs",
+          "type": "registry:file",
+          "target": "~/.agents/skills/isometric-builds/assets/mechanics.mjs"
+        },
+        {
+          "path": "src/registry/isometric-builds/assets/player-bridge.js",
+          "type": "registry:file",
+          "target": "~/.agents/skills/isometric-builds/assets/player-bridge.js"
+        },
+        {
+          "path": "src/registry/isometric-builds/assets/examples/shared/pixel-engine.js",
+          "type": "registry:file",
+          "target": "~/.agents/skills/isometric-builds/assets/examples/shared/pixel-engine.js"
+        },
+        {
+          "path": "src/registry/isometric-builds/assets/examples/shared/scene-runtime.js",
+          "type": "registry:file",
+          "target": "~/.agents/skills/isometric-builds/assets/examples/shared/scene-runtime.js"
+        },
+        {
+          "path": "src/registry/isometric-builds/assets/examples/shared/shell.html",
+          "type": "registry:file",
+          "target": "~/.agents/skills/isometric-builds/assets/examples/shared/shell.html"
+        },
+        {
+          "path": "src/registry/isometric-builds/assets/examples/shared/LICENSE-pixel-plays",
+          "type": "registry:file",
+          "target": "~/.agents/skills/isometric-builds/assets/examples/shared/LICENSE-pixel-plays"
+        },
+        {
+          "path": "src/registry/isometric-builds/assets/examples/lighthouse/scene.js",
+          "type": "registry:file",
+          "target": "~/.agents/skills/isometric-builds/assets/examples/lighthouse/scene.js"
+        },
+        {
+          "path": "src/registry/isometric-builds/assets/examples/lighthouse/index.html",
+          "type": "registry:file",
+          "target": "~/.agents/skills/isometric-builds/assets/examples/lighthouse/index.html"
+        },
+        {
+          "path": "src/registry/isometric-builds/assets/examples/observatory/scene.js",
+          "type": "registry:file",
+          "target": "~/.agents/skills/isometric-builds/assets/examples/observatory/scene.js"
+        },
+        {
+          "path": "src/registry/isometric-builds/assets/examples/observatory/index.html",
+          "type": "registry:file",
+          "target": "~/.agents/skills/isometric-builds/assets/examples/observatory/index.html"
+        },
+        {
+          "path": "src/registry/isometric-builds/assets/examples/watermill/index.html",
+          "type": "registry:file",
+          "target": "~/.agents/skills/isometric-builds/assets/examples/watermill/index.html"
+        },
+        {
+          "path": "src/registry/isometric-builds/assets/examples/watermill/engine.js",
+          "type": "registry:file",
+          "target": "~/.agents/skills/isometric-builds/assets/examples/watermill/engine.js"
+        },
+        {
+          "path": "src/registry/isometric-builds/assets/examples/watermill/artwork.js",
+          "type": "registry:file",
+          "target": "~/.agents/skills/isometric-builds/assets/examples/watermill/artwork.js"
+        },
+        {
+          "path": "src/registry/isometric-builds/assets/examples/watermill/river.js",
+          "type": "registry:file",
+          "target": "~/.agents/skills/isometric-builds/assets/examples/watermill/river.js"
+        },
+        {
+          "path": "src/registry/isometric-builds/assets/examples/watermill/ecology.js",
+          "type": "registry:file",
+          "target": "~/.agents/skills/isometric-builds/assets/examples/watermill/ecology.js"
+        },
+        {
+          "path": "src/registry/isometric-builds/assets/examples/watermill/runtime.js",
+          "type": "registry:file",
+          "target": "~/.agents/skills/isometric-builds/assets/examples/watermill/runtime.js"
+        },
+        {
+          "path": "src/registry/isometric-builds/assets/examples/watermill/LICENSE-pixel-plays",
+          "type": "registry:file",
+          "target": "~/.agents/skills/isometric-builds/assets/examples/watermill/LICENSE-pixel-plays"
+        },
+        {
+          "path": "src/registry/isometric-builds/IsometricBuilds.tsx",
+          "type": "registry:component",
+          "target": "components/isometric-builds/IsometricBuilds.tsx"
+        },
+        {
+          "path": "src/registry/isometric-builds/scene-documents.ts",
+          "type": "registry:lib",
+          "target": "components/isometric-builds/scene-documents.ts"
+        },
+        {
+          "path": "src/registry/isometric-builds/scripts/pack-documents.mjs",
+          "type": "registry:file",
+          "target": "~/.agents/skills/isometric-builds/scripts/pack-documents.mjs"
+        }
+      ],
+      "meta": {
+        "media": {
+          "thumbnail": {
+            "width": 720,
+            "height": 480,
+            "type": "image/jpeg",
+            "alt": "A textured pixel watermill beside a recessed river, surrounded by woodland and wildlife.",
+            "url": "https://modulo-maynkudu.vercel.app/media/isometric-builds.jpg"
+          },
+          "video": {
+            "width": 720,
+            "height": 480,
+            "type": "video/mp4",
+            "duration": 5.5,
+            "url": "https://modulo-maynkudu.vercel.app/media/isometric-builds.mp4"
+          }
+        }
+      },
+      "type": "registry:block"
+    },
+    {
       "name": "dithered-slider",
       "title": "Dithered Slider",
       "description": "A draggable sun becomes a textured moon as pixels, letters and the sunset icon morph into night.",

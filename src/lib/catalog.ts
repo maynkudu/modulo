@@ -7,6 +7,7 @@ import { sceneryFooter } from "./scenery-footer-catalog";
 export { sceneryFooter } from "./scenery-footer-catalog";
 import { cubeArchive, spriteRacer, provingGround, pond } from "./page-catalog";
 import { motionCatalogItems } from "./motion-catalog";
+import { isometricBuildsCatalogItems } from "./isometric-builds-catalog";
 export { cubeArchive, spriteRacer, provingGround, pond } from "./page-catalog";
 export { circe, motionCatalogItems } from "./motion-catalog";
 
@@ -582,7 +583,7 @@ export const leafLight = {
   ],
 } satisfies RegistryItem;
 
-export const catalogItems = [ditheredSliderCatalogItem, {
+export const catalogItems = [...isometricBuildsCatalogItems, ditheredSliderCatalogItem, {
   component: leafLight,
   addedAt: "2026-12-12",
   keywords: ["canopy", "leaves", "sunlight", "wind", "weather", "WebGL", "React"],
