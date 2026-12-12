@@ -47,6 +47,7 @@ import { CdCollection, cdAlbums, type CdLayout } from "../src/registry/cd-collec
 import { Cache } from "three";
 import { SceneryFooterCapture } from "./scenery-footer-media";
 import { LeafLightCapture } from "./leaf-light-media";
+import { DitheredSliderCapture } from "./dithered-slider-media";
 
 const cubeArchiveCaptureSources = new Map([
   ["india-main.avif", "__CUBE_ARCHIVE_INDIA_MAIN__"],
@@ -602,6 +603,7 @@ function TrackCapture() {
 
 function MediaPreview() {
   const name = new URLSearchParams(location.search).get("component");
+  if (name === "dithered-slider") return <DitheredSliderCapture />;
   if (name === "leaf-light") return <LeafLightCapture />;
   if (name && ["morphing-reply-bar", "pull-to-search", "particle-reveal", "ripple-transition", "pull-theme-changer"].includes(name)) return <ReferenceComponentsCapture name={name} />;
   if (name === "scenery-footer") return <SceneryFooterCapture />;

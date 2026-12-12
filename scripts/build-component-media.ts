@@ -35,6 +35,7 @@ for (let index = 0; index < args.length; index++) {
 if (dryRun && encodeOnly) throw new Error("--dry-run and --encode-only cannot be combined.");
 
 const specifications = [
+  { name: "dithered-slider", flow: "dithered-slider-day-night-return", pause: 6000, seek: 0, thumbnailSeek: 2.6, movePointer: false },
   { name: "leaf-light", flow: "leaf-light-canopy-sway", pause: 5500, seek: 0, thumbnailSeek: 1.5, movePointer: false },
   { name: "scenery-footer", flow: "scenery-footer-pointer-dither", pause: 5750, seek: 0, thumbnailSeek: 1.5, movePointer: false },
   { name: "morphing-reply-bar", flow: "morphing-reply-bar-interaction", pause: 5500, seek: 0, thumbnailSeek: 1.2, movePointer: false },
@@ -120,7 +121,16 @@ if (!encodeOnly) {
     const clock = await readFile(resolve(root, "scripts/media-capture-clock.js"), "utf8");
     await writeFile(previewPath, "<!doctype html><html lang='en'><meta charset='utf-8'><title>Leaf light capture</title><style>html,body,#root{margin:0;width:100%;height:100%;overflow:hidden}</style><body><div id='root'></div><script>" + clock + "</script><script type='module'>" + javascript.replaceAll("</script", "<\\/script") + "</script></body></html>");
   }
-  if (selectedComponent !== "pond" && selectedComponent !== "leaf-light") {
+  if (selectedComponent === "dithered-slider") {
+    execFileSync("bun", ["build", "scripts/dithered-slider-media-entry.tsx", "--target=browser", "--format=esm", "--production", `--outdir=${bundle}`], { cwd: root, stdio: "inherit" });
+    const javascript = await readFile(resolve(bundle, "dithered-slider-media-entry.js"), "utf8");
+    const css = await readFile(resolve(bundle, "dithered-slider-media-entry.css"), "utf8");
+    const clock = await readFile(resolve(root, "scripts/media-capture-clock.js"), "utf8");
+    const font = await readFile(resolve(root, "src/app/fonts/StackSansNotch-latin.woff2"));
+    const safeScript = javascript.replaceAll("</script", "<\\/script");
+    await writeFile(previewPath, `<!doctype html><html lang="en"><meta charset="utf-8"><title>Dithered slider capture</title><style>@font-face{font-family:Stack;src:url(data:font/woff2;base64,${font.toString("base64")});font-weight:200 700}html,body,#root{margin:0;width:100%;height:100%;overflow:hidden;--font-stack-notch:Stack;background:#f3e3c5}${css}</style><body><div id="root"></div><script>${clock}</script><script type="module">${safeScript}</script></body></html>`);
+  }
+  if (selectedComponent !== "pond" && selectedComponent !== "leaf-light" && selectedComponent !== "dithered-slider") {
   execFileSync("bun", ["build", "scripts/component-media-preview.tsx", "--target=browser", "--format=esm", "--production", `--outdir=${bundle}`], {
     cwd: root, stdio: "inherit",
   });

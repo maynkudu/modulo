@@ -1,0 +1,6 @@
+.artwork {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  background: #f3e3c5;
+}

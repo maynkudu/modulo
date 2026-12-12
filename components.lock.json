@@ -1,6 +1,49 @@
 {
   "components": [
     {
+      "name": "dithered-slider",
+      "repository": "maynkudu/modulo-dithered-slider",
+      "revision": "8a8eb7ab3c8d8c7b8b400bf009e3ec013b49535f",
+      "files": [
+        {
+          "path": "CREDITS.md",
+          "sha256": "f3d2ded84bf48e4ef154e62b1018af66a19fc498954e4692365b836f45576069"
+        },
+        {
+          "path": "DitheredSlider.tsx",
+          "sha256": "be80118178911bc44ffff0de063bd2b1642f4bb84a79af29246c636dcd9f2273"
+        },
+        {
+          "path": "README.md",
+          "sha256": "be2b3bb3eb39d23fd7c3715da6612f65ce8987ec011e3a5e7808046e5ee6f457"
+        },
+        {
+          "path": "dithered-celestial.js",
+          "sha256": "e2a41f2e1b6c0f16470506ec04e313096d2dd5a8255aaafd8f02aca9403f3e04"
+        },
+        {
+          "path": "dithered-moon.js",
+          "sha256": "bf3a118578e9f2ce8906ef198c70486b4faa10c06255bd6bf5216c88b9a21d61"
+        },
+        {
+          "path": "dithered-slider-engine.d.ts",
+          "sha256": "c1a03e0666686ebd59844654a05930c8ba2fcd06520889a760b92be3c9e2ec51"
+        },
+        {
+          "path": "dithered-slider-engine.js",
+          "sha256": "a3c67786bc9e32aebb6e7b4e5e417119f61d1352a349f11ca5524f92f16ba2fd"
+        },
+        {
+          "path": "dithered-slider.css",
+          "sha256": "56e10beb8361c10d96417d8bc5ed5ba535dd7547c70a1a9e1c692914f4dcc9ab"
+        },
+        {
+          "path": "dithered-stars.json",
+          "sha256": "43228cf1e147e76d9739f0a8c0f15f8bd5cd8d675ea5dc5366b78d94f67dbc72"
+        }
+      ]
+    },
+    {
       "name": "leaf-light",
       "repository": "maynkudu/modulo-leaf-light",
       "revision": "14ce8eb3f53a8c16640707822c25376a42c18d94",

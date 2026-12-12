@@ -4,6 +4,79 @@
   "homepage": "https://modulo-maynkudu.vercel.app",
   "items": [
     {
+      "name": "dithered-slider",
+      "title": "Dithered Slider",
+      "description": "A draggable sun becomes a textured moon as pixels, letters and the sunset icon morph into night.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/dithered-slider/DitheredSlider.tsx",
+          "type": "registry:component",
+          "target": "components/dithered-slider/DitheredSlider.tsx"
+        },
+        {
+          "path": "src/registry/dithered-slider/dithered-slider-engine.js",
+          "type": "registry:file",
+          "target": "components/dithered-slider/dithered-slider-engine.js"
+        },
+        {
+          "path": "src/registry/dithered-slider/dithered-slider-engine.d.ts",
+          "type": "registry:file",
+          "target": "components/dithered-slider/dithered-slider-engine.d.ts"
+        },
+        {
+          "path": "src/registry/dithered-slider/dithered-celestial.js",
+          "type": "registry:file",
+          "target": "components/dithered-slider/dithered-celestial.js"
+        },
+        {
+          "path": "src/registry/dithered-slider/dithered-moon.js",
+          "type": "registry:file",
+          "target": "components/dithered-slider/dithered-moon.js"
+        },
+        {
+          "path": "src/registry/dithered-slider/dithered-stars.json",
+          "type": "registry:file",
+          "target": "components/dithered-slider/dithered-stars.json"
+        },
+        {
+          "path": "src/registry/dithered-slider/dithered-slider.css",
+          "type": "registry:file",
+          "target": "components/dithered-slider/dithered-slider.css"
+        },
+        {
+          "path": "src/registry/dithered-slider/CREDITS.md",
+          "type": "registry:file",
+          "target": "components/dithered-slider/CREDITS.md"
+        },
+        {
+          "path": "src/registry/dithered-slider/README.md",
+          "type": "registry:file",
+          "target": "components/dithered-slider/README.md"
+        }
+      ],
+      "meta": {
+        "media": {
+          "thumbnail": {
+            "alt": "A cream sun slider becoming a textured crescent beneath morphing Light and Dark text.",
+            "width": 720,
+            "height": 720,
+            "type": "image/jpeg",
+            "url": "https://modulo-maynkudu.vercel.app/media/dithered-slider.jpg"
+          },
+          "video": {
+            "width": 720,
+            "height": 720,
+            "type": "video/mp4",
+            "duration": 6,
+            "url": "https://modulo-maynkudu.vercel.app/media/dithered-slider.mp4"
+          }
+        }
+      },
+      "type": "registry:component"
+    },
+    {
       "name": "leaf-light",
       "title": "Leaf light",
       "description": "Sunlight through a moving canopy, with adjustable wind and weather.",
