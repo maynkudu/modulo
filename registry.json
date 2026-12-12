@@ -591,6 +591,79 @@
       "type": "registry:component"
     },
     {
+      "name": "thinking-state",
+      "title": "Thinking State",
+      "description": "A field of cells gathers into a summary and opens into an interactive history.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/thinking-state/ThinkingState.tsx",
+          "type": "registry:component",
+          "target": "components/thinking-state/ThinkingState.tsx"
+        },
+        {
+          "path": "src/registry/thinking-state/create-thinking-state.ts",
+          "type": "registry:lib",
+          "target": "components/thinking-state/create-thinking-state.ts"
+        },
+        {
+          "path": "src/registry/thinking-state/thinking-state-types.ts",
+          "type": "registry:lib",
+          "target": "components/thinking-state/thinking-state-types.ts"
+        },
+        {
+          "path": "src/registry/thinking-state/thinking-state-markup.ts",
+          "type": "registry:lib",
+          "target": "components/thinking-state/thinking-state-markup.ts"
+        },
+        {
+          "path": "src/registry/thinking-state/thinking-state.css",
+          "type": "registry:file",
+          "target": "components/thinking-state/thinking-state.css"
+        },
+        {
+          "path": "src/registry/thinking-state/InterVariable.woff2",
+          "type": "registry:file",
+          "target": "components/thinking-state/InterVariable.woff2"
+        },
+        {
+          "path": "src/registry/thinking-state/Inter-LICENSE.txt",
+          "type": "registry:file",
+          "target": "components/thinking-state/Inter-LICENSE.txt"
+        },
+        {
+          "path": "src/registry/thinking-state/CREDITS.md",
+          "type": "registry:file",
+          "target": "components/thinking-state/CREDITS.md"
+        },
+        {
+          "path": "src/registry/thinking-state/README.md",
+          "type": "registry:file",
+          "target": "components/thinking-state/README.md"
+        }
+      ],
+      "meta": {
+        "media": {
+          "thumbnail": {
+            "alt": "Square cells gather into a Thought for 3s summary above a travel answer.",
+            "width": 720,
+            "height": 720,
+            "type": "image/jpeg",
+            "url": "https://modulo-maynkudu.vercel.app/media/thinking-state.jpg"
+          },
+          "video": {
+            "width": 720,
+            "height": 720,
+            "type": "video/mp4",
+            "duration": 6,
+            "url": "https://modulo-maynkudu.vercel.app/media/thinking-state.mp4"
+          }
+        }
+      },
+      "type": "registry:component"
+    },
+    {
       "name": "liquid-input",
       "title": "Aftertype",
       "description": "A cursor that stretches, trails, and reshapes into the letters you type.",
