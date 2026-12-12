@@ -1843,6 +1843,83 @@
           "sha256": "b0b3eb6118293fc25ac2f2b961ae1d1d7c36aa03e36079e059da562c24ee8e66"
         }
       ]
+    },
+    {
+      "name": "refractive-edge-carousel",
+      "repository": "maynkudu/modulo-refractive-edge-carousel",
+      "revision": "8238c2091d079c06ecd45fafe98962591b35c110",
+      "files": [
+        {
+          "path": "RefractiveEdgeCarousel.tsx",
+          "sha256": "f3268243c1d6d2024a0593ea16d136853ffec2011345003e85c10ba991fd172f"
+        },
+        {
+          "path": "refractive-edge-carousel-engine.ts",
+          "sha256": "688f6dc3284c85ba9714bfbb0a85046a39f4fbdff5fa42b751ecc92f33354134"
+        },
+        {
+          "path": "refractive-edge-carousel.module.css",
+          "sha256": "18f6b05f1d25e037ab7c42b6bdbb9ef44cebca3bfbbcdb651874013480f13d1b"
+        }
+      ]
+    },
+    {
+      "name": "ink-bleed",
+      "repository": "maynkudu/modulo-ink-bleed",
+      "revision": "19b28a9d2d289e893c69af8f7f562f2d603c8fcd",
+      "files": [
+        {
+          "path": "InkBleed.tsx",
+          "sha256": "820dfafb256638d79c9c58243dfc9ccf0d89c96a3aebdeda6e7d1f26b93c7139"
+        },
+        {
+          "path": "ink-bleed-engine.ts",
+          "sha256": "f9962f2f75083ae81a755847efce6ce173c2bd0032e3b8641dfab9fa41750f34"
+        },
+        {
+          "path": "ink-bleed-shader.ts",
+          "sha256": "be8d057986363bac2d5d1fa4b0c2c98a520e73b6145117d11f53417b03b11c39"
+        },
+        {
+          "path": "ink-text-distance.ts",
+          "sha256": "23676649388eef736931133c31dd212a381cf1bda05a3078f93f57f5172c27fd"
+        },
+        {
+          "path": "ink-bleed.css",
+          "sha256": "111f04796759ac4a374060523f270e65e0e97b006e67b7ad0500df39b5cc15d6"
+        }
+      ]
+    },
+    {
+      "name": "summit-portfolio",
+      "repository": "maynkudu/modulo-summit-portfolio",
+      "revision": "ac2bd6dc5651a1d7a72b89fd9095ea9bd0690ef0",
+      "files": [
+        {
+          "path": "SummitPortfolio.tsx",
+          "sha256": "ca9f1a71417f9c6592456988d957b7cf3df4f74cf3af321df30e99a590ea0d82"
+        },
+        {
+          "path": "summit-terrain.ts",
+          "sha256": "e994ad75a08765aa462f13397756e058e00b85da2d2f78591eb5daa90e09f532"
+        },
+        {
+          "path": "summit-portfolio.css",
+          "sha256": "7227502a37fa924af48970acd158a17c4f1eb4bd98db5e85f88a970afbd59530"
+        },
+        {
+          "path": "page.tsx",
+          "sha256": "e26abc942c45085e87623b60a24295935015782c816d1a83cbe9db45bf5f6693"
+        },
+        {
+          "path": "README.md",
+          "sha256": "dc3ecacbe8499a2a914aa82e560d706620af300a369e71999d6d466bf29a8abf"
+        },
+        {
+          "path": "CREDITS.md",
+          "sha256": "e5640b4d00ca090a34d67bb09cce8fc41246d417ddceee0b64bb051fea7a6174"
+        }
+      ]
     }
   ]
 }

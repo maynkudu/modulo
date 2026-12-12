@@ -1,6 +1,7 @@
 import { morphingReplyBar, pullToSearch, particleReveal, rippleTransition, pullThemeChanger } from "./reference-components";
 export { morphingReplyBar, pullToSearch, particleReveal, rippleTransition, pullThemeChanger } from "./reference-components";
 import type { RegistryItem } from "shadcn/schema";
+import { refractiveCarouselCatalogItem, inkBleedCatalogItem, summitPortfolioCatalogItem } from "./reference-modules-catalog";
 import { ditheredSliderCatalogItem } from "./dithered-slider-catalog";
 export { ditheredSlider } from "./dithered-slider-catalog";
 import { sceneryFooter } from "./scenery-footer-catalog";
@@ -583,7 +584,7 @@ export const leafLight = {
   ],
 } satisfies RegistryItem;
 
-export const catalogItems = [...isometricBuildsCatalogItems, ditheredSliderCatalogItem, {
+export const catalogItems = [refractiveCarouselCatalogItem, ...isometricBuildsCatalogItems, ditheredSliderCatalogItem, {
   component: leafLight,
   addedAt: "2026-12-12",
   keywords: ["canopy", "leaves", "sunlight", "wind", "weather", "WebGL", "React"],
@@ -781,7 +782,7 @@ export const catalogItems = [...isometricBuildsCatalogItems, ditheredSliderCatal
   media: componentMedia({ name: multiStepDownload.name, alt: "A raised circular download button with a clockwise black progress ring on a pale background.", height: 800, duration: 5 }),
 }] satisfies CatalogItem[];
 
-export const pageCatalogItems = [{
+export const pageCatalogItems = [summitPortfolioCatalogItem, {
   component: pond,
   addedAt: "2026-12-10",
   keywords: ["page", "portfolio", "pond", "fish", "water", "ripples", "WebGL2", "refraction", "maynkudu"],
@@ -962,7 +963,7 @@ export const shaderCatalogItems = [{
   seoDescription: "A source-backed liquid gold texture rendered with WebGL. Try original timing, shader variations and frame blending, then install with an active Modulo key.",
   attribution: { name: "Pinterest reference, saved by mooody", url: "https://www.pinterest.com/Arabawy_chat/", source: "https://www.pinterest.com/pin/955115033481934282/" },
   media: componentMedia({ name: liquidGold.name, alt: "Thin gold reflections flowing through black with bright amber pools.", height: 1200, duration: 5.75 }),
-}] satisfies CatalogItem[];
+}, inkBleedCatalogItem] satisfies CatalogItem[];
 
 export const brickNoise = shaderCatalogItems[0].component;
 export const previewCatalogItems = [...catalogItems, ...shaderCatalogItems, ...renderCatalogItems, ...motionCatalogItems];

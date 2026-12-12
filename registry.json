@@ -4,6 +4,49 @@
   "homepage": "https://modulo-maynkudu.vercel.app",
   "items": [
     {
+      "name": "refractive-edge-carousel",
+      "title": "Refractive Edge Carousel",
+      "description": "A sharp center image with bending, blurred neighboring cards and keyboard or drag navigation.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/refractive-edge-carousel/RefractiveEdgeCarousel.tsx",
+          "type": "registry:component",
+          "target": "components/refractive-edge-carousel/RefractiveEdgeCarousel.tsx"
+        },
+        {
+          "path": "src/registry/refractive-edge-carousel/refractive-edge-carousel-engine.ts",
+          "type": "registry:lib",
+          "target": "components/refractive-edge-carousel/refractive-edge-carousel-engine.ts"
+        },
+        {
+          "path": "src/registry/refractive-edge-carousel/refractive-edge-carousel.module.css",
+          "type": "registry:file",
+          "target": "components/refractive-edge-carousel/refractive-edge-carousel.module.css"
+        }
+      ],
+      "meta": {
+        "media": {
+          "thumbnail": {
+            "alt": "UGRFR photographs in a carousel with a sharp center and blurred edges.",
+            "width": 720,
+            "height": 540,
+            "type": "image/jpeg",
+            "url": "https://modulo-maynkudu.vercel.app/media/refractive-edge-carousel.jpg"
+          },
+          "video": {
+            "width": 720,
+            "height": 540,
+            "type": "video/mp4",
+            "duration": 5,
+            "url": "https://modulo-maynkudu.vercel.app/media/refractive-edge-carousel.mp4"
+          }
+        }
+      },
+      "type": "registry:component"
+    },
+    {
       "name": "isometric-builds",
       "title": "Isometric builds",
       "description": "A skill for miniature worlds that grow, build from the ground up, and keep moving. Three playable examples.",
@@ -2482,6 +2525,59 @@
       "type": "registry:component"
     },
     {
+      "name": "ink-bleed",
+      "title": "Ink Bleed",
+      "description": "Editable serif text with ink spread, feathering, halos and procedural paper grain.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/ink-bleed/InkBleed.tsx",
+          "type": "registry:component",
+          "target": "components/ink-bleed/InkBleed.tsx"
+        },
+        {
+          "path": "src/registry/ink-bleed/ink-bleed-engine.ts",
+          "type": "registry:lib",
+          "target": "components/ink-bleed/ink-bleed-engine.ts"
+        },
+        {
+          "path": "src/registry/ink-bleed/ink-bleed-shader.ts",
+          "type": "registry:lib",
+          "target": "components/ink-bleed/ink-bleed-shader.ts"
+        },
+        {
+          "path": "src/registry/ink-bleed/ink-text-distance.ts",
+          "type": "registry:lib",
+          "target": "components/ink-bleed/ink-text-distance.ts"
+        },
+        {
+          "path": "src/registry/ink-bleed/ink-bleed.css",
+          "type": "registry:file",
+          "target": "components/ink-bleed/ink-bleed.css"
+        }
+      ],
+      "meta": {
+        "media": {
+          "thumbnail": {
+            "alt": "Red Ink Bleed lettering spreading into textured cream paper.",
+            "width": 720,
+            "height": 820,
+            "type": "image/jpeg",
+            "url": "https://modulo-maynkudu.vercel.app/media/ink-bleed.jpg"
+          },
+          "video": {
+            "width": 720,
+            "height": 820,
+            "type": "video/mp4",
+            "duration": 5,
+            "url": "https://modulo-maynkudu.vercel.app/media/ink-bleed.mp4"
+          }
+        }
+      },
+      "type": "registry:component"
+    },
+    {
       "name": "porsche-gt3rs",
       "title": "Porsche GT3RS",
       "description": "A configurable 992 GT3 RS with a dark studio floor, softbox reflections, paint colors and wheel finishes.",
@@ -2726,6 +2822,54 @@
         }
       },
       "type": "registry:component"
+    },
+    {
+      "name": "summit-portfolio",
+      "title": "Summit portfolio",
+      "description": "A portfolio landing screen introduced by a point-cloud mountain and camera ascent.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/summit-portfolio/page.tsx",
+          "type": "registry:page",
+          "target": "app/summit-portfolio/page.tsx"
+        },
+        {
+          "path": "src/registry/summit-portfolio/SummitPortfolio.tsx",
+          "type": "registry:component",
+          "target": "app/summit-portfolio/SummitPortfolio.tsx"
+        },
+        {
+          "path": "src/registry/summit-portfolio/summit-terrain.ts",
+          "type": "registry:lib",
+          "target": "app/summit-portfolio/summit-terrain.ts"
+        },
+        {
+          "path": "src/registry/summit-portfolio/summit-portfolio.css",
+          "type": "registry:file",
+          "target": "app/summit-portfolio/summit-portfolio.css"
+        }
+      ],
+      "meta": {
+        "media": {
+          "thumbnail": {
+            "alt": "maynkudu's portfolio headline over a blue point-cloud mountain.",
+            "width": 720,
+            "height": 540,
+            "type": "image/jpeg",
+            "url": "https://modulo-maynkudu.vercel.app/media/summit-portfolio.jpg"
+          },
+          "video": {
+            "width": 720,
+            "height": 540,
+            "type": "video/mp4",
+            "duration": 5.5,
+            "url": "https://modulo-maynkudu.vercel.app/media/summit-portfolio.mp4"
+          }
+        }
+      },
+      "type": "registry:page"
     },
     {
       "name": "pond",

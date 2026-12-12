@@ -1,3 +1,4 @@
+import { ReferenceModuleCapture } from "./reference-modules-media";
 import { ReferenceComponentsCapture } from "./reference-components-media";
 import { Halftone } from "../src/registry/halftone/Halftone";
 import { LiquidGold } from "../src/registry/liquid-gold/LiquidGold";
@@ -603,6 +604,7 @@ function TrackCapture() {
 
 function MediaPreview() {
   const name = new URLSearchParams(location.search).get("component");
+  if (name && ["refractive-edge-carousel", "ink-bleed", "summit-portfolio"].includes(name)) return <ReferenceModuleCapture name={name} />;
   if (name === "dithered-slider") return <DitheredSliderCapture />;
   if (name === "leaf-light") return <LeafLightCapture />;
   if (name && ["morphing-reply-bar", "pull-to-search", "particle-reveal", "ripple-transition", "pull-theme-changer"].includes(name)) return <ReferenceComponentsCapture name={name} />;

@@ -36,6 +36,9 @@ for (let index = 0; index < args.length; index++) {
 if (dryRun && encodeOnly) throw new Error("--dry-run and --encode-only cannot be combined.");
 
 const specifications = [
+  { name: "refractive-edge-carousel", flow: "refractive-carousel-next-return", pause: 5000, seek: 0, thumbnailSeek: 1.8, movePointer: false },
+  { name: "ink-bleed", flow: "ink-bleed-spread-return", pause: 5000, seek: 0, thumbnailSeek: 2.4, movePointer: false },
+  { name: "summit-portfolio", flow: "summit-portfolio-ascent", pause: 5500, seek: 0, thumbnailSeek: 5.2, movePointer: false },
   { name: "isometric-builds", flow: "isometric-builds-watermill-idle", pause: 5750, seek: 0, thumbnailSeek: 1.5, movePointer: false },
   { name: "dithered-slider", flow: "dithered-slider-day-night-return", pause: 6000, seek: 0, thumbnailSeek: 2.6, movePointer: false },
   { name: "leaf-light", flow: "leaf-light-canopy-sway", pause: 5500, seek: 0, thumbnailSeek: 1.5, movePointer: false },
@@ -88,6 +91,7 @@ const specifications = [
   { name: "liquid-datepicker", flow: "liquid-datepicker-bubble-and-fluid", pause: 10000, seek: 0, thumbnailSeek: 1.2, movePointer: false },
 ];
 const selectedNames = selectedComponent?.split(",");
+const referenceOnly = selectedNames?.every(name => ["refractive-edge-carousel", "ink-bleed", "summit-portfolio"].includes(name)) ?? false;
 const unknownNames = selectedNames?.filter(name => !catalogItems.some(entry => entry.component.name === name));
 if (unknownNames?.length) throw new Error(`Unknown component: ${unknownNames.join(", ")}`);
 const selectedItems = selectedNames ? catalogItems.filter(entry => selectedNames.includes(entry.component.name)) : catalogItems;
@@ -115,6 +119,23 @@ const pondPreviewPath = resolve(workspace, "pond.html");
 const isometricPreviewPath = resolve(workspace, "isometric-builds.html");
 const configPath = resolve(workspace, "webreel.config.json");
 if (!encodeOnly) {
+  if (referenceOnly) {
+    execFileSync("bun", ["build", "scripts/reference-modules-media-entry.tsx", "--target=browser", "--format=esm", "--production", `--outdir=${bundle}`], { cwd: root, stdio: "inherit" });
+    let javascript = await readFile(resolve(bundle, "reference-modules-media-entry.js"), "utf8");
+    const css = await readFile(resolve(bundle, "reference-modules-media-entry.css"), "utf8");
+    const clock = await readFile(resolve(root, "scripts/media-capture-clock.js"), "utf8");
+    for (const [token, filename, mime] of [
+      ["__CUBE_ARCHIVE_ARCHIVE_02__", "archive-02.avif", "image/avif"],
+      ["__CUBE_ARCHIVE_ARCHIVE_01__", "archive-01.avif", "image/avif"],
+      ["__CUBE_ARCHIVE_INDIA_PORTRAIT__", "india-portrait.avif", "image/avif"],
+      ["__CUBE_ARCHIVE_KITSE_POSTER__", "kitse-poster.jpg", "image/jpeg"],
+    ]) {
+      const bytes = await readFile(resolve(root, "public/artwork/cube-archive", filename));
+      javascript = javascript.replaceAll(token, `data:${mime};base64,${bytes.toString("base64")}`);
+    }
+    await writeFile(previewPath, '<!doctype html><html lang="en"><meta charset="utf-8"><title>Modulo reference modules capture</title><style>html,body,#root{margin:0;width:100%;height:100%;overflow:hidden}.reference-capture-scene{width:100%!important;height:100%!important;min-height:0!important;aspect-ratio:auto!important}' + css + '</style><body><div id="root"></div><script>' + clock + '</script><script type="module">' + javascript.replaceAll("</script", "<" + String.fromCharCode(92) + "/script") + '</script></body></html>');
+  }
+
   if (captures.some(({ entry }) => entry.component.name === "isometric-builds")) {
     const clock = await readFile(resolve(root, "scripts/media-capture-clock.js"), "utf8");
     await writeFile(isometricPreviewPath, createIsometricBuildsMediaDocument(clock));
@@ -138,7 +159,7 @@ if (!encodeOnly) {
     const safeScript = javascript.replaceAll("</script", "<\\/script");
     await writeFile(previewPath, `<!doctype html><html lang="en"><meta charset="utf-8"><title>Dithered slider capture</title><style>@font-face{font-family:Stack;src:url(data:font/woff2;base64,${font.toString("base64")});font-weight:200 700}html,body,#root{margin:0;width:100%;height:100%;overflow:hidden;--font-stack-notch:Stack;background:#f3e3c5}${css}</style><body><div id="root"></div><script>${clock}</script><script type="module">${safeScript}</script></body></html>`);
   }
-  if (selectedComponent !== "pond" && selectedComponent !== "leaf-light" && selectedComponent !== "dithered-slider" && selectedComponent !== "isometric-builds") {
+  if (!referenceOnly && selectedComponent !== "pond" && selectedComponent !== "leaf-light" && selectedComponent !== "dithered-slider" && selectedComponent !== "isometric-builds") {
   execFileSync("bun", ["build", "scripts/component-media-preview.tsx", "--target=browser", "--format=esm", "--production", `--outdir=${bundle}`], {
     cwd: root, stdio: "inherit",
   });

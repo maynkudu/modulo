@@ -1,0 +1,7 @@
+.artwork{min-width:0;align-self:start;position:relative;overflow:hidden;background:#f4f0e4}
+.textField{display:grid;gap:10px;color:var(--control-text);font-size:14px}
+.textField textarea{box-sizing:border-box;width:100%;min-width:0;max-width:100%;min-height:88px;margin:0;padding:12px 14px;resize:vertical;border:0;border-radius:2px;background:var(--control-surface);color:var(--control-text);font:inherit;line-height:1.45;user-select:text}
+.colorField{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;color:var(--control-text);font-size:14px}
+.colorField input{width:44px;height:36px;margin:0;padding:0;border:0;background:transparent;cursor:pointer}
+.textField textarea:focus-visible,.colorField input:focus-visible{outline:3px solid var(--control-text);outline-offset:4px}
+.status{margin:0;padding:16px;color:#262321;font-size:13px;line-height:1.5}

@@ -116,3 +116,7 @@ next-env.d.ts
 /src/registry/leaf-light/
 /src/registry/dithered-slider/
 /src/registry/isometric-builds/
+
+/src/registry/refractive-edge-carousel/
+/src/registry/ink-bleed/
+/src/registry/summit-portfolio/
