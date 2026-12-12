@@ -591,6 +591,94 @@
       "type": "registry:component"
     },
     {
+      "name": "particle-feature-cards",
+      "title": "Particle Feature Cards",
+      "description": "Four feature cards with symbol fields that glow around a pointer. Move, touch or focus each card to explore.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/particle-feature-cards/ParticleFeatureCards.tsx",
+          "type": "registry:component",
+          "target": "components/particle-feature-cards/ParticleFeatureCards.tsx"
+        },
+        {
+          "path": "src/registry/particle-feature-cards/particle-feature-cards-engine.ts",
+          "type": "registry:lib",
+          "target": "components/particle-feature-cards/particle-feature-cards-engine.ts"
+        },
+        {
+          "path": "src/registry/particle-feature-cards/particle-scenes.ts",
+          "type": "registry:lib",
+          "target": "components/particle-feature-cards/particle-scenes.ts"
+        },
+        {
+          "path": "src/registry/particle-feature-cards/particle-feature-cards.css",
+          "type": "registry:file",
+          "target": "components/particle-feature-cards/particle-feature-cards.css"
+        },
+        {
+          "path": "src/registry/particle-feature-cards/assets/inference-atlas.png",
+          "type": "registry:file",
+          "target": "components/particle-feature-cards/assets/inference-atlas.png"
+        },
+        {
+          "path": "src/registry/particle-feature-cards/assets/inference-residual.png",
+          "type": "registry:file",
+          "target": "components/particle-feature-cards/assets/inference-residual.png"
+        },
+        {
+          "path": "src/registry/particle-feature-cards/assets/routing-atlas.png",
+          "type": "registry:file",
+          "target": "components/particle-feature-cards/assets/routing-atlas.png"
+        },
+        {
+          "path": "src/registry/particle-feature-cards/assets/routing-residual.png",
+          "type": "registry:file",
+          "target": "components/particle-feature-cards/assets/routing-residual.png"
+        },
+        {
+          "path": "src/registry/particle-feature-cards/assets/scaling-atlas.png",
+          "type": "registry:file",
+          "target": "components/particle-feature-cards/assets/scaling-atlas.png"
+        },
+        {
+          "path": "src/registry/particle-feature-cards/assets/scaling-residual.png",
+          "type": "registry:file",
+          "target": "components/particle-feature-cards/assets/scaling-residual.png"
+        },
+        {
+          "path": "src/registry/particle-feature-cards/assets/security-atlas.png",
+          "type": "registry:file",
+          "target": "components/particle-feature-cards/assets/security-atlas.png"
+        },
+        {
+          "path": "src/registry/particle-feature-cards/assets/security-residual.png",
+          "type": "registry:file",
+          "target": "components/particle-feature-cards/assets/security-residual.png"
+        }
+      ],
+      "meta": {
+        "media": {
+          "thumbnail": {
+            "alt": "Four black feature cards with animated symbol fields that respond to a pointer.",
+            "width": 720,
+            "height": 888,
+            "type": "image/jpeg",
+            "url": "https://modulo-maynkudu.vercel.app/media/particle-feature-cards.jpg"
+          },
+          "video": {
+            "width": 720,
+            "height": 888,
+            "type": "video/mp4",
+            "duration": 5,
+            "url": "https://modulo-maynkudu.vercel.app/media/particle-feature-cards.mp4"
+          }
+        }
+      },
+      "type": "registry:component"
+    },
+    {
       "name": "thinking-state",
       "title": "Thinking State",
       "description": "A field of cells gathers into a summary and opens into an interactive history.",
