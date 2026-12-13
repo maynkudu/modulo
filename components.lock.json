@@ -1690,7 +1690,7 @@
     {
       "name": "gemini-image-preloader",
       "repository": "maynkudu/modulo-gemini-image-preloader",
-      "revision": "5005380ea941252286bf98168b731c68a84248c1",
+      "revision": "6d0aa7ddc65b6fd1b88a7179343b8ef7df5960ba",
       "files": [
         {
           "path": "ImagePreloader.tsx",
@@ -1698,7 +1698,7 @@
         },
         {
           "path": "engine.ts",
-          "sha256": "0ebd336bee4d290adb7127854f623a9c233175c1895fa63e1664ce26652b3540"
+          "sha256": "d6a7553121f5235f608d4fcd26784181f141ad5b8067cb4d0b28e2839495c61d"
         },
         {
           "path": "shaders.ts",
