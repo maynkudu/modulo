@@ -1,0 +1,12 @@
+.preview, .full {
+  width: 100%;
+  min-width: 0;
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.full {
+  min-height: 100dvh;
+  --forma-height: 100dvh;
+}

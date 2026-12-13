@@ -4,6 +4,160 @@
   "homepage": "https://modulo-maynkudu.vercel.app",
   "items": [
     {
+      "name": "floating-action-dock",
+      "title": "Floating action dock",
+      "description": "Four tabs share a floating bar that opens into a Create menu.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/floating-action-dock/FloatingActionDock.tsx",
+          "type": "registry:component",
+          "target": "components/floating-action-dock/FloatingActionDock.tsx"
+        },
+        {
+          "path": "src/registry/floating-action-dock/floating-action-dock.js",
+          "type": "registry:file",
+          "target": "components/floating-action-dock/floating-action-dock.js"
+        },
+        {
+          "path": "src/registry/floating-action-dock/floating-action-dock.d.ts",
+          "type": "registry:file",
+          "target": "components/floating-action-dock/floating-action-dock.d.ts"
+        },
+        {
+          "path": "src/registry/floating-action-dock/floating-action-dock.css",
+          "type": "registry:file",
+          "target": "components/floating-action-dock/floating-action-dock.css"
+        },
+        {
+          "path": "src/registry/floating-action-dock/LICENSES.txt",
+          "type": "registry:file",
+          "target": "components/floating-action-dock/LICENSES.txt"
+        }
+      ],
+      "meta": {
+        "media": {
+          "thumbnail": {
+            "alt": "A violet field of dots above the Home, Discover, Inbox and You tabs and a round Create button.",
+            "width": 720,
+            "height": 526,
+            "type": "image/jpeg",
+            "url": "https://modulo-maynkudu.vercel.app/media/floating-action-dock.jpg"
+          },
+          "video": {
+            "width": 720,
+            "height": 526,
+            "type": "video/mp4",
+            "duration": 5,
+            "url": "https://modulo-maynkudu.vercel.app/media/floating-action-dock.mp4"
+          }
+        }
+      },
+      "type": "registry:component"
+    },
+    {
+      "name": "motion-controls",
+      "title": "Motion controls",
+      "description": "Six small interactions for changing a view, choosing a category, tracking progress and more.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/motion-controls/MotionControls.tsx",
+          "type": "registry:component",
+          "target": "components/motion-controls/MotionControls.tsx"
+        },
+        {
+          "path": "src/registry/motion-controls/motion-controls.js",
+          "type": "registry:file",
+          "target": "components/motion-controls/motion-controls.js"
+        },
+        {
+          "path": "src/registry/motion-controls/motion-controls.d.ts",
+          "type": "registry:file",
+          "target": "components/motion-controls/motion-controls.d.ts"
+        },
+        {
+          "path": "src/registry/motion-controls/motion-controls.css",
+          "type": "registry:file",
+          "target": "components/motion-controls/motion-controls.css"
+        },
+        {
+          "path": "src/registry/motion-controls/LICENSES.txt",
+          "type": "registry:file",
+          "target": "components/motion-controls/LICENSES.txt"
+        }
+      ],
+      "meta": {
+        "media": {
+          "thumbnail": {
+            "alt": "A grid of violet controls with three dot studies, a folder, a progress bar and two plus keys.",
+            "width": 720,
+            "height": 614,
+            "type": "image/jpeg",
+            "url": "https://modulo-maynkudu.vercel.app/media/motion-controls.jpg"
+          },
+          "video": {
+            "width": 720,
+            "height": 614,
+            "type": "video/mp4",
+            "duration": 5,
+            "url": "https://modulo-maynkudu.vercel.app/media/motion-controls.mp4"
+          }
+        }
+      },
+      "type": "registry:component"
+    },
+    {
+      "name": "forma-visualizer",
+      "title": "Forma visualizer",
+      "description": "A tabletop visualizer with three ribbon patterns and a depth dial.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/forma-visualizer/FormaVisualizer.tsx",
+          "type": "registry:component",
+          "target": "components/forma-visualizer/FormaVisualizer.tsx"
+        },
+        {
+          "path": "src/registry/forma-visualizer/forma-visualizer.js",
+          "type": "registry:file",
+          "target": "components/forma-visualizer/forma-visualizer.js"
+        },
+        {
+          "path": "src/registry/forma-visualizer/forma-visualizer.d.ts",
+          "type": "registry:file",
+          "target": "components/forma-visualizer/forma-visualizer.d.ts"
+        },
+        {
+          "path": "src/registry/forma-visualizer/forma-visualizer.css",
+          "type": "registry:file",
+          "target": "components/forma-visualizer/forma-visualizer.css"
+        }
+      ],
+      "meta": {
+        "media": {
+          "thumbnail": {
+            "alt": "An orange ribbon coils across the black display of a silver Forma visualizer.",
+            "width": 720,
+            "height": 540,
+            "type": "image/jpeg",
+            "url": "https://modulo-maynkudu.vercel.app/media/forma-visualizer.jpg"
+          },
+          "video": {
+            "width": 720,
+            "height": 540,
+            "type": "video/mp4",
+            "duration": 5,
+            "url": "https://modulo-maynkudu.vercel.app/media/forma-visualizer.mp4"
+          }
+        }
+      },
+      "type": "registry:component"
+    },
+    {
       "name": "refractive-edge-carousel",
       "title": "Refractive Edge Carousel",
       "description": "A sharp center image with bending, blurred neighboring cards and keyboard or drag navigation.",

@@ -120,3 +120,6 @@ next-env.d.ts
 /src/registry/refractive-edge-carousel/
 /src/registry/ink-bleed/
 /src/registry/summit-portfolio/
+/src/registry/floating-action-dock/
+/src/registry/motion-controls/
+/src/registry/forma-visualizer/

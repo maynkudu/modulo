@@ -49,7 +49,13 @@ import styles from "./full-view.module.css";
 type ComponentName = (typeof catalogItems)[number]["component"]["name"];
 const SceneryFooterDemo = dynamic(() => import("./scenery-footer-demo").then(module => module.SceneryFooterDemo));
 const IsometricBuildsDemo = dynamic(() => import("./isometric-builds-demo").then(module => module.IsometricBuildsDemo));
+const FloatingActionDockDemo = dynamic(() => import("./floating-action-dock-demo").then(module => module.FloatingActionDockDemo));
+const MotionControlsDemo = dynamic(() => import("./motion-controls-demo").then(module => module.MotionControlsDemo));
+const FormaVisualizerDemo = dynamic(() => import("./forma-visualizer-demo").then(module => module.FormaVisualizerDemo));
 const views = {
+  "floating-action-dock": () => <FloatingActionDockDemo full />,
+  "motion-controls": () => <MotionControlsDemo full />,
+  "forma-visualizer": () => <FormaVisualizerDemo full />,
   "refractive-edge-carousel": () => <div className={styles.controls}><RefractiveEdgeCarouselDemo /></div>,
   "ink-bleed": () => <div className={styles.controls}><InkBleedDemo /></div>,
   "isometric-builds": () => <IsometricBuildsDemo />,
@@ -101,7 +107,7 @@ const views = {
 export function FullView({ name }: { name: ComponentName }) {
   const id = useId(), viewport = useRef<HTMLElement>(null);
   const View = views[name];
-  if (name === "liquid-text-reveal") return <View />;
+  if (name === "liquid-text-reveal" || name === "floating-action-dock" || name === "motion-controls" || name === "forma-visualizer") return <View />;
   const control = name === "refractive-edge-carousel" || name === "ink-bleed" || name === "isometric-builds" || name === "dithered-slider" || name === "leaf-light" || name === "scenery-footer" || name === "gemini-image-preloader" || name === "morphing-reply-bar" || name === "pull-to-search" || name === "particle-reveal" || name === "ripple-transition" || name === "pull-theme-changer" || name === "elastic-slider" || name === "snap-rail" || name === "liquid-cluster" || name === "multi-step-download" || name === "inline-download" || name === "state-buttons" || name === "particle-feature-cards" || name === "thinking-state" || name === "liquid-glass" || name === "liquid-input" || name === "liquid-datepicker" || name === "cd-collection";
   const scrollable = control || name === "circe" || name === "dot-orb" || name === "image-mosaic" || name === "halftone" || name === "liquid-gold" || name === "portrait-wave" || name === "eyespice" || name === "brick-noise" || name === "logo-refraction" || name === "liquid-animations" || name === "thermal-image" || name === "porsche-gt3rs" || name === "bmw-m5-competition" || name === "nissan-gtr-r35";
   return <div className={styles.frame}>

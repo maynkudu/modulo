@@ -36,6 +36,9 @@ for (let index = 0; index < args.length; index++) {
 if (dryRun && encodeOnly) throw new Error("--dry-run and --encode-only cannot be combined.");
 
 const specifications = [
+  { name: "floating-action-dock", flow: "dock-discover-create-return", pause: 6000, seek: 1, thumbnailSeek: 0, movePointer: false },
+  { name: "motion-controls", flow: "controls-drop-roll-return", pause: 5000, seek: 0, thumbnailSeek: 0, movePointer: false },
+  { name: "forma-visualizer", flow: "forma-pulse-drift-bloom", pause: 5250, seek: 0, thumbnailSeek: .4, movePointer: false },
   { name: "solas-tf", flow: "solas-tf-rhythm", pause: 5000, seek: 0, thumbnailSeek: 1.15, movePointer: false },
   { name: "refractive-edge-carousel", flow: "refractive-carousel-next-return", pause: 5000, seek: 0, thumbnailSeek: 1.8, movePointer: false },
   { name: "ink-bleed", flow: "ink-bleed-spread-return", pause: 5000, seek: 0, thumbnailSeek: 2.4, movePointer: false },
@@ -104,6 +107,7 @@ const captures = selectedItems.map((entry) => {
 });
 const ambient = new Set(["circe", "proving-ground", "bmw-m5-competition", "porsche-gt3rs", "dot-orb", "image-mosaic", "thermal-image", "halftone", "portrait-wave", "eyespice", "brick-noise", "sprite-racer", "logo-refraction", "textured-glass", "diwali-26", "root-infection", "nilkamal", "interactive-art"]);
 ambient.add("pond");
+ambient.add("forma-visualizer");
 ambient.add("particle-feature-cards");
 ambient.add("gemini-image-preloader");
 ambient.add("scenery-footer");

@@ -1935,6 +1935,83 @@
           "sha256": "8c894b91af4a6f20d79fa685b9c4bc2d9681c1e0f1a702f5aacf6affa6dfa80e"
         }
       ]
+    },
+    {
+      "name": "floating-action-dock",
+      "repository": "maynkudu/modulo-floating-action-dock",
+      "revision": "c2f097dfff1760709dd88f3f5ecb25f8b8bcb513",
+      "files": [
+        {
+          "path": "FloatingActionDock.tsx",
+          "sha256": "9baf84731e3c4aba769590ef5b336df62252d318b786324229d931e955d0716c"
+        },
+        {
+          "path": "LICENSES.txt",
+          "sha256": "30613f189efd0457143624ca999c8ef3e45dc496b6abed64e4acd289c2234477"
+        },
+        {
+          "path": "floating-action-dock.css",
+          "sha256": "64e6e5fb2d497fee00295904ccece5cf117feffa87432f89d9c1871416db334e"
+        },
+        {
+          "path": "floating-action-dock.d.ts",
+          "sha256": "e7dd54700297b3e866ab721aaad16726a0ef9b88ea23a0253ac521756d52b13b"
+        },
+        {
+          "path": "floating-action-dock.js",
+          "sha256": "175e7480a6cd3222c7d7e7df88dcbfc7eef7a44c318a05172493299dbd11e2a3"
+        }
+      ]
+    },
+    {
+      "name": "motion-controls",
+      "repository": "maynkudu/modulo-motion-controls",
+      "revision": "8526924f5372d78e09e2c8588013a898cceb5bec",
+      "files": [
+        {
+          "path": "LICENSES.txt",
+          "sha256": "30613f189efd0457143624ca999c8ef3e45dc496b6abed64e4acd289c2234477"
+        },
+        {
+          "path": "MotionControls.tsx",
+          "sha256": "cb8d38be398a57143120f080af0ba07ecb4a599cef8d027d7a9f4446fa07835a"
+        },
+        {
+          "path": "motion-controls.css",
+          "sha256": "118fed49dfaeca29557662bfd0c2cfdf1c5e75fcc5e049aaa4e2ab09711bf0cb"
+        },
+        {
+          "path": "motion-controls.d.ts",
+          "sha256": "c36d64bea73a6f69ba4717ce8d4641cd31c3185404cc39f2a95dea78c7c7e171"
+        },
+        {
+          "path": "motion-controls.js",
+          "sha256": "44fdfe3bf1859a5faa5bfbd064bcba91ce36a85fb63884734a9addb4c106bd44"
+        }
+      ]
+    },
+    {
+      "name": "forma-visualizer",
+      "repository": "maynkudu/modulo-forma-visualizer",
+      "revision": "fd08d2057caf79a83e26de41e24127455dc7c42d",
+      "files": [
+        {
+          "path": "FormaVisualizer.tsx",
+          "sha256": "4f93f7f1273af9406ae4ba88a480d6cfbe9adc53a201ad31c172523f8690b977"
+        },
+        {
+          "path": "forma-visualizer.css",
+          "sha256": "bea06545047ccb65fd15958bd9adf85a7107aa932c29dd85ef1ba16a19c803c0"
+        },
+        {
+          "path": "forma-visualizer.d.ts",
+          "sha256": "12b8127bb7c01bcb3e1b2bdf6b5b28694cc9e52661e4c929363caba20e3b9258"
+        },
+        {
+          "path": "forma-visualizer.js",
+          "sha256": "c21e986e6675958b917ba5c09b4b0fd8639ac7cdf45e904250ff5a6a15177d61"
+        }
+      ]
     }
   ]
 }

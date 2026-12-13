@@ -1,3 +1,4 @@
+import { InteractionCapture } from "./interaction-media";
 import { ReferenceModuleCapture } from "./reference-modules-media";
 import { ReferenceComponentsCapture } from "./reference-components-media";
 import { Halftone } from "../src/registry/halftone/Halftone";
@@ -604,6 +605,7 @@ function TrackCapture() {
 
 function MediaPreview() {
   const name = new URLSearchParams(location.search).get("component");
+  if (name === "motion-controls" || name === "floating-action-dock" || name === "forma-visualizer") return <InteractionCapture name={name} />;
   if (name && ["refractive-edge-carousel", "ink-bleed", "summit-portfolio"].includes(name)) return <ReferenceModuleCapture name={name} />;
   if (name === "dithered-slider") return <DitheredSliderCapture />;
   if (name === "leaf-light") return <LeafLightCapture />;

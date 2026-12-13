@@ -2,6 +2,7 @@ import { morphingReplyBar, pullToSearch, particleReveal, rippleTransition, pullT
 export { morphingReplyBar, pullToSearch, particleReveal, rippleTransition, pullThemeChanger } from "./reference-components";
 import type { RegistryItem } from "shadcn/schema";
 import { refractiveCarouselCatalogItem, inkBleedCatalogItem, summitPortfolioCatalogItem } from "./reference-modules-catalog";
+import { interactionCatalogItems } from "./interaction-catalog";
 import { ditheredSliderCatalogItem } from "./dithered-slider-catalog";
 export { ditheredSlider } from "./dithered-slider-catalog";
 import { sceneryFooter } from "./scenery-footer-catalog";
@@ -586,7 +587,7 @@ export const leafLight = {
   ],
 } satisfies RegistryItem;
 
-export const catalogItems = [refractiveCarouselCatalogItem, ...isometricBuildsCatalogItems, ditheredSliderCatalogItem, {
+export const catalogItems = [...interactionCatalogItems, refractiveCarouselCatalogItem, ...isometricBuildsCatalogItems, ditheredSliderCatalogItem, {
   component: leafLight,
   addedAt: "2026-12-12",
   keywords: ["canopy", "leaves", "sunlight", "wind", "weather", "WebGL", "React"],
