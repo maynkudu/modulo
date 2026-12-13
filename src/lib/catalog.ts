@@ -1,6 +1,7 @@
 import { morphingReplyBar, pullToSearch, particleReveal, rippleTransition, pullThemeChanger } from "./reference-components";
 export { morphingReplyBar, pullToSearch, particleReveal, rippleTransition, pullThemeChanger } from "./reference-components";
 import type { RegistryItem } from "shadcn/schema";
+import type { PageGroup } from "./page-groups";
 import { refractiveCarouselCatalogItem, inkBleedCatalogItem, summitPortfolioCatalogItem } from "./reference-modules-catalog";
 import { interactionCatalogItems } from "./interaction-catalog";
 import { ditheredSliderCatalogItem } from "./dithered-slider-catalog";
@@ -807,43 +808,50 @@ export const catalogItems = [{
   media: componentMedia({ name: multiStepDownload.name, alt: "A raised circular download button with a clockwise black progress ring on a pale background.", height: 800, duration: 5 }),
 }] satisfies CatalogItem[];
 
-export const pageCatalogItems = [summitPortfolioCatalogItem, {
+export const pageCatalogItems = [
+  { ...summitPortfolioCatalogItem, group: "Portfolios" }, {
   component: pond,
+  group: "Portfolios",
   addedAt: "2026-12-10",
   keywords: ["page", "portfolio", "pond", "fish", "water", "ripples", "WebGL2", "refraction", "maynkudu"],
   seoDescription: "Explore maynkudu's portfolio beneath an interactive WebGL2 pond. Stir the water, feed the fish, and browse real projects. Includes keyboard controls and reduced motion.",
   media: componentMedia({ name: pond.name, alt: "Fish swimming through rippling water over maynkudu's portfolio.", outputHeight: 548, duration: 4 }),
 }, {
   component: game2048,
+  group: "Games",
   addedAt: "2026-11-09",
   keywords: ["2048", "game", "puzzle", "tiles", "merge", "score", "keyboard", "swipe", "audio"],
   seoDescription: "Play a minimal 2048 game with grayscale tiles, animated merges, score meters, undo, local saves, and procedural sounds. Install the complete React page with an active Modulo key.",
   media: componentMedia({ name: game2048.name, alt: "Grayscale 2048 tiles beneath score and best meters on an almost-white background.", height: 800 }),
 }, {
   component: harmonium,
+  group: "Music",
   addedAt: "2026-12-07",
   keywords: ["harmonium", "instrument", "music", "MIDI", "keyboard", "sargam", "notes", "practice", "lesson", "rhythm", "timing", "metronome", "Arz Kiya Hai", "Anuv Jain", "audio"],
   seoDescription: "Play a browser harmonium by keyboard or touch, open local MIDI files, or practice a timed phrase from Arz Kiya Hai with a count-in, metronome and red wrong-note feedback.",
   media: componentMedia({ name: harmonium.name, alt: "A minimal harmonium keyboard with note labels and amber falling notes.", outputHeight: 480, duration: 5 }),
 }, {
   component: spriteRacer,
+  group: "Games",
   addedAt: "2026-11-21",
   keywords: ["page", "game", "racing", "drift", "delivery", "sprite", "stack", "layered", "canvas", "audio"],
   seoDescription: "Play Switchback, a layered pixel driving game with six original vehicles, five circuits, a drift yard, engine audio and an exploded-world inspector. Install the complete React page with an active Modulo key.",
   media: componentMedia({ name: spriteRacer.name, alt: "A pixel car driving on a raised road through a layered forest world.", height: 800, duration: 6 }),
 }, {
   component: provingGround,
+  group: "Games",
   addedAt: "2026-11-29",
   keywords: ["game", "open world", "free roam", "3D", "driving", "BMW", "Porsche", "drift", "city", "damage", "GPS", "circuit"],
   seoDescription: "Drive the BMW M5 or Porsche GT3 RS through a coastal city with distinct districts, persistent drifting, vehicle damage, GPS navigation and the original Breakwater circuit.",
   media: componentMedia({name:provingGround.name, height:720, duration:4, alt:"The matte black BMW M5 accelerating toward Breakwater’s red arch bridge."}),
 }, {
   component: cubeArchive,
+  group: "Portfolios",
   addedAt: "2026-11-28",
   keywords: ["page", "portfolio", "gallery", "cube", "project", "case study", "photography", "video", "archive"],
   seoDescription: "An image-led portfolio page with a cube-turn project selector, full-width case views, project details and a return to the selected work.",
   media: componentMedia({ name: cubeArchive.name, alt: "Portfolio images turning through a cube selector before opening as a wide project case.", height: 960, duration: 6 }),
-}] satisfies CatalogItem[];
+}] satisfies (CatalogItem & { group: PageGroup })[];
 
 /** Image-array portrait morphing with a diagonal tile clock. */
 export const portraitWave = {

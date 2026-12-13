@@ -86,3 +86,12 @@
   .rowHead, .nameStart, .nameEnd, .artSlot, .category, .searchShortcut { transition: none; }
   .artSlot, .row[data-selected] .artSlot, .row:not([data-selected]):hover .nameStart, .row:not([data-selected]):hover .nameEnd { transform: none; }
 }
+
+.filters { display: flex; flex-wrap: wrap; gap: 0 clamp(14px, 2.1cqw, 34px); align-items: center; margin-top: -14px; }
+.filters button { min-height: 44px; color: var(--quiet); font: inherit; letter-spacing: -.015em; font-size: 15px; font-weight: 550; cursor: pointer; background: transparent; padding: 0; border: 0; }
+.filters button[aria-pressed=true], .filters button:hover { color: var(--butter); }
+.filters button[aria-pressed=true] { font-weight: 750; }
+.filters button:focus-visible { outline: 3px solid var(--focus, var(--melon)); outline-offset: 3px; }
+.sectionName { color: var(--quiet); font-size: clamp(18px, 2cqw, 24px); font-weight: 550; line-height: 1.2; margin: 62px 0 10px; letter-spacing: -.035em; }
+.sectionName:first-child { margin-top: 18px; }
+@media(max-width:700px) { .filters { gap: 0 15px; } .filters button { font-size: 13px; } .sectionName { margin: 36px 0 3px; } }

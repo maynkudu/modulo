@@ -17,6 +17,7 @@ export function CatalogIndex({ collection = "everything" }: { collection?: Catal
       keywords: item.keywords,
       addedAt: item.addedAt,
       category,
+      group: "group" in item ? item.group : undefined,
       href,
       thumbnail: { src: item.media.thumbnail.src, width: item.media.thumbnail.width, height: item.media.thumbnail.height },
       video: { src: item.media.video.src, width: item.media.video.width, height: item.media.video.height },
