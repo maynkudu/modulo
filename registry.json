@@ -3480,6 +3480,44 @@
         }
       },
       "type": "registry:block"
+    },
+    {
+      "name": "solas-tf",
+      "title": "Solas TF",
+      "description": "A variable Gothic typeface with uneven stems, a slashed o and a raised, zero-width star.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/solas-tf/web/SolasSpecimen.tsx",
+          "type": "registry:component",
+          "target": "components/solas-tf/SolasSpecimen.tsx"
+        },
+        {
+          "path": "src/registry/solas-tf/web/solas-tf.css",
+          "type": "registry:file",
+          "target": "components/solas-tf/solas-tf.css"
+        }
+      ],
+      "meta": {
+        "media": {
+          "thumbnail": {
+            "alt": "Solas TF lettering with a diagonal through the o and a raised star.",
+            "width": 720,
+            "height": 450,
+            "type": "image/jpeg",
+            "url": "https://modulo-maynkudu.vercel.app/media/solas-tf.jpg"
+          },
+          "video": {
+            "width": 720,
+            "height": 450,
+            "type": "video/mp4",
+            "duration": 4,
+            "url": "https://modulo-maynkudu.vercel.app/media/solas-tf.mp4"
+          }
+        }
+      },
+      "type": "registry:component"
     }
   ]
 }

@@ -8,6 +8,8 @@ import { sceneryFooter } from "./scenery-footer-catalog";
 export { sceneryFooter } from "./scenery-footer-catalog";
 import { cubeArchive, spriteRacer, provingGround, pond } from "./page-catalog";
 import { motionCatalogItems } from "./motion-catalog";
+import { fontCatalogItems } from "./font-catalog";
+export { fontCatalogItems, solasTF } from "./font-catalog";
 import { isometricBuildsCatalogItems } from "./isometric-builds-catalog";
 export { cubeArchive, spriteRacer, provingGround, pond } from "./page-catalog";
 export { circe, motionCatalogItems } from "./motion-catalog";
@@ -967,7 +969,7 @@ export const shaderCatalogItems = [{
 
 export const brickNoise = shaderCatalogItems[0].component;
 export const previewCatalogItems = [...catalogItems, ...shaderCatalogItems, ...renderCatalogItems, ...motionCatalogItems];
-export const allCatalogItems = [...previewCatalogItems, ...pageCatalogItems];
+export const allCatalogItems = [...previewCatalogItems, ...pageCatalogItems, ...fontCatalogItems];
 
 /** Derives a public URL slug from the display name, keeping source identifiers stable. */
 export function getCatalogSlug(name: string) {
@@ -985,6 +987,7 @@ export function getCatalogPath(name: string) {
   const category = pageCatalogItems.some(item => item.component.name === name) ? "/pages"
     : shaderCatalogItems.some(item => item.component.name === name) ? "/shaders"
     : renderCatalogItems.some(item => item.component.name === name) ? "/renders"
-    : motionCatalogItems.some(item => item.component.name === name) ? "/motion" : "/components";
+    : motionCatalogItems.some(item => item.component.name === name) ? "/motion"
+    : fontCatalogItems.some(item => item.component.name === name) ? "/fonts" : "/components";
   return `${category}/${getCatalogSlug(name)}`;
 }

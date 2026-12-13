@@ -1,0 +1,10 @@
+.surface { min-width: 0; min-height: 440px; padding: clamp(24px, 5vw, 64px); display: flex; flex-direction: column; justify-content: center; gap: 40px; color: #ede8dc; background: #171713; border-radius: 12px; }
+.lettering { width: 100%; height: 230px; }
+.alphabet { font-family: "Solas TF"; font-size: clamp(18px, 2.6vw, 32px); font-weight: 400; font-synthesis: none; letter-spacing: 0; line-height: 1.8; text-align: center; overflow-wrap: anywhere; font-feature-settings: "calt" 1; }
+.alphabet p { margin: 0; }
+.field { display: flex; flex-direction: column; gap: 12px; font-size: 14px; }
+.field input { width: 100%; padding: 12px; border: 0; border-radius: 6px; color: inherit; background: var(--muted-surface, #efefec); font: inherit; }
+.insert { width: fit-content; border: 0; padding: 8px 0; color: inherit; background: transparent; font: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.help { margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted-foreground, #666); }
+.field input:focus-visible, .insert:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+@media (max-width: 600px) { .surface { min-height: 340px; gap: 28px; } .lettering { height: 180px; } }

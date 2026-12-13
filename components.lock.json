@@ -1920,6 +1920,21 @@
           "sha256": "e5640b4d00ca090a34d67bb09cce8fc41246d417ddceee0b64bb051fea7a6174"
         }
       ]
+    },
+    {
+      "name": "solas-tf",
+      "repository": "maynkudu/solas-tf",
+      "revision": "293c702ec9097bfb58ebf90a5c4318ecdad6e523",
+      "files": [
+        {
+          "path": "web/SolasSpecimen.tsx",
+          "sha256": "5307eca8377bb19bb2cd1a4620b2044c0c4d6d00424e7659b56846ead71448ab"
+        },
+        {
+          "path": "web/solas-tf.css",
+          "sha256": "1290a24b0337d323ed6ed7d80f467f29f979608c1d8884cb6af7a0fabe7f1eef"
+        }
+      ]
     }
   ]
 }

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { RegistryItem } from "shadcn/schema";
-import { allCatalogItems, catalogItems, pageCatalogItems, shaderCatalogItems, renderCatalogItems, motionCatalogItems, getCatalogPath, type CatalogItem, type ComponentMedia } from "./catalog";
+import { allCatalogItems, catalogItems, pageCatalogItems, shaderCatalogItems, renderCatalogItems, motionCatalogItems, fontCatalogItems, getCatalogPath, type CatalogItem, type ComponentMedia } from "./catalog";
 import { absoluteUrl, siteUrl } from "./site";
 
 export const sitePages = {
@@ -50,6 +50,10 @@ export const sitePages = {
     path: "/shaders",
     title: "Shaders",
     description: "Shaders and image effects by maynkudu. Explore each piece and adjust its controls.",
+  },
+  fonts: {
+    path: "/fonts", title: "Fonts",
+    description: "Typefaces by maynkudu. Try live specimens and explore their letterforms and variable axes.",
   },
   studio: {
     path: "/studio",
@@ -183,9 +187,9 @@ function componentSource(entry: CatalogItem) {
   };
 }
 
-export function getCollectionStructuredData(page: "home" | "components" | "pages" | "shaders" | "renders" | "motion") {
+export function getCollectionStructuredData(page: "home" | "components" | "pages" | "shaders" | "renders" | "motion" | "fonts") {
   const { title, description, path } = sitePages[page];
-  const entries = page === "home" ? allCatalogItems : page === "pages" ? pageCatalogItems : page === "shaders" ? shaderCatalogItems : page === "renders" ? renderCatalogItems : page === "motion" ? motionCatalogItems : catalogItems;
+  const entries = page === "home" ? allCatalogItems : page === "pages" ? pageCatalogItems : page === "shaders" ? shaderCatalogItems : page === "renders" ? renderCatalogItems : page === "motion" ? motionCatalogItems : page === "fonts" ? fontCatalogItems : catalogItems;
   return {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
@@ -215,6 +219,7 @@ export function getComponentStructuredData(component: RegistryItem) {
     renders: "Renders",
     shaders: "Shaders",
     motion: "Motion",
+    fonts: "Fonts",
   }[categoryPath] ?? "Components";
   return {
     "@context": "https://schema.org",

@@ -9,7 +9,7 @@ export type { CatalogCollection } from "./catalog-index-client";
 export function CatalogIndex({ collection = "everything" }: { collection?: CatalogCollection }) {
   const moduleEntries = allCatalogItems.map((item) => {
     const href = getCatalogPath(item.component.name);
-    const category = href.startsWith("/pages/") ? "pages" : href.startsWith("/shaders/") ? "shaders" : href.startsWith("/renders/") ? "renders" : href.startsWith("/motion/") ? "motion" : "components";
+    const category = href.startsWith("/pages/") ? "pages" : href.startsWith("/shaders/") ? "shaders" : href.startsWith("/renders/") ? "renders" : href.startsWith("/motion/") ? "motion" : href.startsWith("/fonts/") ? "fonts" : "components";
     return {
       name: item.component.name,
       title: item.component.title ?? item.component.name,

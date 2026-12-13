@@ -8,7 +8,7 @@ import { allCatalogItems as catalogItems } from "../src/lib/catalog";
 import { verifyComponentMedia } from "./verify-component-media";
 import { componentMediaPolicy, verifyMediaMetadata } from "./component-media-policy";
 import { createPondMediaDocument } from "./pond-media-preview";
-import { createIsometricBuildsMediaDocument } from "./isometric-builds-media";
+import { createSolasTFMediaDocument } from "./solas-tf-media";
 
 const { fps, maxVideoBytes, targetVideoBytes } = componentMediaPolicy;
 
@@ -36,6 +36,7 @@ for (let index = 0; index < args.length; index++) {
 if (dryRun && encodeOnly) throw new Error("--dry-run and --encode-only cannot be combined.");
 
 const specifications = [
+  { name: "solas-tf", flow: "solas-tf-rhythm", pause: 5000, seek: 0, thumbnailSeek: 0, movePointer: false },
   { name: "refractive-edge-carousel", flow: "refractive-carousel-next-return", pause: 5000, seek: 0, thumbnailSeek: 1.8, movePointer: false },
   { name: "ink-bleed", flow: "ink-bleed-spread-return", pause: 5000, seek: 0, thumbnailSeek: 2.4, movePointer: false },
   { name: "summit-portfolio", flow: "summit-portfolio-ascent", pause: 5500, seek: 0, thumbnailSeek: 5.2, movePointer: false },
@@ -119,6 +120,11 @@ const pondPreviewPath = resolve(workspace, "pond.html");
 const isometricPreviewPath = resolve(workspace, "isometric-builds.html");
 const configPath = resolve(workspace, "webreel.config.json");
 if (!encodeOnly) {
+  if (selectedComponent === "solas-tf") {
+    const clock = await readFile(resolve(root, "scripts/media-capture-clock.js"), "utf8");
+    const fontCss = await readFile(resolve(root, "src/registry/solas-tf/web/solas-tf.css"), "utf8");
+    await writeFile(previewPath, createSolasTFMediaDocument(clock, fontCss));
+  }
   if (referenceOnly) {
     execFileSync("bun", ["build", "scripts/reference-modules-media-entry.tsx", "--target=browser", "--format=esm", "--production", `--outdir=${bundle}`], { cwd: root, stdio: "inherit" });
     let javascript = await readFile(resolve(bundle, "reference-modules-media-entry.js"), "utf8");
@@ -137,6 +143,7 @@ if (!encodeOnly) {
   }
 
   if (captures.some(({ entry }) => entry.component.name === "isometric-builds")) {
+    const { createIsometricBuildsMediaDocument } = await import("./isometric-builds-media");
     const clock = await readFile(resolve(root, "scripts/media-capture-clock.js"), "utf8");
     await writeFile(isometricPreviewPath, createIsometricBuildsMediaDocument(clock));
   }
@@ -159,7 +166,7 @@ if (!encodeOnly) {
     const safeScript = javascript.replaceAll("</script", "<\\/script");
     await writeFile(previewPath, `<!doctype html><html lang="en"><meta charset="utf-8"><title>Dithered slider capture</title><style>@font-face{font-family:Stack;src:url(data:font/woff2;base64,${font.toString("base64")});font-weight:200 700}html,body,#root{margin:0;width:100%;height:100%;overflow:hidden;--font-stack-notch:Stack;background:#f3e3c5}${css}</style><body><div id="root"></div><script>${clock}</script><script type="module">${safeScript}</script></body></html>`);
   }
-  if (!referenceOnly && selectedComponent !== "pond" && selectedComponent !== "leaf-light" && selectedComponent !== "dithered-slider" && selectedComponent !== "isometric-builds") {
+  if (!referenceOnly && selectedComponent !== "solas-tf" && selectedComponent !== "pond" && selectedComponent !== "leaf-light" && selectedComponent !== "dithered-slider" && selectedComponent !== "isometric-builds") {
   execFileSync("bun", ["build", "scripts/component-media-preview.tsx", "--target=browser", "--format=esm", "--production", `--outdir=${bundle}`], {
     cwd: root, stdio: "inherit",
   });
