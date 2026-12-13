@@ -3074,6 +3074,84 @@
       "type": "registry:page"
     },
     {
+      "name": "cloudcoil",
+      "title": "Cloudcoil",
+      "description": "Stretch a cloud dragon between floating islands and collect pearls on the way to the summit.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/cloudcoil/page.tsx",
+          "type": "registry:page",
+          "target": "app/cloudcoil/page.tsx"
+        },
+        {
+          "path": "src/registry/cloudcoil/Cloudcoil.tsx",
+          "type": "registry:component",
+          "target": "app/cloudcoil/Cloudcoil.tsx"
+        },
+        {
+          "path": "src/registry/cloudcoil/art.js",
+          "type": "registry:file",
+          "target": "app/cloudcoil/art.js"
+        },
+        {
+          "path": "src/registry/cloudcoil/dragon.js",
+          "type": "registry:file",
+          "target": "app/cloudcoil/dragon.js"
+        },
+        {
+          "path": "src/registry/cloudcoil/game.js",
+          "type": "registry:file",
+          "target": "app/cloudcoil/game.js"
+        },
+        {
+          "path": "src/registry/cloudcoil/game.d.ts",
+          "type": "registry:file",
+          "target": "app/cloudcoil/game.d.ts"
+        },
+        {
+          "path": "src/registry/cloudcoil/pixels.js",
+          "type": "registry:file",
+          "target": "app/cloudcoil/pixels.js"
+        },
+        {
+          "path": "src/registry/cloudcoil/props.js",
+          "type": "registry:file",
+          "target": "app/cloudcoil/props.js"
+        },
+        {
+          "path": "src/registry/cloudcoil/valley.js",
+          "type": "registry:file",
+          "target": "app/cloudcoil/valley.js"
+        },
+        {
+          "path": "src/registry/cloudcoil/cloudcoil.css",
+          "type": "registry:file",
+          "target": "app/cloudcoil/cloudcoil.css"
+        }
+      ],
+      "meta": {
+        "media": {
+          "thumbnail": {
+            "alt": "A cloud dragon stretches toward a glowing lantern above a misty valley.",
+            "width": 720,
+            "height": 480,
+            "type": "image/jpeg",
+            "url": "https://modulo-maynkudu.vercel.app/media/cloudcoil.jpg"
+          },
+          "video": {
+            "width": 720,
+            "height": 480,
+            "type": "video/mp4",
+            "duration": 6,
+            "url": "https://modulo-maynkudu.vercel.app/media/cloudcoil.mp4"
+          }
+        }
+      },
+      "type": "registry:page"
+    },
+    {
       "name": "pond",
       "title": "Pond",
       "description": "A personal portfolio beneath a pond, with swimming fish, project previews, experience and a butterfly that flies and returns.",

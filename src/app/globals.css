@@ -88,6 +88,9 @@
 #site-shell > header,#site-shell > .site-content,#site-shell > footer{animation:modulo-build 620ms var(--ease-out) both}
 #site-shell > header{animation-delay:0ms}
 #site-shell > .site-content{animation-delay:90ms}
+/* Release the entrance transform and clip so the expanded game fills the viewport. */
+#site-shell > .site-content:has([data-preview-slug="cloudcoil"]),
+.modulo-page:has([data-preview-slug="cloudcoil"]){animation-fill-mode:backwards}
 #site-shell > footer{animation-delay:180ms}
 .collection-statement-inner > *{animation:modulo-build 700ms var(--ease-out) both}
 .collection-statement-inner > :nth-child(1){animation-delay:160ms}

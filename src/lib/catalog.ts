@@ -8,12 +8,12 @@ import { ditheredSliderCatalogItem } from "./dithered-slider-catalog";
 export { ditheredSlider } from "./dithered-slider-catalog";
 import { sceneryFooter } from "./scenery-footer-catalog";
 export { sceneryFooter } from "./scenery-footer-catalog";
-import { cubeArchive, spriteRacer, provingGround, pond } from "./page-catalog";
+import { cubeArchive, spriteRacer, provingGround, pond, cloudcoil } from "./page-catalog";
 import { motionCatalogItems } from "./motion-catalog";
 import { fontCatalogItems } from "./font-catalog";
 export { fontCatalogItems, solasTF } from "./font-catalog";
 import { isometricBuildsCatalogItems } from "./isometric-builds-catalog";
-export { cubeArchive, spriteRacer, provingGround, pond } from "./page-catalog";
+export { cubeArchive, spriteRacer, provingGround, pond, cloudcoil } from "./page-catalog";
 export { circe, motionCatalogItems } from "./motion-catalog";
 
 export const interactiveArt = {
@@ -810,6 +810,14 @@ export const catalogItems = [{
 
 export const pageCatalogItems = [
   { ...summitPortfolioCatalogItem, group: "Portfolios" }, {
+  component: cloudcoil,
+  group: "Games",
+  addedAt: "2026-12-13",
+  keywords: ["page", "game", "dragon", "climbing", "pixel art", "canvas", "lanterns", "keyboard", "touch"],
+  seoDescription: "Play Cloudcoil, a climbing game where a cloud dragon reaches between lantern-lit ledges. Drag either end, switch to keyboard controls, and climb the valley.",
+  attribution: { name: "Jung Que", url: "https://x.com/Jung_Que", source: "https://x.com/Jung_Que/status/2131811889135112443" },
+  media: componentMedia({ name: cloudcoil.name, outputHeight: 480, duration: 6, alt: "A cloud dragon stretches toward a glowing lantern above a misty valley." }),
+}, {
   component: pond,
   group: "Portfolios",
   addedAt: "2026-12-10",

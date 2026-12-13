@@ -2035,6 +2035,53 @@
           "sha256": "33d1f48d3da950ccd57774d34a392be122362f5c0c969f6a4c653d6296057647"
         }
       ]
+    },
+    {
+      "name": "cloudcoil",
+      "repository": "maynkudu/modulo-cloudcoil",
+      "revision": "989a0492905c194e9a334c64350c98c6cbd4675e",
+      "files": [
+        {
+          "path": "page.tsx",
+          "sha256": "af50ba4f1ee2a0e7ebf933527b353399618611f31b1f143a22cd8a35ce34768d"
+        },
+        {
+          "path": "Cloudcoil.tsx",
+          "sha256": "6f9a2d1ddb297f54bb11b38c3f9ab43e5f4afe3fb8e60a520dbf2ca0c406b07d"
+        },
+        {
+          "path": "art.js",
+          "sha256": "4dbe6b3854577e96e766445da2d63a560cf7383555f5aa8705d79128badb5650"
+        },
+        {
+          "path": "dragon.js",
+          "sha256": "2c38bea05c1fe91d5f10c7fe4721209bd08df1630af27ac4e4ffc1f3092a881a"
+        },
+        {
+          "path": "game.js",
+          "sha256": "a42dc90d4fdc268de03dabf250977497a66c5c3637fa555855e350b37f49a341"
+        },
+        {
+          "path": "game.d.ts",
+          "sha256": "1d2e4f60aff46006594f7d5d2654139f4371f25a8384da6514ae79ce4b3bfa27"
+        },
+        {
+          "path": "pixels.js",
+          "sha256": "8bfde65ebdc0e06618395839f050c7b4892867a692a6b12516d61eef2dfc929a"
+        },
+        {
+          "path": "props.js",
+          "sha256": "e73fb7ec508e9f49290ed6e0930243e57f32e5914676929f68a84f0c8643f277"
+        },
+        {
+          "path": "valley.js",
+          "sha256": "88af92d91e8eddbb60f9659f63f49907746cda0bd8b9ef34d1ce8bac63022f68"
+        },
+        {
+          "path": "cloudcoil.css",
+          "sha256": "ae4fc9bce3d72abaa3d00a8c42292125a4f268515fff36455a23646c50846b2a"
+        }
+      ]
     }
   ]
 }

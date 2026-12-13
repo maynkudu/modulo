@@ -55,6 +55,7 @@ const specifications = [
   { name: "pull-theme-changer", flow: "pull-theme-changer-interaction", pause: 5500, seek: 0, thumbnailSeek: 1.2, movePointer: false },
 
   { name: "gemini-image-preloader", flow: "gemini-rgb-loading-loop", pause: 5500, seek: 0, thumbnailSeek: 1.25, movePointer: false },
+  { name: "cloudcoil", flow: "cloudcoil-three-lanterns", pause: 6250, seek: 0, thumbnailSeek: .85, movePointer: false },
   { name: "pond", flow: "pond-fish-wakes", pause: 6500, seek: 1, thumbnailSeek: 1.8, movePointer: false },
   { name: "circe", flow: "circe-eye-moon-wine", pause: 5400, seek: 0, thumbnailSeek: 1.75, movePointer: false },
   { name: "cd-collection", flow: "cd-collection-layouts-and-lid", pause: 6000, seek: 0, thumbnailSeek: 4.9, movePointer: false },
@@ -108,6 +109,7 @@ const captures = selectedItems.map((entry) => {
 });
 const ambient = new Set(["circe", "proving-ground", "bmw-m5-competition", "porsche-gt3rs", "dot-orb", "image-mosaic", "thermal-image", "halftone", "portrait-wave", "eyespice", "brick-noise", "sprite-racer", "logo-refraction", "textured-glass", "diwali-26", "root-infection", "nilkamal", "interactive-art"]);
 ambient.add("pond");
+ambient.add("cloudcoil");
 ambient.add("forma-visualizer");
 ambient.add("particle-feature-cards");
 ambient.add("gemini-image-preloader");
@@ -121,10 +123,18 @@ const ffmpeg = process.env.FFMPEG_PATH ?? "ffmpeg";
 const ffprobe = process.env.FFPROBE_PATH ?? "ffprobe";
 await mkdir(workspace, { recursive: true });
 const previewPath = resolve(workspace, "capture.html");
+const cloudcoilPreviewPath = resolve(workspace, "cloudcoil.html");
 const pondPreviewPath = resolve(workspace, "pond.html");
 const isometricPreviewPath = resolve(workspace, "isometric-builds.html");
 const configPath = resolve(workspace, "webreel.config.json");
 if (!encodeOnly) {
+  if (captures.some(({ entry }) => entry.component.name === "cloudcoil")) {
+    execFileSync("bun", ["build", "scripts/cloudcoil-media-entry.tsx", "--target=browser", "--format=esm", "--production", `--outdir=${bundle}`], { cwd: root, stdio: "inherit" });
+    const javascript = await readFile(resolve(bundle, "cloudcoil-media-entry.js"), "utf8");
+    const css = await readFile(resolve(bundle, "cloudcoil-media-entry.css"), "utf8");
+    const clock = await readFile(resolve(root, "scripts/media-capture-clock.js"), "utf8");
+    await writeFile(cloudcoilPreviewPath, `<!doctype html><html lang="en"><meta charset="utf-8"><title>Cloudcoil capture</title><style>html,body,#root,.cloudcoil-media{margin:0;width:100%;height:100%;overflow:hidden}${css}.cloudcoil-media .cloudcoil[data-embed] .cloudcoil-inner{width:100%;padding:0}.cloudcoil-media .under{display:none}</style><body><div id="root"></div><script>${clock}</script><script type="module">${javascript.replaceAll("</script", "<\\/script")}</script></body></html>`);
+  }
   if (selectedComponent === "solas-tf") {
     const clock = await readFile(resolve(root, "scripts/media-capture-clock.js"), "utf8");
     const fontCss = await readFile(resolve(root, "src/registry/solas-tf/web/solas-tf.css"), "utf8");
@@ -171,7 +181,7 @@ if (!encodeOnly) {
     const safeScript = javascript.replaceAll("</script", "<\\/script");
     await writeFile(previewPath, `<!doctype html><html lang="en"><meta charset="utf-8"><title>Dithered slider capture</title><style>@font-face{font-family:Stack;src:url(data:font/woff2;base64,${font.toString("base64")});font-weight:200 700}html,body,#root{margin:0;width:100%;height:100%;overflow:hidden;--font-stack-notch:Stack;background:#f3e3c5}${css}</style><body><div id="root"></div><script>${clock}</script><script type="module">${safeScript}</script></body></html>`);
   }
-  if (!referenceOnly && selectedComponent !== "solas-tf" && selectedComponent !== "pond" && selectedComponent !== "leaf-light" && selectedComponent !== "dithered-slider" && selectedComponent !== "isometric-builds") {
+  if (!referenceOnly && selectedComponent !== "cloudcoil" && selectedComponent !== "solas-tf" && selectedComponent !== "pond" && selectedComponent !== "leaf-light" && selectedComponent !== "dithered-slider" && selectedComponent !== "isometric-builds") {
   execFileSync("bun", ["build", "scripts/component-media-preview.tsx", "--target=browser", "--format=esm", "--production", `--outdir=${bundle}`], {
     cwd: root, stdio: "inherit",
   });
@@ -323,7 +333,7 @@ if (!encodeOnly) {
     defaultDelay: 0,
     theme: { cursor: { size: 1 } },
     videos: Object.fromEntries(captures.map(({ entry, specification }) => [specification.flow, {
-      url: `${pathToFileURL(entry.component.name === "pond" ? pondPreviewPath : entry.component.name === "isometric-builds" ? isometricPreviewPath : previewPath).href}?component=${entry.component.name}`,
+      url: `${pathToFileURL(entry.component.name === "cloudcoil" ? cloudcoilPreviewPath : entry.component.name === "pond" ? pondPreviewPath : entry.component.name === "isometric-builds" ? isometricPreviewPath : previewPath).href}?component=${entry.component.name}`,
       output: `${entry.component.name}.mp4`,
       viewport: { width: entry.media.video.width, height: entry.media.video.height },
       fps,

@@ -80,3 +80,19 @@ export const provingGround = {
     {path:"src/registry/proving-ground/page.tsx",target:"app/proving-ground/page.tsx",type:"registry:page"},
   ],
 } satisfies RegistryItem;
+
+export const cloudcoil = {
+  name: "cloudcoil" as const,
+  type: "registry:page",
+  title: "Cloudcoil",
+  description: "Stretch a cloud dragon between floating islands and collect pearls on the way to the summit.",
+  dependencies: [],
+  registryDependencies: [],
+  files: [
+    { path: "src/registry/cloudcoil/page.tsx", target: "app/cloudcoil/page.tsx", type: "registry:page" },
+    { path: "src/registry/cloudcoil/Cloudcoil.tsx", target: "app/cloudcoil/Cloudcoil.tsx", type: "registry:component" },
+    ...["art.js", "dragon.js", "game.js", "game.d.ts", "pixels.js", "props.js", "valley.js", "cloudcoil.css"].map(file => ({
+      path: "src/registry/cloudcoil/" + file, target: "app/cloudcoil/" + file, type: "registry:file" as const,
+    })),
+  ],
+} satisfies RegistryItem;

@@ -69,6 +69,7 @@ next-env.d.ts
 /src/registry/liquid-text-reveal/
 /src/registry/multi-step-download/
 /src/registry/sprite-racer/
+/src/registry/cloudcoil/
 /src/registry/brick-noise/
 /src/registry/portrait-wave/
 /src/registry/eyespice/
