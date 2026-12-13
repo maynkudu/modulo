@@ -134,7 +134,7 @@
     {
       "name": "dithered-slider",
       "repository": "maynkudu/modulo-dithered-slider",
-      "revision": "8a8eb7ab3c8d8c7b8b400bf009e3ec013b49535f",
+      "revision": "e31956149aaa9fb222e28c66ece711f5f5930959",
       "files": [
         {
           "path": "CREDITS.md",
@@ -162,7 +162,7 @@
         },
         {
           "path": "dithered-slider-engine.js",
-          "sha256": "a3c67786bc9e32aebb6e7b4e5e417119f61d1352a349f11ca5524f92f16ba2fd"
+          "sha256": "3ca5e51de34b056ed62c09f891c9dc42e4361be0eb46a8c85f37de443111a9a6"
         },
         {
           "path": "dithered-slider.css",
