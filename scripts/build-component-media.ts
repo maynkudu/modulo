@@ -36,7 +36,7 @@ for (let index = 0; index < args.length; index++) {
 if (dryRun && encodeOnly) throw new Error("--dry-run and --encode-only cannot be combined.");
 
 const specifications = [
-  { name: "solas-tf", flow: "solas-tf-rhythm", pause: 5000, seek: 0, thumbnailSeek: 0, movePointer: false },
+  { name: "solas-tf", flow: "solas-tf-rhythm", pause: 5000, seek: 0, thumbnailSeek: 1.15, movePointer: false },
   { name: "refractive-edge-carousel", flow: "refractive-carousel-next-return", pause: 5000, seek: 0, thumbnailSeek: 1.8, movePointer: false },
   { name: "ink-bleed", flow: "ink-bleed-spread-return", pause: 5000, seek: 0, thumbnailSeek: 2.4, movePointer: false },
   { name: "summit-portfolio", flow: "summit-portfolio-ascent", pause: 5500, seek: 0, thumbnailSeek: 5.2, movePointer: false },

@@ -3484,7 +3484,7 @@
     {
       "name": "solas-tf",
       "title": "Solas TF",
-      "description": "A variable Gothic typeface with uneven stems, a slashed o and a raised, zero-width star.",
+      "description": "A variable Gothic typeface with an eight-ray sun on i, a tilted crescent on j, a diagonal o and a raised zero-width star.",
       "dependencies": [],
       "registryDependencies": [],
       "files": [
@@ -3502,7 +3502,7 @@
       "meta": {
         "media": {
           "thumbnail": {
-            "alt": "Solas TF lettering with a diagonal through the o and a raised star.",
+            "alt": "Solas TF lettering with an eight-ray sun, tilted crescent moon, diagonal o and raised star.",
             "width": 720,
             "height": 450,
             "type": "image/jpeg",
@@ -3512,7 +3512,7 @@
             "width": 720,
             "height": 450,
             "type": "video/mp4",
-            "duration": 4,
+            "duration": 4.6,
             "url": "https://modulo-maynkudu.vercel.app/media/solas-tf.mp4"
           }
         }

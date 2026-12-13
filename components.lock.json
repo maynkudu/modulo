@@ -1924,15 +1924,15 @@
     {
       "name": "solas-tf",
       "repository": "maynkudu/solas-tf",
-      "revision": "293c702ec9097bfb58ebf90a5c4318ecdad6e523",
+      "revision": "9b7cd876ff92f2e8ef139a7cef552d55b33fb69f",
       "files": [
         {
           "path": "web/SolasSpecimen.tsx",
-          "sha256": "5307eca8377bb19bb2cd1a4620b2044c0c4d6d00424e7659b56846ead71448ab"
+          "sha256": "fa00f03291b5dd9323753feb05cc45d342004ed8592f7b5cbf1b1e3e8ac33a34"
         },
         {
           "path": "web/solas-tf.css",
-          "sha256": "1290a24b0337d323ed6ed7d80f467f29f979608c1d8884cb6af7a0fabe7f1eef"
+          "sha256": "8c894b91af4a6f20d79fa685b9c4bc2d9681c1e0f1a702f5aacf6affa6dfa80e"
         }
       ]
     }
