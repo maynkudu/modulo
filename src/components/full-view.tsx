@@ -52,7 +52,9 @@ const IsometricBuildsDemo = dynamic(() => import("./isometric-builds-demo").then
 const FloatingActionDockDemo = dynamic(() => import("./floating-action-dock-demo").then(module => module.FloatingActionDockDemo));
 const MotionControlsDemo = dynamic(() => import("./motion-controls-demo").then(module => module.MotionControlsDemo));
 const FormaVisualizerDemo = dynamic(() => import("./forma-visualizer-demo").then(module => module.FormaVisualizerDemo));
+const DitheredGlowTransitionDemo = dynamic(() => import("./dithered-glow-transition-demo").then(module => module.DitheredGlowTransitionDemo));
 const views = {
+  "dithered-glow-transition": () => <DitheredGlowTransitionDemo full />,
   "floating-action-dock": () => <FloatingActionDockDemo full />,
   "motion-controls": () => <MotionControlsDemo full />,
   "forma-visualizer": () => <FormaVisualizerDemo full />,

@@ -1,0 +1,16 @@
+.preview, .full {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  container-type: inline-size;
+  background: #0c0c0c;
+  padding-block: 16px;
+}
+
+.preview { min-height: clamp(380px, 56vw, 720px); }
+.full { height: 100dvh; overflow: auto; }
+.preview .cards, .full .cards { width: min(calc(100% - 32px), 1063px); }
+
+@container (min-width: 1120px) {
+  .preview .cards, .full .cards { width: min(83.35%, 1063px); }
+}

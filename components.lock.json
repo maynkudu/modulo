@@ -2012,6 +2012,29 @@
           "sha256": "c21e986e6675958b917ba5c09b4b0fd8639ac7cdf45e904250ff5a6a15177d61"
         }
       ]
+    },
+    {
+      "name": "dithered-glow-transition",
+      "repository": "maynkudu/modulo-dithered-glow-transition",
+      "revision": "f355dfaafa4d51c8f9c74039673dbcf607523c69",
+      "files": [
+        {
+          "path": "DitheredGlowTransition.tsx",
+          "sha256": "34937d084dc698e8d3f0b61cbcaca095e653841be63f1de97aaf4fc63255020b"
+        },
+        {
+          "path": "artwork.ts",
+          "sha256": "fd5bc84bd88c9719ff371212dbd02bdb4074536ca7bd90d0f9144c6ef2c0522e"
+        },
+        {
+          "path": "dithered-glow-transition.css",
+          "sha256": "7bdaaf768fedc9861dd30ff0229b8ddcd7a51cb3bf72e33ae2fd4410d6b9bef8"
+        },
+        {
+          "path": "transition.ts",
+          "sha256": "33d1f48d3da950ccd57774d34a392be122362f5c0c969f6a4c653d6296057647"
+        }
+      ]
     }
   ]
 }

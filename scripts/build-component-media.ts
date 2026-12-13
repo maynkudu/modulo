@@ -36,6 +36,7 @@ for (let index = 0; index < args.length; index++) {
 if (dryRun && encodeOnly) throw new Error("--dry-run and --encode-only cannot be combined.");
 
 const specifications = [
+  { name: "dithered-glow-transition", flow: "dithered-glow-reveal-return", pause: 5800, seek: 0, thumbnailSeek: .94, movePointer: false },
   { name: "floating-action-dock", flow: "dock-discover-create-return", pause: 6000, seek: 1, thumbnailSeek: 0, movePointer: false },
   { name: "motion-controls", flow: "controls-drop-roll-return", pause: 5000, seek: 0, thumbnailSeek: 0, movePointer: false },
   { name: "forma-visualizer", flow: "forma-pulse-drift-bloom", pause: 5250, seek: 0, thumbnailSeek: .4, movePointer: false },
@@ -287,6 +288,7 @@ if (!encodeOnly) {
   .thinking-state-media>.thinking-state{width:540px;max-width:100%}
   .image-mosaic-media{width:100%;height:100%;background:#0b0c0b}
   .image-mosaic-media .image-mosaic__image{border-radius:0}
+  .glow-transition-media{width:100%;height:100%;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:0 32px;background:#0c0c0c}
   .thermal-image-media{width:100%;height:100%;background:#070707}
   .thermal-image-media canvas,.thermal-image-media img{width:100%;height:100%;object-fit:contain}
   .cube-archive-media{width:100%;height:100%;background:#fff}

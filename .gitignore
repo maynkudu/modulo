@@ -123,3 +123,4 @@ next-env.d.ts
 /src/registry/floating-action-dock/
 /src/registry/motion-controls/
 /src/registry/forma-visualizer/
+/src/registry/dithered-glow-transition/

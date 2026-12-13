@@ -1,0 +1,38 @@
+{
+  "source": "https://x.com/trymarked/status/2132070570221040090",
+  "capturedAtUTC": "2026-12-13",
+  "method": "The X post metadata identified the direct video. UX Pilot Labs provided an interactive comparison.",
+  "files": [
+    {
+      "path": "raw/marked-tweet.mp4",
+      "sha256": "78a1528247e4cd38e290120155dfe62351a82b1a995aa0896618fdbe24cb3e3f",
+      "sizeBytes": 576672,
+      "contentType": "video/mp4"
+    },
+    {
+      "path": "raw/uxpilot.html",
+      "sha256": "286f4265fbef5d8b9370c03b11b38d8ad85442f7fe088c02a96f547fa1586336",
+      "sizeBytes": 1325536,
+      "contentType": "text/html"
+    },
+    {
+      "path": "raw/labs-runtime.js",
+      "sha256": "7356391dbe15eac7824f2798fe239928b28ba2bd42c656aec51aa6a9c9bad56e",
+      "sizeBytes": 359251,
+      "contentType": "text/javascript"
+    }
+  ],
+  "video": {
+    "codec_name": "h264",
+    "width": 1276,
+    "height": 720,
+    "r_frame_rate": "60/1",
+    "avg_frame_rate": "60/1",
+    "time_base": "1/768000",
+    "duration": "2.917000",
+    "nb_frames": "175",
+    "display_aspect_ratio": "960:541"
+  },
+  "reuse": "Third-party reference media, preserved for local analysis only. Not reproduced or redistributed in product.",
+  "lab": "https://uxpilot.ai/labs/pixel-art-ui/pixel-dither-waves"
+}

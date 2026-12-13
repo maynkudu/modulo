@@ -587,7 +587,29 @@ export const leafLight = {
   ],
 } satisfies RegistryItem;
 
-export const catalogItems = [...interactionCatalogItems, refractiveCarouselCatalogItem, ...isometricBuildsCatalogItems, ditheredSliderCatalogItem, {
+export const ditheredGlowTransition = {
+  name: "dithered-glow-transition" as const,
+  type: "registry:component",
+  title: "Dithered glow transition",
+  description: "A wave of colored dots spreads from a button to reveal the next state of a card.",
+  dependencies: [],
+  registryDependencies: [],
+  files: [
+    { path: "src/registry/dithered-glow-transition/DitheredGlowTransition.tsx", target: "components/dithered-glow-transition/DitheredGlowTransition.tsx", type: "registry:component" },
+    { path: "src/registry/dithered-glow-transition/artwork.ts", target: "components/dithered-glow-transition/artwork.ts", type: "registry:lib" },
+    { path: "src/registry/dithered-glow-transition/transition.ts", target: "components/dithered-glow-transition/transition.ts", type: "registry:lib" },
+    { path: "src/registry/dithered-glow-transition/dithered-glow-transition.css", target: "components/dithered-glow-transition/dithered-glow-transition.css", type: "registry:file" },
+  ],
+} satisfies RegistryItem;
+
+export const catalogItems = [{
+  component: ditheredGlowTransition,
+  addedAt: "2026-12-13",
+  keywords: ["dither", "glow", "transition", "card", "wave", "pixel", "button", "canvas", "React"],
+  seoDescription: "Try a dithered glow transition on a boarding pass, a deployment card and a call bar. Each React example supports keyboard controls and reduced motion.",
+  attribution: { name: "@_crisjav", url: "https://x.com/_crisjav", source: "https://x.com/trymarked/status/2132070570221040090" },
+  media: componentMedia({ name: ditheredGlowTransition.name, alt: "Colored dots sweep across a boarding pass, deployment card and call bar.", outputHeight: 406, duration: 5.8 }),
+}, ...interactionCatalogItems, refractiveCarouselCatalogItem, ...isometricBuildsCatalogItems, ditheredSliderCatalogItem, {
   component: leafLight,
   addedAt: "2026-12-12",
   keywords: ["canopy", "leaves", "sunlight", "wind", "weather", "WebGL", "React"],

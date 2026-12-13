@@ -4,6 +4,54 @@
   "homepage": "https://modulo-maynkudu.vercel.app",
   "items": [
     {
+      "name": "dithered-glow-transition",
+      "title": "Dithered glow transition",
+      "description": "A wave of colored dots spreads from a button to reveal the next state of a card.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/dithered-glow-transition/DitheredGlowTransition.tsx",
+          "type": "registry:component",
+          "target": "components/dithered-glow-transition/DitheredGlowTransition.tsx"
+        },
+        {
+          "path": "src/registry/dithered-glow-transition/artwork.ts",
+          "type": "registry:lib",
+          "target": "components/dithered-glow-transition/artwork.ts"
+        },
+        {
+          "path": "src/registry/dithered-glow-transition/transition.ts",
+          "type": "registry:lib",
+          "target": "components/dithered-glow-transition/transition.ts"
+        },
+        {
+          "path": "src/registry/dithered-glow-transition/dithered-glow-transition.css",
+          "type": "registry:file",
+          "target": "components/dithered-glow-transition/dithered-glow-transition.css"
+        }
+      ],
+      "meta": {
+        "media": {
+          "thumbnail": {
+            "alt": "Colored dots sweep across a boarding pass, deployment card and call bar.",
+            "width": 720,
+            "height": 406,
+            "type": "image/jpeg",
+            "url": "https://modulo-maynkudu.vercel.app/media/dithered-glow-transition.jpg"
+          },
+          "video": {
+            "width": 720,
+            "height": 406,
+            "type": "video/mp4",
+            "duration": 5.8,
+            "url": "https://modulo-maynkudu.vercel.app/media/dithered-glow-transition.mp4"
+          }
+        }
+      },
+      "type": "registry:component"
+    },
+    {
       "name": "floating-action-dock",
       "title": "Floating action dock",
       "description": "Four tabs share a floating bar that opens into a Create menu.",

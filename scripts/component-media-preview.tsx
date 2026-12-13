@@ -28,6 +28,7 @@ import { LiquidTextDemo } from "../src/components/liquid-text-demo";
 import { MultiStepDownload } from "../src/registry/multi-step-download/MultiStepDownload";
 import { InlineDownload } from "../src/registry/inline-download/InlineDownload";
 import { StateButton, type StateButtonState } from "../src/registry/state-buttons/StateButton";
+import { DitheredGlowTransition } from "../src/registry/dithered-glow-transition/DitheredGlowTransition";
 import { ParticleFeatureCards } from "../src/registry/particle-feature-cards/ParticleFeatureCards";
 import { ThinkingState, type ThinkingStateHandle } from "../src/registry/thinking-state/ThinkingState";
 import { DotOrb } from "../src/registry/dot-orb/DotOrb";
@@ -521,6 +522,27 @@ function LiquidGlassCapture() {
   </section>;
 }
 
+function DitheredGlowCapture() {
+  const root = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const buttons = root.current?.querySelectorAll("button");
+    if (!buttons || buttons.length !== 3) throw new Error("The glow capture requires all three cards.");
+    const presses = [.24, .54, .84, 3.02, 3.32, 3.62];
+    let next = 0;
+    function advance(event: Event) {
+      if (!(event instanceof CustomEvent) || typeof event.detail !== "number") return;
+      while (next < presses.length && event.detail >= presses[next]) {
+        buttons?.[next % 3].click();
+        next++;
+      }
+    }
+    window.addEventListener("modulo-media-time", advance);
+    void document.fonts.ready.then(() => markReady(true));
+    return () => window.removeEventListener("modulo-media-time", advance);
+  }, []);
+  return <section ref={root} className="glow-transition-media"><DitheredGlowTransition /></section>;
+}
+
 const trackCaptureCars = [{id:"bmw-m5-competition",title:"BMW M5 Competition",src:"__PROVING_GROUND_MODEL__",rig:"g90" as const}];
 function TrackCapture() {
   const container = useRef<HTMLDivElement>(null);
@@ -622,6 +644,7 @@ function MediaPreview() {
   if (name === "cube-archive") return <CubeArchiveCapture />;
   if (name === "dot-orb") return <DotOrbCapture />;
   if (name === "image-mosaic") return <ImageMosaicCapture />;
+  if (name === "dithered-glow-transition") return <DitheredGlowCapture />;
   if (name === "liquid-glass") return <LiquidGlassCapture />;
   if (name === "liquid-gold") return <LiquidGoldCapture />;
   if (name === "harmonium") return <HarmoniumCapture />;
