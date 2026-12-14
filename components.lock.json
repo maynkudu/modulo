@@ -2082,6 +2082,152 @@
           "sha256": "ae4fc9bce3d72abaa3d00a8c42292125a4f268515fff36455a23646c50846b2a"
         }
       ]
+    },
+    {
+      "name": "xernia",
+      "repository": "maynkudu/modulo-xernia",
+      "revision": "c4492235fd3925b97620f9ae1197be9360b88563",
+      "files": [
+        {
+          "path": "Bag.tsx",
+          "sha256": "f4497495cc02cfb8ab87df3e45ed14142e7d0c77156cb466afd4d339ff19288c"
+        },
+        {
+          "path": "Collection.tsx",
+          "sha256": "f79f3fe0728a4411bc4cf2f49f6972e632640bf7ed7433fb75ff0f88c4930db9"
+        },
+        {
+          "path": "Editorial.tsx",
+          "sha256": "582e396cf2f657a4610e135271f0d3e9dd3222d98a8a14987b2757fe84ddc401"
+        },
+        {
+          "path": "README.md",
+          "sha256": "91a809de9cc1b0a1859fec38c967daa65574064ccce595dc41c309025c454cd4"
+        },
+        {
+          "path": "Wedding.tsx",
+          "sha256": "38ae096eaa57caa924fe94eb9b4001835b7079c72d5ce85e5a76ad77e2519654"
+        },
+        {
+          "path": "Xernia.tsx",
+          "sha256": "9fd202567a89aff7c67a2ea68fc4477dc04c7d2f1af287df515db2598b4f457c"
+        },
+        {
+          "path": "art/photo/route.ts",
+          "sha256": "c4139e480d18ad56f203c5e9f6d5b2f1611cf67f6630b335aa179ec2ed461c96"
+        },
+        {
+          "path": "art/photos.json",
+          "sha256": "50877fd5d55c7d52938fefe5bcdd2812ca0847bf7e53cfe56427d24c6d92e795"
+        },
+        {
+          "path": "core.tsx",
+          "sha256": "d239db613b7806261cab9e9171fcc700327f1897d395d693b037e0fa6cfe8fde"
+        },
+        {
+          "path": "fonts.css",
+          "sha256": "41612754403b7b797ca8edb89249fb44209ab6af12ce39e90fe16ee220db053d"
+        },
+        {
+          "path": "garments.ts",
+          "sha256": "d158fcab9f8663663d6daa7dd1595c5cfa2074c57e08e097abe185b6f8f5ef51"
+        },
+        {
+          "path": "layout.css",
+          "sha256": "130f43f9593699bd8addcf6b6e1e43b20981b3c20bc7e8b0dec3d720b447fe19"
+        },
+        {
+          "path": "licenses/Geist.txt",
+          "sha256": "930853ee1daa68554d9e35c8a9175affb74f699fad9a5da6ee5ebe76379d9137"
+        },
+        {
+          "path": "licenses/InstrumentSerif.txt",
+          "sha256": "b6b2292aa580937fb63796878d65a027a27f8c3db2d97601d0c34d9031f4ca17"
+        },
+        {
+          "path": "order.css",
+          "sha256": "05ceecb2c68fd9a1494edce28c347e0907bb0154800a01566bf09126113ebf93"
+        },
+        {
+          "path": "page.tsx",
+          "sha256": "955e33e505acae9cf224b3483fc7df64c991f8e2ffb7b0147160d5e62cf30fb7"
+        },
+        {
+          "path": "responsive.css",
+          "sha256": "eb025ecf95435b13b1b4274e8bb97c20f797086ff047435330b5adaead431f2e"
+        },
+        {
+          "path": "shop.css",
+          "sha256": "8d11562a5f1b63ea951d2d45dea00d303d0a6104dc4f591de8f19102f6041363"
+        },
+        {
+          "path": "wedding.css",
+          "sha256": "370420cf7060863157383810b194e65370e1b96042a4572afa27daf48e6cac54"
+        }
+      ]
+    },
+    {
+      "name": "episode",
+      "repository": "maynkudu/modulo-episode",
+      "revision": "1c287d4e4e55a1f7e6e5455dc9b7f9eb6f847adb",
+      "files": [
+        {
+          "path": "Episode.tsx",
+          "sha256": "8f393ffc52a08d68eb6aadd7cc10512630e2de0a7ed4da6f8aff86aa1a35486e"
+        },
+        {
+          "path": "README.md",
+          "sha256": "85b6040945d3f7dc22d35917a21457abfccf52c30d7b09fb525dfb5a39a8ffe3"
+        },
+        {
+          "path": "art/photo/route.ts",
+          "sha256": "c4139e480d18ad56f203c5e9f6d5b2f1611cf67f6630b335aa179ec2ed461c96"
+        },
+        {
+          "path": "art/photos.json",
+          "sha256": "cc5de26e4d0244647af3d03beed6aa75c0798131c265669067fafc300882f389"
+        },
+        {
+          "path": "episode.css",
+          "sha256": "1eb50682136e230fb62b75312b4a8b9f3d16b44b3ba1f80944f43534589283cb"
+        },
+        {
+          "path": "fonts.css",
+          "sha256": "6d4b25a67bab125554e6b8558491861acb50298b2ede75bd961606837d90e0f4"
+        },
+        {
+          "path": "gallery.js",
+          "sha256": "d6cb567a2414695ffde4c97272081c725898d62bcc79eb4b2291c13e05ea98bf"
+        },
+        {
+          "path": "licenses/Geist.txt",
+          "sha256": "930853ee1daa68554d9e35c8a9175affb74f699fad9a5da6ee5ebe76379d9137"
+        },
+        {
+          "path": "licenses/NothingYouCouldDo.txt",
+          "sha256": "1d3dfa53acd63b2e501101356107b0f996877b678e2dba800918a6887afc4c88"
+        },
+        {
+          "path": "licenses/Rune.txt",
+          "sha256": "b76b25fa55c71f2f84f4b38d8357186cf4be1e3a56da753f6c4e8eaebdb5a8ec"
+        },
+        {
+          "path": "lookbook.ts",
+          "sha256": "2063b3d264dc6352fd54cdbef8366ac70c72ad32c17296d1352e3ceb712e4382"
+        },
+        {
+          "path": "page.tsx",
+          "sha256": "c54b4368ec317144444b480d6d6e8b42b8164a1e308cb48c048709963a66a8cb"
+        },
+        {
+          "path": "store.d.ts",
+          "sha256": "779a7692437f3de410bc61a8671e862b65dfd1c59fcc1ce88d05004410be4809"
+        },
+        {
+          "path": "store.js",
+          "sha256": "11fd4ae125d97fb4cd6e391aa8f5cc1db214f42453c3b2c158cacfc20a7bf154"
+        }
+      ]
     }
   ]
 }

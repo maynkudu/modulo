@@ -36,6 +36,8 @@ for (let index = 0; index < args.length; index++) {
 if (dryRun && encodeOnly) throw new Error("--dry-run and --encode-only cannot be combined.");
 
 const specifications = [
+  { name: "xernia", flow: "xernia-veil-detail-return", pause: 6000, seek: 1, thumbnailSeek: .1, movePointer: false },
+  { name: "episode", flow: "episode-fan-index-return", pause: 6000, seek: 1, thumbnailSeek: .1, movePointer: false },
   { name: "dithered-glow-transition", flow: "dithered-glow-reveal-return", pause: 5800, seek: 0, thumbnailSeek: .94, movePointer: false },
   { name: "floating-action-dock", flow: "dock-discover-create-return", pause: 6000, seek: 1, thumbnailSeek: 0, movePointer: false },
   { name: "motion-controls", flow: "controls-drop-roll-return", pause: 5000, seek: 0, thumbnailSeek: 0, movePointer: false },
@@ -107,6 +109,8 @@ const captures = selectedItems.map((entry) => {
   if (!specification) throw new Error(`Add a media capture for ${entry.component.name}.`);
   return { entry, specification };
 });
+const isStore = (name: string) => name === "xernia" || name === "episode";
+const stores = captures.filter(({ entry }) => isStore(entry.component.name));
 const ambient = new Set(["circe", "proving-ground", "bmw-m5-competition", "porsche-gt3rs", "dot-orb", "image-mosaic", "thermal-image", "halftone", "portrait-wave", "eyespice", "brick-noise", "sprite-racer", "logo-refraction", "textured-glass", "diwali-26", "root-infection", "nilkamal", "interactive-art"]);
 ambient.add("pond");
 ambient.add("cloudcoil");
@@ -123,11 +127,28 @@ const ffmpeg = process.env.FFMPEG_PATH ?? "ffmpeg";
 const ffprobe = process.env.FFPROBE_PATH ?? "ffprobe";
 await mkdir(workspace, { recursive: true });
 const previewPath = resolve(workspace, "capture.html");
+const storePreviewPath = resolve(workspace, "stores.html");
 const cloudcoilPreviewPath = resolve(workspace, "cloudcoil.html");
 const pondPreviewPath = resolve(workspace, "pond.html");
 const isometricPreviewPath = resolve(workspace, "isometric-builds.html");
 const configPath = resolve(workspace, "webreel.config.json");
 if (!encodeOnly) {
+  if (stores.length) {
+    execFileSync("bun", ["build", "scripts/store-media-entry.tsx", "--target=browser", "--format=esm", "--production", "--outdir=" + bundle], { cwd: root, stdio: "inherit" });
+    const javascript = await readFile(resolve(bundle, "store-media-entry.js"), "utf8");
+    const css = await readFile(resolve(bundle, "store-media-entry.css"), "utf8");
+    const clock = await readFile(resolve(root, "scripts/media-capture-clock.js"), "utf8");
+    for (const { entry: { component } } of stores) {
+      const photos: Record<string, string> = JSON.parse(await readFile(resolve(root, "src/registry", component.name, "art/photos.json"), "utf8"));
+      const directory = resolve(workspace, component.name);
+      await mkdir(directory, { recursive: true });
+      for (const [name, data] of Object.entries(photos)) {
+        if (!/^[a-z0-9-]+\.webp$/.test(name)) throw new Error("Invalid store photo name.");
+        await writeFile(resolve(directory, name), Buffer.from(data, "base64"));
+      }
+    }
+    await writeFile(storePreviewPath, '<!doctype html><html lang="en"><meta charset="utf-8"><title>Store preview</title><style>html{scrollbar-width:none}' + css + '</style><body><div id="root"></div><script>' + clock + '</script><script type="module">' + javascript.replaceAll("</script", "<\\/script") + '</script></body></html>');
+  }
   if (captures.some(({ entry }) => entry.component.name === "cloudcoil")) {
     execFileSync("bun", ["build", "scripts/cloudcoil-media-entry.tsx", "--target=browser", "--format=esm", "--production", `--outdir=${bundle}`], { cwd: root, stdio: "inherit" });
     const javascript = await readFile(resolve(bundle, "cloudcoil-media-entry.js"), "utf8");
@@ -181,7 +202,7 @@ if (!encodeOnly) {
     const safeScript = javascript.replaceAll("</script", "<\\/script");
     await writeFile(previewPath, `<!doctype html><html lang="en"><meta charset="utf-8"><title>Dithered slider capture</title><style>@font-face{font-family:Stack;src:url(data:font/woff2;base64,${font.toString("base64")});font-weight:200 700}html,body,#root{margin:0;width:100%;height:100%;overflow:hidden;--font-stack-notch:Stack;background:#f3e3c5}${css}</style><body><div id="root"></div><script>${clock}</script><script type="module">${safeScript}</script></body></html>`);
   }
-  if (!referenceOnly && selectedComponent !== "cloudcoil" && selectedComponent !== "solas-tf" && selectedComponent !== "pond" && selectedComponent !== "leaf-light" && selectedComponent !== "dithered-slider" && selectedComponent !== "isometric-builds") {
+  if (stores.length !== captures.length && !referenceOnly && selectedComponent !== "cloudcoil" && selectedComponent !== "solas-tf" && selectedComponent !== "pond" && selectedComponent !== "leaf-light" && selectedComponent !== "dithered-slider" && selectedComponent !== "isometric-builds") {
   execFileSync("bun", ["build", "scripts/component-media-preview.tsx", "--target=browser", "--format=esm", "--production", `--outdir=${bundle}`], {
     cwd: root, stdio: "inherit",
   });
@@ -333,9 +354,9 @@ if (!encodeOnly) {
     defaultDelay: 0,
     theme: { cursor: { size: 1 } },
     videos: Object.fromEntries(captures.map(({ entry, specification }) => [specification.flow, {
-      url: `${pathToFileURL(entry.component.name === "cloudcoil" ? cloudcoilPreviewPath : entry.component.name === "pond" ? pondPreviewPath : entry.component.name === "isometric-builds" ? isometricPreviewPath : previewPath).href}?component=${entry.component.name}`,
+      url: `${pathToFileURL(isStore(entry.component.name) ? storePreviewPath : entry.component.name === "cloudcoil" ? cloudcoilPreviewPath : entry.component.name === "pond" ? pondPreviewPath : entry.component.name === "isometric-builds" ? isometricPreviewPath : previewPath).href}?component=${entry.component.name}`,
       output: `${entry.component.name}.mp4`,
-      viewport: { width: entry.media.video.width, height: entry.media.video.height },
+      viewport: isStore(entry.component.name) ? { width: 1440, height: 900 } : { width: entry.media.video.width, height: entry.media.video.height },
       fps,
       waitFor: "body[data-ready=true]",
       steps: [

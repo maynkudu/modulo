@@ -3026,6 +3026,234 @@
       "type": "registry:component"
     },
     {
+      "name": "xernia",
+      "title": "XERNIA",
+      "description": "Shop wedding clothes and everyday pieces, save a look and try it through checkout.",
+      "dependencies": [
+        "gsap@^3.15.1",
+        "lenis@^1.3.27",
+        "runeicons-react@^0.1.1"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/xernia/page.tsx",
+          "type": "registry:page",
+          "target": "app/xernia/page.tsx"
+        },
+        {
+          "path": "src/registry/xernia/fonts.css",
+          "type": "registry:file",
+          "target": "app/xernia/fonts.css"
+        },
+        {
+          "path": "src/registry/xernia/art/photos.json",
+          "type": "registry:file",
+          "target": "app/xernia/art/photos.json"
+        },
+        {
+          "path": "src/registry/xernia/art/photo/route.ts",
+          "type": "registry:file",
+          "target": "app/xernia/art/[name]/route.ts"
+        },
+        {
+          "path": "src/registry/xernia/licenses/Geist.txt",
+          "type": "registry:file",
+          "target": "app/xernia/licenses/Geist.txt"
+        },
+        {
+          "path": "src/registry/xernia/README.md",
+          "type": "registry:file",
+          "target": "app/xernia/README.md"
+        },
+        {
+          "path": "src/registry/xernia/Xernia.tsx",
+          "type": "registry:component",
+          "target": "app/xernia/Xernia.tsx"
+        },
+        {
+          "path": "src/registry/xernia/Wedding.tsx",
+          "type": "registry:component",
+          "target": "app/xernia/Wedding.tsx"
+        },
+        {
+          "path": "src/registry/xernia/Editorial.tsx",
+          "type": "registry:component",
+          "target": "app/xernia/Editorial.tsx"
+        },
+        {
+          "path": "src/registry/xernia/Collection.tsx",
+          "type": "registry:component",
+          "target": "app/xernia/Collection.tsx"
+        },
+        {
+          "path": "src/registry/xernia/Bag.tsx",
+          "type": "registry:component",
+          "target": "app/xernia/Bag.tsx"
+        },
+        {
+          "path": "src/registry/xernia/core.tsx",
+          "type": "registry:component",
+          "target": "app/xernia/core.tsx"
+        },
+        {
+          "path": "src/registry/xernia/garments.ts",
+          "type": "registry:file",
+          "target": "app/xernia/garments.ts"
+        },
+        {
+          "path": "src/registry/xernia/layout.css",
+          "type": "registry:file",
+          "target": "app/xernia/layout.css"
+        },
+        {
+          "path": "src/registry/xernia/wedding.css",
+          "type": "registry:file",
+          "target": "app/xernia/wedding.css"
+        },
+        {
+          "path": "src/registry/xernia/shop.css",
+          "type": "registry:file",
+          "target": "app/xernia/shop.css"
+        },
+        {
+          "path": "src/registry/xernia/order.css",
+          "type": "registry:file",
+          "target": "app/xernia/order.css"
+        },
+        {
+          "path": "src/registry/xernia/responsive.css",
+          "type": "registry:file",
+          "target": "app/xernia/responsive.css"
+        },
+        {
+          "path": "src/registry/xernia/licenses/InstrumentSerif.txt",
+          "type": "registry:file",
+          "target": "app/xernia/licenses/InstrumentSerif.txt"
+        }
+      ],
+      "meta": {
+        "media": {
+          "thumbnail": {
+            "alt": "A red lehenga beneath the XERNIA wordmark opens into a portrait and a close view of the embroidered veil.",
+            "width": 720,
+            "height": 450,
+            "type": "image/jpeg",
+            "url": "https://modulo-maynkudu.vercel.app/media/xernia.jpg"
+          },
+          "video": {
+            "width": 720,
+            "height": 450,
+            "type": "video/mp4",
+            "duration": 5,
+            "url": "https://modulo-maynkudu.vercel.app/media/xernia.mp4"
+          }
+        }
+      },
+      "type": "registry:page"
+    },
+    {
+      "name": "episode",
+      "title": "Episode",
+      "description": "Shop five collections from a fan of campaign photos or put together a custom piece.",
+      "dependencies": [
+        "gsap@^3.15.1",
+        "lenis@^1.3.27"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/episode/page.tsx",
+          "type": "registry:page",
+          "target": "app/episode/page.tsx"
+        },
+        {
+          "path": "src/registry/episode/fonts.css",
+          "type": "registry:file",
+          "target": "app/episode/fonts.css"
+        },
+        {
+          "path": "src/registry/episode/art/photos.json",
+          "type": "registry:file",
+          "target": "app/episode/art/photos.json"
+        },
+        {
+          "path": "src/registry/episode/art/photo/route.ts",
+          "type": "registry:file",
+          "target": "app/episode/art/[name]/route.ts"
+        },
+        {
+          "path": "src/registry/episode/licenses/Geist.txt",
+          "type": "registry:file",
+          "target": "app/episode/licenses/Geist.txt"
+        },
+        {
+          "path": "src/registry/episode/README.md",
+          "type": "registry:file",
+          "target": "app/episode/README.md"
+        },
+        {
+          "path": "src/registry/episode/Episode.tsx",
+          "type": "registry:component",
+          "target": "app/episode/Episode.tsx"
+        },
+        {
+          "path": "src/registry/episode/lookbook.ts",
+          "type": "registry:file",
+          "target": "app/episode/lookbook.ts"
+        },
+        {
+          "path": "src/registry/episode/gallery.js",
+          "type": "registry:file",
+          "target": "app/episode/gallery.js"
+        },
+        {
+          "path": "src/registry/episode/store.js",
+          "type": "registry:file",
+          "target": "app/episode/store.js"
+        },
+        {
+          "path": "src/registry/episode/store.d.ts",
+          "type": "registry:file",
+          "target": "app/episode/store.d.ts"
+        },
+        {
+          "path": "src/registry/episode/episode.css",
+          "type": "registry:file",
+          "target": "app/episode/episode.css"
+        },
+        {
+          "path": "src/registry/episode/licenses/NothingYouCouldDo.txt",
+          "type": "registry:file",
+          "target": "app/episode/licenses/NothingYouCouldDo.txt"
+        },
+        {
+          "path": "src/registry/episode/licenses/Rune.txt",
+          "type": "registry:file",
+          "target": "app/episode/licenses/Rune.txt"
+        }
+      ],
+      "meta": {
+        "media": {
+          "thumbnail": {
+            "alt": "Seven photographs fan out beneath the orange Episode wordmark and settle into a grid.",
+            "width": 720,
+            "height": 450,
+            "type": "image/jpeg",
+            "url": "https://modulo-maynkudu.vercel.app/media/episode.jpg"
+          },
+          "video": {
+            "width": 720,
+            "height": 450,
+            "type": "video/mp4",
+            "duration": 5,
+            "url": "https://modulo-maynkudu.vercel.app/media/episode.mp4"
+          }
+        }
+      },
+      "type": "registry:page"
+    },
+    {
       "name": "summit-portfolio",
       "title": "Summit portfolio",
       "description": "A portfolio landing screen introduced by a point-cloud mountain and camera ascent.",

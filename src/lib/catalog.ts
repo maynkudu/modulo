@@ -3,6 +3,7 @@ export { morphingReplyBar, pullToSearch, particleReveal, rippleTransition, pullT
 import type { RegistryItem } from "shadcn/schema";
 import type { PageGroup } from "./page-groups";
 import { refractiveCarouselCatalogItem, inkBleedCatalogItem, summitPortfolioCatalogItem } from "./reference-modules-catalog";
+import { xernia, episode } from "./store-catalog";
 import { interactionCatalogItems } from "./interaction-catalog";
 import { ditheredSliderCatalogItem } from "./dithered-slider-catalog";
 export { ditheredSlider } from "./dithered-slider-catalog";
@@ -809,6 +810,21 @@ export const catalogItems = [{
 }] satisfies CatalogItem[];
 
 export const pageCatalogItems = [
+  {
+    component: xernia,
+    group: "Portfolios",
+    addedAt: "2026-12-14",
+    keywords: ["page", "portfolio", "XERNIA", "clothing", "wedding", "lehenga", "store", "shop", "wardrobe", "checkout"],
+    seoDescription: "Explore 27 pieces in XERNIA's wedding and everyday collections. Inspect the embroidery, save garments and try a demo order with sample delivery details.",
+    media: componentMedia({ name: xernia.name, outputHeight: 450, duration: 5, alt: "A red lehenga beneath the XERNIA wordmark opens into a portrait and a close view of the embroidered veil." }),
+  }, {
+    component: episode,
+    group: "Portfolios",
+    addedAt: "2026-12-14",
+    keywords: ["page", "portfolio", "Episode", "fashion", "lookbook", "campaign", "gallery", "clothing", "store", "customisation"],
+    seoDescription: "Browse Episode's seven campaign photos and five collections. Mix looks, change the print and fit of a piece and try a demo checkout.",
+    media: componentMedia({ name: episode.name, outputHeight: 450, duration: 5, alt: "Seven photographs fan out beneath the orange Episode wordmark and settle into a grid." }),
+  },
   { ...summitPortfolioCatalogItem, group: "Portfolios" }, {
   component: cloudcoil,
   group: "Games",
