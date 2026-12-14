@@ -26,9 +26,9 @@ bun run build
 
 - `src/app/(site)/page.tsx` shows project thumbnails at `/`, with looping MP4 previews on hover and keyboard focus.
 - `src/app/(site)/components/page.tsx` lists Components with keyword and date filters through `CatalogIndex`.
-- `src/app/(site)/pages/page.tsx` and `src/app/(site)/shaders/page.tsx` show Pages and Shaders through `ComponentLibrary`.
+- `src/app/(site)/pages/page.tsx` and `src/app/(site)/shaders/page.tsx` show Pages and Shaders through `CatalogIndex`.
 - `src/app/(site)/motion/page.tsx` lists Motion through `CatalogIndex`. Circe at `/motion/circe` draws the complete animation live, with optional synchronized music and original creator credits.
-- `src/components/work-collection-layout.tsx` supplies the shared category navigation. `src/app/(site)/layout.tsx` supplies the site header, footer, fonts, and theme.
+- `src/app/(site)/layout.tsx` supplies the site header, footer, fonts, and theme.
 - `src/app/(site)/components/interactive-art/page.tsx` contains the garden preview and controls.
 - `src/registry/interactive-art/` contains fetched source from its private component repository, including six installable garden files.
 - `src/app/(site)/components/root-infection/page.tsx` contains the text-only horror preview and controls.

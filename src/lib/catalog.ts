@@ -10,12 +10,12 @@ import { ditheredSliderCatalogItem } from "./dithered-slider-catalog";
 export { ditheredSlider } from "./dithered-slider-catalog";
 import { sceneryFooter } from "./scenery-footer-catalog";
 export { sceneryFooter } from "./scenery-footer-catalog";
-import { cubeArchive, spriteRacer, provingGround, pond, cloudcoil } from "./page-catalog";
+import { cubeArchive, spriteRacer, pond, cloudcoil } from "./page-catalog";
 import { motionCatalogItems } from "./motion-catalog";
 import { fontCatalogItems } from "./font-catalog";
 export { fontCatalogItems, solasTF } from "./font-catalog";
 import { isometricBuildsCatalogItems } from "./isometric-builds-catalog";
-export { cubeArchive, spriteRacer, provingGround, pond, cloudcoil } from "./page-catalog";
+export { cubeArchive, spriteRacer, pond, cloudcoil } from "./page-catalog";
 export { circe, motionCatalogItems } from "./motion-catalog";
 
 export const interactiveArt = {
@@ -474,7 +474,6 @@ export type CatalogItem = {
   seoDescription: string;
   media: ComponentMedia;
   attribution?: { name: string; url: string; source: string };
-  drivable?: {rig: "g90" | "gt3rs"; src: string};
 };
 
 export const cdCollection = {
@@ -522,55 +521,12 @@ export const porscheGT3RS = {
   ],
 } satisfies RegistryItem;
 
-export const bmwM5Competition = {
-  name: "bmw-m5-competition" as const,
-  type: "registry:component",
-  title: "BMW M5 Competition",
-  description: "Two right-hand-drive G90 M5 sedans in Isle of Man Green and matte Black Sapphire. Configure the car, open the doors or take the driver’s seat.",
-  dependencies: ["three@^0.186.0", "@types/three@^0.186.0"],
-  registryDependencies: [],
-  files: [
-    ...["BMWM5Competition.tsx", "studio.ts", "studio-lights.json", "vehicle.ts", "audio.ts", "models/green.ts", "models/black.ts", "m5.css", "README.md"].map(file => ({
-      path: `src/registry/bmw-m5-competition/${file}`,
-      target: `components/bmw-m5-competition/${file}`,
-      type: file.endsWith(".tsx") ? "registry:component" as const : file.endsWith(".ts") ? "registry:lib" as const : "registry:file" as const,
-    })),
-  ],
-} satisfies RegistryItem;
-
-export const nissanGTRR35 = {
-  name: "nissan-gtr-r35" as const,
-  type: "registry:component",
-  title: "Building a Car",
-  description: "A 2020 GT-R R35 NISMO mechanical build, with its underbody, VR38DETT engine, steering rack and rear multi-link suspension.",
-  dependencies: ["three@^0.186.0", "@types/three@^0.186.0"],
-  registryDependencies: [],
-  files: [
-    { path: "src/registry/nissan-gtr-r35/nismo-scene.ts", target: "components/nissan-gtr-r35/nismo-scene.ts", type: "registry:lib" },
-    { path: "src/registry/nissan-gtr-r35/nismo-input.ts", target: "components/nissan-gtr-r35/nismo-input.ts", type: "registry:lib" },
-  ],
-} satisfies RegistryItem;
-
 export const renderCatalogItems = [{
   component: porscheGT3RS,
-  drivable: { rig: "gt3rs", src: "/artwork/porsche-gt3rs.glb" },
   addedAt: "2026-11-27",
   keywords: ["render", "3D", "Porsche", "911", "992", "GT3 RS", "car", "glTF", "orbit", "studio", "configurator", "paint", "wheels"],
   seoDescription: "Configure and orbit the Porsche GT3RS in a high-contrast studio scene. Choose paint, wheel styles and finishes, switch lighting, or inspect the model from multiple views.",
   media: componentMedia({ name: porscheGT3RS.name, height: 675, duration: 4, alt: "The olive Porsche GT3RS turning under studio lights." }),
-}, {
-  component: bmwM5Competition,
-  drivable: { rig: "g90", src: "/artwork/proving-ground-m5-hd.glb" },
-  addedAt: "2026-11-29",
-  keywords: ["BMW", "M5", "G90", "Competition", "India", "right-hand drive", "3D", "studio", "car", "GLB", "driving", "configurator"],
-  seoDescription: "Explore two India-market BMW M5 Competition models in green and black. Open the doors, change rims and spoilers, or drive from the right-hand cockpit.",
-  media: componentMedia({ name: bmwM5Competition.name, height: 720, duration: 4, alt: "A metallic green BMW M5 Competition turning under the studio lights." }),
-}, {
-  component: nissanGTRR35,
-  addedAt: "2026-11-29",
-  keywords: ["render", "3D", "Nissan", "GT-R", "R35", "NISMO", "2020", "car", "glTF", "underbody", "axles", "GR6", "exhaust", "suspension", "steering", "wheels"],
-  seoDescription: "Inspect a reconstructed 2020 Nissan GT-R R35 NISMO mechanical assembly layer by layer. Orbit the underbody, VR38DETT engine, wheels, axles, GR6 transaxle and front and rear suspension, then steer and rotate the wheels.",
-  media: componentMedia({ name: nissanGTRR35.name, height: 675, duration: 5, alt: "Mechanical-only GT-R R35 assembly with the unibody, rear suspension, front steering and wheels." }),
 }] satisfies CatalogItem[];
 
 export const leafLight = {
@@ -870,13 +826,6 @@ export const pageCatalogItems = [
   keywords: ["page", "game", "racing", "drift", "delivery", "sprite", "stack", "layered", "canvas", "audio"],
   seoDescription: "Play Switchback, a layered pixel driving game with six original vehicles, five circuits, a drift yard, engine audio and an exploded-world inspector. Install the complete React page with an active Modulo key.",
   media: componentMedia({ name: spriteRacer.name, alt: "A pixel car driving on a raised road through a layered forest world.", height: 800, duration: 6 }),
-}, {
-  component: provingGround,
-  group: "Games",
-  addedAt: "2026-11-29",
-  keywords: ["game", "open world", "free roam", "3D", "driving", "BMW", "Porsche", "drift", "city", "damage", "GPS", "circuit"],
-  seoDescription: "Drive the BMW M5 or Porsche GT3 RS through a coastal city with distinct districts, persistent drifting, vehicle damage, GPS navigation and the original Breakwater circuit.",
-  media: componentMedia({name:provingGround.name, height:720, duration:4, alt:"The matte black BMW M5 accelerating toward Breakwater’s red arch bridge."}),
 }, {
   component: cubeArchive,
   group: "Portfolios",

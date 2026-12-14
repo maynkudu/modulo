@@ -31,9 +31,7 @@ import { HalftoneDemo } from "./halftone-demo";
 import { BrickNoiseDemo } from "./brick-noise-demo";
 import { ImageMosaicDemo } from "./image-mosaic-demo";
 import { DotOrbDemo } from "./dot-orb-demo";
-import { BMWM5CompetitionDemo } from "./bmw-m5-competition-demo";
 import { PorscheGT3RSDemo } from "./porsche-gt3rs-demo";
-import { NissanGTRR35Demo } from "./nissan-gtr-r35-demo";
 import { ThermalImageDemo } from "./thermal-image-demo";
 import { LiquidGlassDemo } from "./liquid-glass-demo";
 import { LiquidInputDemo } from "./liquid-input-demo";
@@ -99,9 +97,7 @@ const views = {
   "liquid-animations": () => <div className={styles.controls}><LiquidAnimationsDemo /></div>,
   "logo-refraction": () => <div className={styles.controls}><LogoRefractionDemo /></div>,
   "liquid-text-reveal": LiquidTextDemo,
-  "bmw-m5-competition": () => <div className={styles.controls}><BMWM5CompetitionDemo /></div>,
   "porsche-gt3rs": () => <div className={styles.controls}><PorscheGT3RSDemo /></div>,
-  "nissan-gtr-r35": () => <div className={styles.controls}><NissanGTRR35Demo /></div>,
   "cd-collection": () => <div className={styles.controls}><CdCollectionDemo /></div>,
   "thermal-image": () => <div className={styles.controls}><ThermalImageDemo /></div>,
 } satisfies Record<ComponentName, () => ReactNode>;
@@ -111,7 +107,7 @@ export function FullView({ name }: { name: ComponentName }) {
   const View = views[name];
   if (name === "liquid-text-reveal" || name === "floating-action-dock" || name === "motion-controls" || name === "forma-visualizer") return <View />;
   const control = name === "refractive-edge-carousel" || name === "ink-bleed" || name === "isometric-builds" || name === "dithered-slider" || name === "leaf-light" || name === "scenery-footer" || name === "gemini-image-preloader" || name === "morphing-reply-bar" || name === "pull-to-search" || name === "particle-reveal" || name === "ripple-transition" || name === "pull-theme-changer" || name === "elastic-slider" || name === "snap-rail" || name === "liquid-cluster" || name === "multi-step-download" || name === "inline-download" || name === "state-buttons" || name === "particle-feature-cards" || name === "thinking-state" || name === "liquid-glass" || name === "liquid-input" || name === "liquid-datepicker" || name === "cd-collection";
-  const scrollable = control || name === "circe" || name === "dot-orb" || name === "image-mosaic" || name === "halftone" || name === "liquid-gold" || name === "portrait-wave" || name === "eyespice" || name === "brick-noise" || name === "logo-refraction" || name === "liquid-animations" || name === "thermal-image" || name === "porsche-gt3rs" || name === "bmw-m5-competition" || name === "nissan-gtr-r35";
+  const scrollable = control || name === "circe" || name === "dot-orb" || name === "image-mosaic" || name === "halftone" || name === "liquid-gold" || name === "portrait-wave" || name === "eyespice" || name === "brick-noise" || name === "logo-refraction" || name === "liquid-animations" || name === "thermal-image" || name === "porsche-gt3rs";
   return <div className={styles.frame}>
     <main ref={viewport} id={id} className={`${styles.viewport} ${scrollable ? "liquid-scroll-viewport" : ""} ${control ? styles.controlViewport : ""} ${name === "logo-refraction" ? styles.logoViewport : ""} ${name === "liquid-animations" || name === "dot-orb" ? styles.liquidViewport : ""} ${name === "image-mosaic" ? styles.mosaicViewport : ""}`}><View /></main>
     {scrollable && <LiquidScrollbar viewport={viewport} controls={id} />}

@@ -1,2 +1,0 @@
-.page main :where(*):not(input) { border: 0 !important; }
-.page .preview { display: block; }

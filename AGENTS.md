@@ -8,6 +8,12 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
+## Before every push
+
+Never push unused or superseded assets, raw recordings, local evidence, build output, private source, or files restored by component sync. Check every outgoing commit. Deleting an asset in a later commit still publishes it in Git history.
+
+Enable the tracked hook once per clone with `git config --local core.hooksPath .githooks` after checking for existing hooks. Run `bun run check:push` on the staged tree. Review new files against their actual callers and remove obsolete pins, previews and routes together. Fix any failed check before pushing.
+
 ## Add or update a Page, Component, or Shader
 
 The main `maynkudu/modulo` repository is public. Every new module's original implementation belongs in its own private `maynkudu/modulo-<slug>` repository. Public pages keep real interactive previews. Original source downloads and installation require an active mint key.
@@ -26,12 +32,12 @@ Use `getCatalogPath(slug)` for documentation links. `previewCatalogItems` combin
 
 Keep documentation under `(site)` so it inherits the shared header, footer, fonts, and theme. Use `ComponentDetail` for the module heading, preview, attribution, and collection navigation. Keep The idea and Interaction sections for the concept and how the preview behaves. Do not add coding examples, import or setup instructions, or API and prop-reference sections to public module pages. Use `DemoSurface`, `DemoPanel`, and controls from `demo-controls.tsx` when the preview needs controls. Preserve accessible focus and reduced-motion behavior.
 
-Category index pages use `WorkCollectionLayout`. Pages and Shaders use `ComponentLibrary`; Components uses `CatalogIndex`. Update the category's data instead of adding a separate gallery or navigation system. Page previews use `/play/<slug>` and can be embedded in their documentation. Add Components and Shaders to the `views` map in `src/components/full-view.tsx`.
+Category index pages use `CatalogIndex`. Update the category's data instead of adding a separate gallery or navigation system. Page previews use `/play/<slug>` and can be embedded in their documentation. Add Components and Shaders to the `views` map in `src/components/full-view.tsx`.
 
 ### Integrate private source and public previews
 
 1. Choose a unique lowercase, hyphenated slug. Create the module repository as private and verify its GitHub visibility. Keep installable components, engines, styles, and their internal dependencies there. Use relative internal imports or declared registry dependencies so installation works without Modulo's app code. The main app stores demo controls, documentation, metadata, and public media.
-2. Before fetching or writing implementation files in the main checkout, add `/src/registry/<slug>/` to `.gitignore`. Preserve the ignores for `.private-registry/`, `public/r/`, and `.env*`. Check `git check-ignore src/registry/<slug>/example.ts` and confirm `git ls-files -- src/registry/<slug>/ .private-registry/ public/r/` returns no source files. Ignoring a file does not remove it from Git history.
+2. Before fetching or writing implementation files in the main checkout, verify that `.gitignore` covers `/src/registry/`, `.private-registry/`, `public/r/`, and `.env*`. Check `git check-ignore src/registry/<slug>/example.ts` and confirm `git ls-files -- src/registry/<slug>/ .private-registry/ public/r/` returns no source files. Ignoring a file does not remove it from Git history.
 3. Add the module to `components.lock.json` with its private repository, full 40-character commit SHA, and every required file's repository-relative path and SHA-256 checksum. Include preview assets needed at build time. Update the same entry when changing an existing module. Develop source changes in the private repository, then update the pin and checksums, rather than editing fetched copies.
 4. Give the existing `MODULO_COMPONENTS_TOKEN` read-only Contents access to the new repository if it uses selected repositories. One token can cover all module repositories. Update the existing Vercel Production and Preview secret if the token changes. Local sync can use `gh auth login`. Run `bun run components:sync`; it checks hashes and refuses modified local files. Use `--force` only when intentionally replacing local copies with the pinned source. Keep credentials out of commands, logs, and tracked files.
 5. Define the registry item and add it to the chosen category array. Declare npm dependencies, registry dependencies, and every installable file with its source path, installation target, and registry type. Page modules may include an `app/<name>/page.tsx` installation target. Install dependencies needed by the public preview in the main app too. Include the title, description, added date, keywords, SEO description, and media. Keep metadata free of source contents.

@@ -34,10 +34,7 @@ import { ThinkingState, type ThinkingStateHandle } from "../src/registry/thinkin
 import { DotOrb } from "../src/registry/dot-orb/DotOrb";
 import { useDownloadPreview } from "../src/components/use-download-preview";
 import { SwitchbackPage, type SwitchbackPageProps } from "../src/registry/sprite-racer/SwitchbackPage";
-import { BMWM5Competition } from "../src/registry/bmw-m5-competition/BMWM5Competition";
-import { ProvingGround } from "../src/registry/proving-ground/ProvingGround";
 import { PorscheGT3RS } from "../src/registry/porsche-gt3rs/PorscheGT3RS";
-import { createNismoScene } from "../src/registry/nissan-gtr-r35/nismo-scene";
 import { ThermalImage } from "../src/registry/thermal-image/thermal-image";
 import { CubeArchivePage } from "../src/registry/cube-archive/CubeArchivePage";
 import { cubeArchiveProjects } from "../src/lib/cube-archive-projects";
@@ -47,7 +44,6 @@ import { ImagePreloader } from "../src/registry/gemini-image-preloader/ImagePrel
 import { LiquidDatepicker } from "../src/registry/liquid-datepicker/LiquidDatepicker";
 import { Circe } from "../src/registry/circe/Circe";
 import { CdCollection, cdAlbums, type CdLayout } from "../src/registry/cd-collection/CdCollection";
-import { Cache } from "three";
 import { SceneryFooterCapture } from "./scenery-footer-media";
 import { LeafLightCapture } from "./leaf-light-media";
 import { DitheredSliderCapture } from "./dithered-slider-media";
@@ -543,88 +539,6 @@ function DitheredGlowCapture() {
   return <section ref={root} className="glow-transition-media"><DitheredGlowTransition /></section>;
 }
 
-const trackCaptureCars = [{id:"bmw-m5-competition",title:"BMW M5 Competition",src:"__PROVING_GROUND_MODEL__",rig:"g90" as const}];
-function TrackCapture() {
-  const container = useRef<HTMLDivElement>(null);
-  const [materialsReady, setMaterialsReady] = useState(false);
-  const assetBase = "https://modulo-capture.invalid/proving-ground-world";
-
-  useEffect(() => {
-    let active = true;
-    const sources: unknown = JSON.parse("__PROVING_GROUND_TEXTURES__");
-    if (!sources || typeof sources !== "object" || Array.isArray(sources)) throw new Error("Proving Ground capture textures are missing.");
-    const entries = Object.entries(sources);
-    if (entries.length !== 27) throw new Error("Proving Ground capture requires all 27 world texture maps.");
-    const previouslyEnabled = Cache.enabled;
-    const keys: string[] = [];
-    // The file-based capture uses decoded local images through the unchanged game loaders.
-    void Promise.all(entries.map(async ([path, source]) => {
-      if (typeof source !== "string" || !source.startsWith("data:image/jpeg;base64,")) throw new Error("Invalid capture texture: " + path);
-      const image = new Image();
-      image.src = source;
-      await image.decode();
-      return { key: "image:" + assetBase + "/" + path, image };
-    })).then(images => {
-      if (!active) return;
-      Cache.enabled = true;
-      for (const { key, image } of images) { Cache.add(key, image); keys.push(key); }
-      setMaterialsReady(true);
-    });
-    return () => {
-      active = false;
-      for (const key of keys) Cache.remove(key);
-      Cache.enabled = previouslyEnabled;
-    };
-  }, []);
-
-  useEffect(() => {
-    const root = container.current;
-    if (!root) return;
-    const held = new Set<string>();
-    let activated = false;
-    let driftStarted = false;
-    function key(key: string, down: boolean) {
-      if (held.has(key) === down) return;
-      if (down) held.add(key); else held.delete(key);
-      window.dispatchEvent(new KeyboardEvent(down ? "keydown" : "keyup", { key, bubbles: true }));
-    }
-    function activate(event: MouseEvent) {
-      if (!(event.target instanceof Element) || !event.target.closest('[data-action="resume"]')) return;
-      if (!navigator.userActivation.hasBeenActive) throw new Error("Start this capture with the recorder's browser click action.");
-      activated = true;
-    }
-    function drive(event: Event) {
-      const seconds: unknown = event instanceof CustomEvent ? event.detail : null;
-      if (typeof seconds !== "number" || seconds < 1.5) return;
-      const game = root?.querySelector<HTMLElement>(".pg-game");
-      const canvas = game?.querySelector<HTMLCanvasElement>('canvas[data-pg="game"]');
-      if (!activated || !canvas || game?.dataset.mode !== "driving") throw new Error("Proving Ground capture did not start driving before its shot.");
-      const audioError = game.querySelector<HTMLElement>('[data-pg="audio-message"]');
-      if (audioError && !audioError.hidden) throw new Error("Proving Ground capture could not start game audio.");
-      canvas.focus({ preventScroll: true });
-      const elapsed = seconds - 1.5;
-      key("w", elapsed < 1.8);
-      key("a", elapsed >= 2.1 && elapsed < 2.35);
-      if (!driftStarted && elapsed >= 2.1) {
-        key(" ", true);
-        key(" ", false);
-        driftStarted = true;
-      }
-    }
-    root.addEventListener("click", activate);
-    window.addEventListener("modulo-media-time", drive);
-    return () => {
-      root.removeEventListener("click", activate);
-      window.removeEventListener("modulo-media-time", drive);
-      for (const pressed of held) key(pressed, false);
-    };
-  }, []);
-
-  return <div ref={container} className="proving-ground-media" style={{ height: "100%" }}>
-    {materialsReady && <ProvingGround cars={trackCaptureCars} assetBase={assetBase} onReady={() => { void document.fonts.ready.then(() => markReady(true)); }} />}
-  </div>;
-}
-
 function MediaPreview() {
   const name = new URLSearchParams(location.search).get("component");
   if (name === "motion-controls" || name === "floating-action-dock" || name === "forma-visualizer") return <InteractionCapture name={name} />;
@@ -636,10 +550,7 @@ function MediaPreview() {
   if (name === "gemini-image-preloader") return <GeminiPreloaderCapture />;
   if (name === "circe") return <Circe capture startAt={3} onReady={() => markReady(true)} />;
   if (name === "cd-collection") return <CdCollectionCapture />;
-  if (name === "proving-ground") return <TrackCapture />;
-  if (name === "bmw-m5-competition") return <BMWCapture />;
   if (name === "porsche-gt3rs") return <PorscheCapture />;
-  if (name === "nissan-gtr-r35") return <NismoCapture />;
   if (name === "thermal-image") return <ThermalImageCapture />;
   if (name === "cube-archive") return <CubeArchiveCapture />;
   if (name === "dot-orb") return <DotOrbCapture />;
@@ -699,18 +610,6 @@ function MediaPreview() {
   throw new Error("Select a component for media capture.");
 }
 
-function BMWCapture() {
-  const [phase, setPhase] = useState(0);
-  useEffect(() => {
-    function advance(event: Event) {
-      if (event instanceof CustomEvent && typeof event.detail === "number") setPhase(event.detail);
-    }
-    window.addEventListener("modulo-media-time", advance);
-    return () => window.removeEventListener("modulo-media-time", advance);
-  }, []);
-  return <BMWM5Competition controls={false} src="__BMW_GREEN_MODEL__" shot={{ angle: -37 + 17 * Math.sin(phase * Math.PI / 2), elevation: 12 }} onReady={() => markReady(true)} />;
-}
-
 function PorscheCapture() {
   const [phase, setPhase] = useState(0);
   useEffect(() => {
@@ -721,45 +620,6 @@ function PorscheCapture() {
     return () => window.removeEventListener("modulo-media-time", advance);
   }, []);
   return <PorscheGT3RS src="__THERMAL_MODEL__" view={{ angle: 32 + 25 * Math.sin(phase * Math.PI / 2), elevation: 10, zoom: 1 }} onReady={() => markReady(true)} />;
-}
-
-function NismoCapture() {
-  const container = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const element = container.current;
-    if (!element) return;
-    let active = true;
-    const captureReady = Promise.withResolvers<void>();
-    Object.defineProperty(window, "__captureReady", { value: captureReady.promise, configurable: true });
-    const scene = createNismoScene(element, {
-      assetUrl: "__NISMO_MODEL__",
-      frameRate: 60,
-      shadows: false,
-      onReady: () => {
-        void document.fonts.ready.then(() => {
-          if (!active) return;
-          markReady(true);
-          captureReady.resolve();
-        });
-      },
-      onError: captureReady.reject,
-    });
-    function advance(event: Event) {
-      const seconds: unknown = event instanceof CustomEvent ? event.detail : null;
-      if (typeof seconds !== "number") return;
-      scene.setWheelsRolling(seconds >= .3 && seconds < 4.7);
-      scene.setWheelSpeed(.65);
-      const steering = seconds < .8 ? 0 : Math.sin((seconds - .8) * Math.PI / 1.2) * .75;
-      scene.setSteering(steering);
-    }
-    window.addEventListener("modulo-media-time", advance);
-    return () => {
-      active = false;
-      window.removeEventListener("modulo-media-time", advance);
-      scene.dispose();
-    };
-  }, []);
-  return <div ref={container} className="media-scene nismo-media" />;
 }
 
 function ThermalImageCapture() {

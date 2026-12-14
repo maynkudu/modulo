@@ -15,7 +15,7 @@
 
 # next.js
 /.next/
-/.next-liquid-animations/
+/.next-*/
 /out/
 
 # production
@@ -46,85 +46,15 @@ next-env.d.ts
 # isolated plans and verification evidence
 /.plannotator/
 
-# Local reference captures and fetched third-party implementation stay unpublished.
-/reference/*/raw/
-/reference/*/captures/
-/reference/*/comparisons/
-/reference/*/observations/
+# Local captures, scratch builds and evidence
+/reference/
+/.build/
+/tmp/
 
-# component repositories are fetched at pinned revisions
-/src/registry/circe/
-/src/registry/2048/
-/src/registry/interactive-art/
-/src/registry/root-infection/
-/src/registry/nilkamal/
-/src/registry/diwali-26/
-/src/registry/textured-glass/
-/src/registry/elastic-slider/
-/src/registry/snap-rail/
-/src/registry/liquid-cluster/
-/src/registry/logo-refraction/
-/src/registry/overlay-navigation/
-/src/registry/liquid-animations/
-/src/registry/liquid-text-reveal/
-/src/registry/multi-step-download/
-/src/registry/sprite-racer/
-/src/registry/cloudcoil/
-/src/registry/brick-noise/
-/src/registry/portrait-wave/
-/src/registry/eyespice/
-/src/registry/halftone/
-/src/registry/liquid-gold/
-/src/registry/inline-download/
-/src/registry/state-buttons/
-/src/registry/image-mosaic/
-/src/registry/dot-orb/
-/src/registry/thermal-image/
-/src/registry/porsche-gt3rs/
-/src/registry/bmw-m5-competition/
-/src/registry/proving-ground/
-/src/registry/nissan-gtr-r35/
-/src/registry/cd-collection/
-/src/registry/solas-tf/
-/src/registry/cube-archive/
-/src/registry/liquid-glass/
-/src/registry/liquid-input/
-/src/registry/liquid-datepicker/
+# Private modules and generated files
+/src/registry/
 /.private-registry/
 /public/r/
 /.data/
-
-# Compiled render copied from its verified private source at sync time.
-/public/artwork/porsche-gt3rs.glb
-/public/artwork/bmw-m5-competition-green.glb
-/public/artwork/bmw-m5-competition-black.glb
-/public/artwork/proving-ground-m5-hd.glb
-/public/artwork/nissan-gtr-r35.glb
-
-/src/registry/harmonium/
-/src/registry/pond/
-/src/registry/morphing-reply-bar/
-/src/registry/pull-to-search/
-/src/registry/particle-reveal/
-/src/registry/particle-feature-cards/
-/src/registry/ripple-transition/
-/src/registry/pull-theme-changer/
-
-/src/registry/gemini-image-preloader/
-
-/src/registry/scenery-footer/
-/src/registry/thinking-state/
-/src/registry/leaf-light/
-/src/registry/dithered-slider/
-/src/registry/isometric-builds/
-
-/src/registry/refractive-edge-carousel/
-/src/registry/ink-bleed/
-/src/registry/summit-portfolio/
-/src/registry/xernia/
-/src/registry/episode/
-/src/registry/floating-action-dock/
-/src/registry/motion-controls/
-/src/registry/forma-visualizer/
-/src/registry/dithered-glow-transition/
-/src/registry/pocket/
+/public/artwork/*.glb
+/public/artwork/cd-collection-*.jpg
