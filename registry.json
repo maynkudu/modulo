@@ -1908,145 +1908,6 @@
       "type": "registry:component"
     },
     {
-      "name": "elastic-slider",
-      "title": "Elastic slider",
-      "description": "A bounded slider with elastic endpoint stretch, rigid content, and interruptible settling.",
-      "dependencies": [],
-      "registryDependencies": [],
-      "files": [
-        {
-          "path": "src/registry/elastic-slider/ElasticSlider.tsx",
-          "type": "registry:component",
-          "target": "components/elastic-slider/ElasticSlider.tsx"
-        },
-        {
-          "path": "src/registry/elastic-slider/create-elastic-slider.ts",
-          "type": "registry:lib",
-          "target": "components/elastic-slider/create-elastic-slider.ts"
-        },
-        {
-          "path": "src/registry/elastic-slider/slider-math.ts",
-          "type": "registry:lib",
-          "target": "components/elastic-slider/slider-math.ts"
-        },
-        {
-          "path": "src/registry/elastic-slider/elastic-slider.css",
-          "type": "registry:file",
-          "target": "components/elastic-slider/elastic-slider.css"
-        }
-      ],
-      "meta": {
-        "media": {
-          "thumbnail": {
-            "alt": "A vertical brightness slider stretching beyond its endpoint on a pale background.",
-            "width": 720,
-            "height": 480,
-            "type": "image/jpeg",
-            "url": "https://modulo-maynkudu.vercel.app/media/elastic-slider.jpg"
-          },
-          "video": {
-            "width": 720,
-            "height": 480,
-            "type": "video/mp4",
-            "duration": 4,
-            "url": "https://modulo-maynkudu.vercel.app/media/elastic-slider.mp4"
-          }
-        }
-      },
-      "type": "registry:component"
-    },
-    {
-      "name": "snap-rail",
-      "title": "Snap rail",
-      "description": "A draggable rail with velocity-projected detents and continuous spring retargeting.",
-      "dependencies": [],
-      "registryDependencies": [],
-      "files": [
-        {
-          "path": "src/registry/snap-rail/SnapRail.tsx",
-          "type": "registry:component",
-          "target": "components/snap-rail/SnapRail.tsx"
-        },
-        {
-          "path": "src/registry/snap-rail/create-snap-rail.ts",
-          "type": "registry:lib",
-          "target": "components/snap-rail/create-snap-rail.ts"
-        },
-        {
-          "path": "src/registry/snap-rail/motion.ts",
-          "type": "registry:lib",
-          "target": "components/snap-rail/motion.ts"
-        },
-        {
-          "path": "src/registry/snap-rail/snap-rail.css",
-          "type": "registry:file",
-          "target": "components/snap-rail/snap-rail.css"
-        }
-      ],
-      "meta": {
-        "media": {
-          "thumbnail": {
-            "alt": "A rounded draggable marker settling between labeled rail positions.",
-            "width": 720,
-            "height": 480,
-            "type": "image/jpeg",
-            "url": "https://modulo-maynkudu.vercel.app/media/snap-rail.jpg"
-          },
-          "video": {
-            "width": 720,
-            "height": 480,
-            "type": "video/mp4",
-            "duration": 4,
-            "url": "https://modulo-maynkudu.vercel.app/media/snap-rail.mp4"
-          }
-        }
-      },
-      "type": "registry:component"
-    },
-    {
-      "name": "liquid-cluster",
-      "title": "Apple Liquid Cluster",
-      "description": "A notification that splits into a card and Clear button through a liquid seam.",
-      "dependencies": [],
-      "registryDependencies": [],
-      "files": [
-        {
-          "path": "src/registry/liquid-cluster/LiquidCluster.tsx",
-          "type": "registry:component",
-          "target": "components/liquid-cluster/LiquidCluster.tsx"
-        },
-        {
-          "path": "src/registry/liquid-cluster/create-liquid-cluster.ts",
-          "type": "registry:lib",
-          "target": "components/liquid-cluster/create-liquid-cluster.ts"
-        },
-        {
-          "path": "src/registry/liquid-cluster/liquid-cluster.css",
-          "type": "registry:file",
-          "target": "components/liquid-cluster/liquid-cluster.css"
-        }
-      ],
-      "meta": {
-        "media": {
-          "thumbnail": {
-            "alt": "A notification rectangle separating into a message card and Clear button.",
-            "width": 720,
-            "height": 480,
-            "type": "image/jpeg",
-            "url": "https://modulo-maynkudu.vercel.app/media/liquid-cluster.jpg"
-          },
-          "video": {
-            "width": 720,
-            "height": 480,
-            "type": "video/mp4",
-            "duration": 4,
-            "url": "https://modulo-maynkudu.vercel.app/media/liquid-cluster.mp4"
-          }
-        }
-      },
-      "type": "registry:component"
-    },
-    {
       "name": "logo-refraction",
       "title": "Logo refraction",
       "description": "Metallic light across the black field, with an iridescent sweep and outline glint on the n.",
@@ -2177,9 +2038,7 @@
         "@base-ui/react@^1.9.0",
         "runeicons-react@^0.1.0"
       ],
-      "registryDependencies": [
-        "@modulo/elastic-slider"
-      ],
+      "registryDependencies": [],
       "files": [
         {
           "path": "src/registry/liquid-animations/LiquidProvider.tsx",
@@ -2210,6 +2069,16 @@
           "path": "src/registry/liquid-animations/LiquidScrollbar.tsx",
           "type": "registry:component",
           "target": "components/liquid-animations/LiquidScrollbar.tsx"
+        },
+        {
+          "path": "src/registry/liquid-animations/slider-controller.ts",
+          "type": "registry:lib",
+          "target": "components/liquid-animations/slider-controller.ts"
+        },
+        {
+          "path": "src/registry/liquid-animations/slider-math.ts",
+          "type": "registry:lib",
+          "target": "components/liquid-animations/slider-math.ts"
         },
         {
           "path": "src/registry/liquid-animations/liquid-motion.ts",

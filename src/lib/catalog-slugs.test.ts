@@ -8,7 +8,6 @@ import { getComponentMetadata, getComponentStructuredData } from "./seo";
 
 const renamedModules = [
   { name: "liquid-input", slug: "aftertype", category: "components", preview: "view" },
-  { name: "liquid-cluster", slug: "apple-liquid-cluster", category: "components", preview: "view" },
   { name: "sprite-racer", slug: "switchback", category: "pages", preview: "play" },
 ];
 

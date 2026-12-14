@@ -9,9 +9,6 @@ import { Nilkamal } from "@/registry/nilkamal/Nilkamal";
 import { Diwali26 } from "@/registry/diwali-26/Diwali26";
 import { RootInfection } from "@/registry/root-infection/RootInfection";
 import { TexturedGlass } from "@/registry/textured-glass/TexturedGlass";
-import { ElasticSliderDemo } from "./elastic-slider-demo";
-import { SnapRailDemo } from "./snap-rail-demo";
-import { LiquidClusterDemo } from "./liquid-cluster-demo";
 import { LiquidAnimationsDemo } from "./liquid-animations-demo";
 import { LogoRefractionDemo } from "./logo-refraction-demo";
 import { OverlayNavigationDemo } from "./overlay-navigation-demo";
@@ -91,9 +88,6 @@ const views = {
   "diwali-26": () => <Diwali26 className={styles.scene} fallback="/artwork/diwali-26.png" />,
   "root-infection": () => <RootInfection className={styles.scene} />,
   "textured-glass": () => <TexturedGlass className={styles.scene} src="/artwork/stay.jpeg" depthMap="/artwork/stay-depth.png" alt="A photograph through textured glass" />,
-  "elastic-slider": () => <div className={styles.controls}><ElasticSliderDemo /></div>,
-  "snap-rail": () => <div className={styles.controls}><SnapRailDemo /></div>,
-  "liquid-cluster": () => <div className={styles.controls}><LiquidClusterDemo /></div>,
   "liquid-animations": () => <div className={styles.controls}><LiquidAnimationsDemo /></div>,
   "logo-refraction": () => <div className={styles.controls}><LogoRefractionDemo /></div>,
   "liquid-text-reveal": LiquidTextDemo,
@@ -106,7 +100,7 @@ export function FullView({ name }: { name: ComponentName }) {
   const id = useId(), viewport = useRef<HTMLElement>(null);
   const View = views[name];
   if (name === "liquid-text-reveal" || name === "floating-action-dock" || name === "motion-controls" || name === "forma-visualizer") return <View />;
-  const control = name === "refractive-edge-carousel" || name === "ink-bleed" || name === "isometric-builds" || name === "dithered-slider" || name === "leaf-light" || name === "scenery-footer" || name === "gemini-image-preloader" || name === "morphing-reply-bar" || name === "pull-to-search" || name === "particle-reveal" || name === "ripple-transition" || name === "pull-theme-changer" || name === "elastic-slider" || name === "snap-rail" || name === "liquid-cluster" || name === "multi-step-download" || name === "inline-download" || name === "state-buttons" || name === "particle-feature-cards" || name === "thinking-state" || name === "liquid-glass" || name === "liquid-input" || name === "liquid-datepicker" || name === "cd-collection";
+  const control = name === "refractive-edge-carousel" || name === "ink-bleed" || name === "isometric-builds" || name === "dithered-slider" || name === "leaf-light" || name === "scenery-footer" || name === "gemini-image-preloader" || name === "morphing-reply-bar" || name === "pull-to-search" || name === "particle-reveal" || name === "ripple-transition" || name === "pull-theme-changer" || name === "multi-step-download" || name === "inline-download" || name === "state-buttons" || name === "particle-feature-cards" || name === "thinking-state" || name === "liquid-glass" || name === "liquid-input" || name === "liquid-datepicker" || name === "cd-collection";
   const scrollable = control || name === "circe" || name === "dot-orb" || name === "image-mosaic" || name === "halftone" || name === "liquid-gold" || name === "portrait-wave" || name === "eyespice" || name === "brick-noise" || name === "logo-refraction" || name === "liquid-animations" || name === "thermal-image" || name === "porsche-gt3rs";
   return <div className={styles.frame}>
     <main ref={viewport} id={id} className={`${styles.viewport} ${scrollable ? "liquid-scroll-viewport" : ""} ${control ? styles.controlViewport : ""} ${name === "logo-refraction" ? styles.logoViewport : ""} ${name === "liquid-animations" || name === "dot-orb" ? styles.liquidViewport : ""} ${name === "image-mosaic" ? styles.mosaicViewport : ""}`}><View /></main>

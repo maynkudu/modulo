@@ -189,57 +189,13 @@ export const harmonium = {
   ],
 } satisfies RegistryItem;
 
-export const elasticSlider = {
-  name: "elastic-slider" as const,
-  type: "registry:component",
-  title: "Elastic slider",
-  description: "A bounded slider with elastic endpoint stretch, rigid content, and interruptible settling.",
-  dependencies: [],
-  registryDependencies: [],
-  files: [
-    { path: "src/registry/elastic-slider/ElasticSlider.tsx", target: "components/elastic-slider/ElasticSlider.tsx", type: "registry:component" },
-    { path: "src/registry/elastic-slider/create-elastic-slider.ts", target: "components/elastic-slider/create-elastic-slider.ts", type: "registry:lib" },
-    { path: "src/registry/elastic-slider/slider-math.ts", target: "components/elastic-slider/slider-math.ts", type: "registry:lib" },
-    { path: "src/registry/elastic-slider/elastic-slider.css", target: "components/elastic-slider/elastic-slider.css", type: "registry:file" },
-  ],
-} satisfies RegistryItem;
-
-export const snapRail = {
-  name: "snap-rail" as const,
-  type: "registry:component",
-  title: "Snap rail",
-  description: "A draggable rail with velocity-projected detents and continuous spring retargeting.",
-  dependencies: [],
-  registryDependencies: [],
-  files: [
-    { path: "src/registry/snap-rail/SnapRail.tsx", target: "components/snap-rail/SnapRail.tsx", type: "registry:component" },
-    { path: "src/registry/snap-rail/create-snap-rail.ts", target: "components/snap-rail/create-snap-rail.ts", type: "registry:lib" },
-    { path: "src/registry/snap-rail/motion.ts", target: "components/snap-rail/motion.ts", type: "registry:lib" },
-    { path: "src/registry/snap-rail/snap-rail.css", target: "components/snap-rail/snap-rail.css", type: "registry:file" },
-  ],
-} satisfies RegistryItem;
-
-export const liquidCluster = {
-  name: "liquid-cluster" as const,
-  type: "registry:component",
-  title: "Apple Liquid Cluster",
-  description: "A notification that splits into a card and Clear button through a liquid seam.",
-  dependencies: [],
-  registryDependencies: [],
-  files: [
-    { path: "src/registry/liquid-cluster/LiquidCluster.tsx", target: "components/liquid-cluster/LiquidCluster.tsx", type: "registry:component" },
-    { path: "src/registry/liquid-cluster/create-liquid-cluster.ts", target: "components/liquid-cluster/create-liquid-cluster.ts", type: "registry:lib" },
-    { path: "src/registry/liquid-cluster/liquid-cluster.css", target: "components/liquid-cluster/liquid-cluster.css", type: "registry:file" },
-  ],
-} satisfies RegistryItem;
-
 export const liquidAnimations = {
   name: "liquid-animations" as const,
   type: "registry:component",
   title: "Liquid Animations",
   description: "Menus, tooltips and controls with liquid growth, rigid content and interruptible motion.",
   dependencies: ["@base-ui/react@^1.9.0", "runeicons-react@^0.1.0"],
-  registryDependencies: ["@modulo/elastic-slider"],
+  registryDependencies: [],
   files: [
     { path: "src/registry/liquid-animations/LiquidProvider.tsx", target: "components/liquid-animations/LiquidProvider.tsx", type: "registry:component" },
     { path: "src/registry/liquid-animations/LiquidSurface.tsx", target: "components/liquid-animations/LiquidSurface.tsx", type: "registry:component" },
@@ -247,6 +203,8 @@ export const liquidAnimations = {
     { path: "src/registry/liquid-animations/LiquidTrack.tsx", target: "components/liquid-animations/LiquidTrack.tsx", type: "registry:component" },
     { path: "src/registry/liquid-animations/LiquidSlider.tsx", target: "components/liquid-animations/LiquidSlider.tsx", type: "registry:component" },
     { path: "src/registry/liquid-animations/LiquidScrollbar.tsx", target: "components/liquid-animations/LiquidScrollbar.tsx", type: "registry:component" },
+    { path: "src/registry/liquid-animations/slider-controller.ts", target: "components/liquid-animations/slider-controller.ts", type: "registry:lib" },
+    { path: "src/registry/liquid-animations/slider-math.ts", target: "components/liquid-animations/slider-math.ts", type: "registry:lib" },
     { path: "src/registry/liquid-animations/liquid-motion.ts", target: "components/liquid-animations/liquid-motion.ts", type: "registry:lib" },
     { path: "src/registry/liquid-animations/liquid-geometry.ts", target: "components/liquid-animations/liquid-geometry.ts", type: "registry:lib" },
     { path: "src/registry/liquid-animations/liquid-animations.css", target: "components/liquid-animations/liquid-animations.css", type: "registry:file" },
@@ -716,24 +674,6 @@ export const catalogItems = [{
   keywords: ["glass", "liquid", "refraction", "reflection", "dispersion", "frost", "shader", "webgl", "lens", "typography", "image", "upload"],
   seoDescription: "A WebGL liquid glass lens for React. Refract, reflect, and soften rendered typography or images, with chromatic separation and subtle corner morphing. Preview four modes and install the component with an active Modulo key.",
   media: componentMedia({ name: liquidGlass.name, alt: "A liquid glass lens and tracking crosshair over a red editorial photograph.", height: 1260, outputHeight: 720, duration: 9.6 }),
-}, {
-  component: elasticSlider,
-  addedAt: "2026-11-09",
-  keywords: ["slider", "brightness", "elastic", "spring", "gesture", "keyboard", "controls"],
-  seoDescription: "A React slider with bounded stepped values, horizontal and vertical input, elastic endpoint stretch, keyboard controls, and reduced motion. Preview and install the independent TypeScript component.",
-  media: componentMedia({ name: elasticSlider.name, alt: "A vertical brightness slider stretching beyond its endpoint on a pale background.", height: 800 }),
-}, {
-  component: snapRail,
-  addedAt: "2026-11-09",
-  keywords: ["snap", "rail", "detents", "spring", "velocity", "drag", "gesture", "controls"],
-  seoDescription: "A React snap rail with projected release targets, labeled detents, re-grab continuity, keyboard selection, and reduced motion. Preview and install the independent TypeScript component.",
-  media: componentMedia({ name: snapRail.name, alt: "A rounded draggable marker settling between labeled rail positions.", height: 800 }),
-}, {
-  component: liquidCluster,
-  addedAt: "2026-11-09",
-  keywords: ["liquid", "notification", "clear", "buttons", "cluster", "merge", "separate", "geometry", "canvas", "controls"],
-  seoDescription: "A React notification that separates into a card and Clear action with a liquid seam, keyboard targets, reduced motion, and an opaque fallback. Preview and install the independent TypeScript component.",
-  media: componentMedia({ name: liquidCluster.name, alt: "A notification rectangle separating into a message card and Clear button.", height: 800 }),
 }, {
   component: logoRefraction,
   addedAt: "2026-11-10",

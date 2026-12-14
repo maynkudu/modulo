@@ -17,5 +17,3 @@ Observed mechanisms:
 - The account panel grows down and left from JD. The panel and avatar share their right edge. Its contents are Jane Doe, jane@example.com, Profile, Settings, Billing and Sign out.
 
 The clip includes camera pans and zooms. Its recorded pixel dimensions are not the original CSS dimensions. Source frames and transition strips are retained under `.plannotator/liquid-animations/`. The revised preview uses relative geometry measured from those frames. Original CSS values, icon paths, spring parameters and pixel parity remain unverified.
-
-Keep the existing Liquid Cluster implementation independent. Its displayed title will become Apple Liquid Cluster. The new module is Liquid Animations.

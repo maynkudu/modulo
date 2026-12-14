@@ -82,9 +82,6 @@ const specifications = [
   { name: "liquid-animations", flow: "liquid-account-retarget", pause: 8000, seek: .1, thumbnailSeek: 2, movePointer: false },
   { name: "overlay-navigation", flow: "overlay-navigation-open", pause: 8000, seek: 1.6, movePointer: false },
   { name: "logo-refraction", flow: "logo-refraction-sweep", pause: 12000, seek: .5, movePointer: false },
-  { name: "elastic-slider", flow: "elastic-slider-stretch", pause: 8000, seek: .3, movePointer: false },
-  { name: "snap-rail", flow: "snap-rail-retarget", pause: 8000, seek: .3, movePointer: false },
-  { name: "liquid-cluster", flow: "liquid-cluster-separate", pause: 8000, seek: .3, movePointer: false },
   { name: "2048", flow: "2048-merges", pause: 8000, seek: .4, movePointer: false },
   { name: "harmonium", flow: "harmonium-midi-lesson", pause: 5000, seek: 0, thumbnailSeek: 1.5, movePointer: false },
   { name: "textured-glass", flow: "textured-glass-light", pause: 6500, seek: 1, movePointer: false },
@@ -291,8 +288,6 @@ if (!encodeOnly) {
   .media-scene{width:100%!important;height:100%!important;min-height:0!important;aspect-ratio:auto!important}
   #root>.m5-studio{width:100%;height:100%;border-radius:0}
   .media-scene canvas{width:100%;height:100%}
-  .control-media{height:100%;background:#f7f8fa;color:#20242b;font-family:Inter,sans-serif;padding:32px;display:flex;flex-direction:column}
-  .control-media-stage{flex:1;display:flex;align-items:center;justify-content:center}.control-media-stage>.snap-rail{width:480px}.control-media-stage>.liquid-cluster{width:500px}
   .liquid-media{height:100%;padding:32px;box-sizing:border-box;background:#000;color:#e8e8e8;font-family:Inter,sans-serif;--font-sans:Inter,sans-serif;--foreground:#e8e8e8;--background:#000;--muted-foreground:#999}
   .liquid-media .liquid-demo-tabs{display:none}
   .liquid-media .liquid-demo{height:100%}.liquid-media .liquid-demo-stage{height:100%;min-height:0}
@@ -400,8 +395,6 @@ if (!encodeOnly) {
           { action: "click", selector: '[data-project-index="0"]' },
           { action: "pause", ms: 600 },
         ] : []),
-        ...(["elastic-slider", "snap-rail", "liquid-cluster"].includes(entry.component.name) ? [{ action: "key", key: "r" }] : []),
-        ...(["elastic-slider", "snap-rail", "liquid-cluster"].includes(entry.component.name) ? [{ action: "pause", ms: 2400 }, { action: "key", key: "0" }] : []),
         ...(specification.movePointer ? [{ action: "moveTo", selector: ".media-scene" }] : []),
         { action: "pause", ms: specification.pause },
       ],

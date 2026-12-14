@@ -17,9 +17,6 @@ import { TexturedGlass } from "../src/registry/textured-glass/TexturedGlass";
 import { Game2048, type Game2048Controller } from "../src/registry/2048/Game2048";
 import { Harmonium, type HarmoniumController } from "../src/registry/harmonium/Harmonium";
 import { demoScore } from "../src/registry/harmonium/score";
-import { ElasticSlider, type ElasticSliderController } from "../src/registry/elastic-slider/ElasticSlider";
-import { SnapRail, type SnapRailController } from "../src/registry/snap-rail/SnapRail";
-import { LiquidCluster, type LiquidClusterController } from "../src/registry/liquid-cluster/LiquidCluster";
 import { LiquidAnimationsDemo } from "../src/components/liquid-animations-demo";
 import { LogoRefraction } from "../src/registry/logo-refraction/LogoRefraction";
 
@@ -211,28 +208,9 @@ function gameReady(controller: Game2048Controller | null) {
   }, 1000);
 }
 
-let capturedControl: ElasticSliderController | SnapRailController | LiquidClusterController | null = null;
-function controlReady(controller: ElasticSliderController | SnapRailController | LiquidClusterController | null) {
-  capturedControl = controller;
-  if (!controller) return;
-  markReady(controller);
-}
-window.addEventListener("modulo-media-replay", () => capturedControl?.replay());
-window.addEventListener("keydown", event => { if (event.key === "r") capturedControl?.replay(); });
-window.addEventListener("keydown", event => {
-  if (event.key !== "0" || !capturedControl) return;
-  if ("select" in capturedControl) capturedControl.select("center");
-  else if ("setSeparation" in capturedControl) capturedControl.setSeparation(0);
-  else capturedControl.update({ label: "Brightness", value: 65, onValueChange: () => {}, orientation: "vertical" });
-});
 window.addEventListener("modulo-media-time", () => {
   if (document.activeElement instanceof HTMLElement && document.activeElement.closest(".inline-download,.liquid-media")) document.activeElement.blur();
 });
-const railDetents = [{ id: "left", label: "Left", position: 0 }, { id: "center", label: "Center", position: 50 }, { id: "right", label: "Right", position: 100 }];
-const clusterItems = [
-  { id: "notification", label: "Design review", content: <span style={{ display: "grid", gap: 6 }}><span style={{ fontSize: 11, color: "#777" }}>Messages</span><strong style={{ fontSize: 14 }}>Design review</strong><span style={{ fontSize: 12 }}>The updated preview is ready.</span></span> },
-  { id: "clear", label: "Clear" },
-];
 
 function NavigationCapture() {
   useEffect(() => { document.body.dataset.ready = "true"; }, []);
@@ -583,11 +561,6 @@ function MediaPreview() {
   }
   if (name === "logo-refraction") {
     return <LogoRefraction className="media-scene" src="__LOGO_REFRACTION_IMAGE__" alt="The complete maynkudu logo" onReady={markReady} />;
-  }
-  if (name === "elastic-slider" || name === "snap-rail" || name === "liquid-cluster") {
-    return <section className="control-media"><div className="control-media-stage">
-      {name === "elastic-slider" ? <ElasticSlider label="Brightness" defaultValue={65} orientation="vertical" onReady={controlReady} /> : name === "snap-rail" ? <SnapRail ariaLabel="Placement" detents={railDetents} defaultSelectedId="center" onReady={controlReady} /> : <LiquidCluster ariaLabel="Notification actions" layout="notification" items={clusterItems} defaultSeparation={0} onReady={controlReady} />}
-    </div></section>;
   }
   if (name === "2048") {
     return <Game2048 className="media-scene" seed={2048} initialBoard={gameBoard} initialScore={1832} storageKey={null} enableAudio={false} onReady={gameReady} />;
