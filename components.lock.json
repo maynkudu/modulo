@@ -1965,11 +1965,11 @@
     {
       "name": "pocket",
       "repository": "maynkudu/modulo-pocket",
-      "revision": "d381097850fa084d694378c1ba21f2d77811ede5",
+      "revision": "e3335d8daeeaf1442bb418c139b43eb560a2f7f7",
       "files": [
         {
           "path": "art/assets.json",
-          "sha256": "a8ca4efc436d7f00ab48044435ff972edc602fc46b52e75ed8f1709aa5d92565"
+          "sha256": "d976491f9606c4f519e4ea867c59bfb11ed1a584632ede088261cf3808f4ac2f"
         },
         {
           "path": "art/route.ts",
@@ -1981,7 +1981,11 @@
         },
         {
           "path": "client.tsx",
-          "sha256": "2b0ac26e3efdc61dbc3896a524802b139edba60ade9719d7bd012287c8659268"
+          "sha256": "60221a23c7124bffb7aa374f789cdb1e8e099d978c67467f10214faa441367d9"
+        },
+        {
+          "path": "coast.ts",
+          "sha256": "9262e3a2dc99dfa539f6e8f6dfccb3127439ea4fde876577f098b5b5276b1372"
         },
         {
           "path": "controls.tsx",
@@ -1992,12 +1996,16 @@
           "sha256": "9c8181ad72e76ec4a9c08bb0ee000c92a894e37f53424696644a6f1be61e7c8f"
         },
         {
+          "path": "depth.tsx",
+          "sha256": "f3387ea6cd7f4708e2e93a971533089351c6e1ca43d34be556bc2e5da90c823f"
+        },
+        {
           "path": "disc.ts",
           "sha256": "4b029ffa0addddaaf4a9b77f9653bead59ab8ac89d0bda781f6c122e22de517f"
         },
         {
           "path": "edit-sequence.ts",
-          "sha256": "e57cd3bcdde720f20e1c91f96b726a04a631e42013b8a5ba2a49790feb7b3c59"
+          "sha256": "39bceedaf0488034dd8d681b13c8eda696786a332336abfad31626689ea1644a"
         },
         {
           "path": "eye-art.ts",
@@ -2005,23 +2013,31 @@
         },
         {
           "path": "eye-edit.tsx",
-          "sha256": "d862f3b9eba5027839dc587464fed4cad08a2e86cf4613296ad8591a6cd393f8"
+          "sha256": "df46d158adbfe77f7513acac9514aead7de18f0d651f0e5ec9b6229538fb080a"
+        },
+        {
+          "path": "ink-motion.ts",
+          "sha256": "28e1e2bf35c3af228af9ec4b8f79d3e47731282143654c02ed27216a3eeafe12"
         },
         {
           "path": "page.tsx",
           "sha256": "99cec5ead033401829e9b38c30bd26e63e35f52afcf7cef88b7b3895e66c8de7"
         },
         {
+          "path": "pattern.tsx",
+          "sha256": "752171293ba25be6c0ecc40ce691c2e6988980b0e8bde1248cccd2fa007f3816"
+        },
+        {
           "path": "photos.md",
-          "sha256": "7d97db733ab3f4eb6a372eb9d57d8bceb89b367fd19bc4295e2c5de3908a0112"
+          "sha256": "9a8c2caa50e5ec8c5fef6f127436854179a9f66aff3f0931b12f42d488954141"
         },
         {
           "path": "play.tsx",
-          "sha256": "9cbdd091d6762a7e02741b14c4656e64ed84f617f0821f0dfcb7a996c0871887"
+          "sha256": "b6d6084d5a7b72be7d7eb40db22d62fc9b75bc9239afe47d775fcf6811c1b7c2"
         },
         {
           "path": "playback.ts",
-          "sha256": "baba7e728c5b698ac61ec223d6ef0ec8b968e060d60c5c3a57d4a6f964d8b2cc"
+          "sha256": "bf74b373dc4b50fc531bb5f1fd8e26ab6d1378e9ba727e58f2bb913f8ad31d18"
         },
         {
           "path": "player-motion.css",
@@ -2037,7 +2053,11 @@
         },
         {
           "path": "pocket.tsx",
-          "sha256": "d2296aba2a91abbf45b39046de6e484226960e491c78bfdc4de8ce07520b87e3"
+          "sha256": "b9ba0b2bf83b2716c4559ff6517c05d90a5c945cc0671de9c71b1eb69d240b44"
+        },
+        {
+          "path": "pressing.ts",
+          "sha256": "94f456310ae5e0decdb92f26473239d1dbb84043a5cc7bc00e98398707ef0a37"
         },
         {
           "path": "print.ts",
@@ -2048,6 +2068,14 @@
           "sha256": "f8f8c72f4cf981b54c8661cb6693c0d2cd0ae11f42f54bd85f0d8882713e787d"
         },
         {
+          "path": "ravens.ts",
+          "sha256": "01970033306013d90517713729270d997f9eadad67c22192fae92aa43c8e4388"
+        },
+        {
+          "path": "remix.css",
+          "sha256": "62e6a7af2cc4e6fbc1ba6e0101add20ed28f697d16d5610506ec5271d37916a9"
+        },
+        {
           "path": "routes/page.tsx",
           "sha256": "006357a63106439931fbb2d9e980d67e882ade3a17c2b0b51633b64b1ec69b2a"
         },
@@ -2056,12 +2084,20 @@
           "sha256": "a5ae9d46af7830074e7cf787348eba45f9c4807483279a58f0d9da4599f73ce4"
         },
         {
+          "path": "sleeve-art.ts",
+          "sha256": "6c32ac4d26b46503eb7227994ed8f5c97b78d651df80c93906c8e5b7983c77ed"
+        },
+        {
           "path": "sound-edit.ts",
-          "sha256": "d58162322f69103c52e5a819e547f0c48fd55a8882b34c738f57a42a66f2c5c2"
+          "sha256": "20389ae7523440a5f1ce047cf5685a9693c2f250358db631e773e6572371e65f"
+        },
+        {
+          "path": "spin.ts",
+          "sha256": "6e811efac451ab221caca3a07968b82a56adf2bc2d5cb4a3d14cb7bb0a779a03"
         },
         {
           "path": "studio.css",
-          "sha256": "5a8e7d2d36d0f425463e093e65d267b8540330cd5085688927ac4feaf492d9f8"
+          "sha256": "051fb614f7caa2723bf3bccc5ff9b44da83cee00f8adb4da0f6466ebe6913a01"
         },
         {
           "path": "studio.tsx",

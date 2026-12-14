@@ -2917,7 +2917,9 @@
         "lenis@^1.3.27",
         "runeicons-react@^0.1.1",
         "pixel-colors@1.1.0",
-        "@maynkudu/hooks@0.11.0"
+        "@maynkudu/hooks@0.11.0",
+        "three@^0.186.0",
+        "@types/three@^0.186.0"
       ],
       "registryDependencies": [],
       "files": [
@@ -2942,6 +2944,11 @@
           "target": "app/pocket/client.tsx"
         },
         {
+          "path": "src/registry/pocket/coast.ts",
+          "type": "registry:file",
+          "target": "app/pocket/coast.ts"
+        },
+        {
           "path": "src/registry/pocket/controls.tsx",
           "type": "registry:file",
           "target": "app/pocket/controls.tsx"
@@ -2950,6 +2957,11 @@
           "path": "src/registry/pocket/cursor.tsx",
           "type": "registry:file",
           "target": "app/pocket/cursor.tsx"
+        },
+        {
+          "path": "src/registry/pocket/depth.tsx",
+          "type": "registry:file",
+          "target": "app/pocket/depth.tsx"
         },
         {
           "path": "src/registry/pocket/disc.ts",
@@ -2972,9 +2984,19 @@
           "target": "app/pocket/eye-edit.tsx"
         },
         {
+          "path": "src/registry/pocket/ink-motion.ts",
+          "type": "registry:file",
+          "target": "app/pocket/ink-motion.ts"
+        },
+        {
           "path": "src/registry/pocket/page.tsx",
           "type": "registry:file",
           "target": "app/pocket/page.tsx"
+        },
+        {
+          "path": "src/registry/pocket/pattern.tsx",
+          "type": "registry:file",
+          "target": "app/pocket/pattern.tsx"
         },
         {
           "path": "src/registry/pocket/photos.md",
@@ -3012,6 +3034,11 @@
           "target": "app/pocket/pocket.tsx"
         },
         {
+          "path": "src/registry/pocket/pressing.ts",
+          "type": "registry:file",
+          "target": "app/pocket/pressing.ts"
+        },
+        {
           "path": "src/registry/pocket/print.ts",
           "type": "registry:file",
           "target": "app/pocket/print.ts"
@@ -3020,6 +3047,16 @@
           "path": "src/registry/pocket/projects.tsx",
           "type": "registry:file",
           "target": "app/pocket/projects.tsx"
+        },
+        {
+          "path": "src/registry/pocket/ravens.ts",
+          "type": "registry:file",
+          "target": "app/pocket/ravens.ts"
+        },
+        {
+          "path": "src/registry/pocket/remix.css",
+          "type": "registry:file",
+          "target": "app/pocket/remix.css"
         },
         {
           "path": "src/registry/pocket/routes/page.tsx",
@@ -3032,9 +3069,19 @@
           "target": "app/pocket/score-worker.ts"
         },
         {
+          "path": "src/registry/pocket/sleeve-art.ts",
+          "type": "registry:file",
+          "target": "app/pocket/sleeve-art.ts"
+        },
+        {
           "path": "src/registry/pocket/sound-edit.ts",
           "type": "registry:file",
           "target": "app/pocket/sound-edit.ts"
+        },
+        {
+          "path": "src/registry/pocket/spin.ts",
+          "type": "registry:file",
+          "target": "app/pocket/spin.ts"
         },
         {
           "path": "src/registry/pocket/studio.css",
