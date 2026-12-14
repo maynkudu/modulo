@@ -3026,6 +3026,170 @@
       "type": "registry:component"
     },
     {
+      "name": "pocket",
+      "title": "Pocket",
+      "description": "Explore Mayank's projects on a pocket player and make a poster in Print studio.",
+      "dependencies": [
+        "gsap@^3.15.1",
+        "lenis@^1.3.27",
+        "runeicons-react@^0.1.1",
+        "pixel-colors@1.1.0",
+        "@maynkudu/hooks@0.11.0"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/pocket/art/assets.json",
+          "type": "registry:file",
+          "target": "app/pocket-assets/[name]/assets.json"
+        },
+        {
+          "path": "src/registry/pocket/art/route.ts",
+          "type": "registry:file",
+          "target": "app/pocket-assets/[name]/route.ts"
+        },
+        {
+          "path": "src/registry/pocket/brush.tsx",
+          "type": "registry:file",
+          "target": "app/pocket/brush.tsx"
+        },
+        {
+          "path": "src/registry/pocket/client.tsx",
+          "type": "registry:file",
+          "target": "app/pocket/client.tsx"
+        },
+        {
+          "path": "src/registry/pocket/controls.tsx",
+          "type": "registry:file",
+          "target": "app/pocket/controls.tsx"
+        },
+        {
+          "path": "src/registry/pocket/cursor.tsx",
+          "type": "registry:file",
+          "target": "app/pocket/cursor.tsx"
+        },
+        {
+          "path": "src/registry/pocket/disc.ts",
+          "type": "registry:file",
+          "target": "app/pocket/disc.ts"
+        },
+        {
+          "path": "src/registry/pocket/edit-sequence.ts",
+          "type": "registry:file",
+          "target": "app/pocket/edit-sequence.ts"
+        },
+        {
+          "path": "src/registry/pocket/eye-art.ts",
+          "type": "registry:file",
+          "target": "app/pocket/eye-art.ts"
+        },
+        {
+          "path": "src/registry/pocket/eye-edit.tsx",
+          "type": "registry:file",
+          "target": "app/pocket/eye-edit.tsx"
+        },
+        {
+          "path": "src/registry/pocket/page.tsx",
+          "type": "registry:file",
+          "target": "app/pocket/page.tsx"
+        },
+        {
+          "path": "src/registry/pocket/photos.md",
+          "type": "registry:file",
+          "target": "app/pocket/photos.md"
+        },
+        {
+          "path": "src/registry/pocket/play.tsx",
+          "type": "registry:file",
+          "target": "app/pocket/play.tsx"
+        },
+        {
+          "path": "src/registry/pocket/playback.ts",
+          "type": "registry:file",
+          "target": "app/pocket/playback.ts"
+        },
+        {
+          "path": "src/registry/pocket/player-motion.css",
+          "type": "registry:file",
+          "target": "app/pocket/player-motion.css"
+        },
+        {
+          "path": "src/registry/pocket/player.tsx",
+          "type": "registry:file",
+          "target": "app/pocket/player.tsx"
+        },
+        {
+          "path": "src/registry/pocket/pocket.css",
+          "type": "registry:file",
+          "target": "app/pocket/pocket.css"
+        },
+        {
+          "path": "src/registry/pocket/pocket.tsx",
+          "type": "registry:file",
+          "target": "app/pocket/pocket.tsx"
+        },
+        {
+          "path": "src/registry/pocket/print.ts",
+          "type": "registry:file",
+          "target": "app/pocket/print.ts"
+        },
+        {
+          "path": "src/registry/pocket/projects.tsx",
+          "type": "registry:file",
+          "target": "app/pocket/projects.tsx"
+        },
+        {
+          "path": "src/registry/pocket/routes/page.tsx",
+          "type": "registry:file",
+          "target": "app/pocket/[...slug]/page.tsx"
+        },
+        {
+          "path": "src/registry/pocket/score-worker.ts",
+          "type": "registry:file",
+          "target": "app/pocket/score-worker.ts"
+        },
+        {
+          "path": "src/registry/pocket/sound-edit.ts",
+          "type": "registry:file",
+          "target": "app/pocket/sound-edit.ts"
+        },
+        {
+          "path": "src/registry/pocket/studio.css",
+          "type": "registry:file",
+          "target": "app/pocket/studio.css"
+        },
+        {
+          "path": "src/registry/pocket/studio.tsx",
+          "type": "registry:file",
+          "target": "app/pocket/studio.tsx"
+        },
+        {
+          "path": "src/registry/pocket/work.ts",
+          "type": "registry:file",
+          "target": "app/pocket/work.ts"
+        }
+      ],
+      "meta": {
+        "media": {
+          "thumbnail": {
+            "alt": "The player switches from SETU to Modulo and back beside a stack of illustrated prints.",
+            "width": 720,
+            "height": 450,
+            "type": "image/jpeg",
+            "url": "https://modulo-maynkudu.vercel.app/media/pocket.jpg"
+          },
+          "video": {
+            "width": 720,
+            "height": 450,
+            "type": "video/mp4",
+            "duration": 5,
+            "url": "https://modulo-maynkudu.vercel.app/media/pocket.mp4"
+          }
+        }
+      },
+      "type": "registry:page"
+    },
+    {
       "name": "xernia",
       "title": "XERNIA",
       "description": "Shop wedding clothes and everyday pieces, save a look and try it through checkout.",

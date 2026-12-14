@@ -36,6 +36,7 @@ for (let index = 0; index < args.length; index++) {
 if (dryRun && encodeOnly) throw new Error("--dry-run and --encode-only cannot be combined.");
 
 const specifications = [
+  { name: "pocket", flow: "pocket-player-next-return", pause: 6000, seek: 1, thumbnailSeek: .2, movePointer: false },
   { name: "xernia", flow: "xernia-veil-detail-return", pause: 6000, seek: 1, thumbnailSeek: .1, movePointer: false },
   { name: "episode", flow: "episode-fan-index-return", pause: 6000, seek: 1, thumbnailSeek: .1, movePointer: false },
   { name: "dithered-glow-transition", flow: "dithered-glow-reveal-return", pause: 5800, seek: 0, thumbnailSeek: .94, movePointer: false },
@@ -127,12 +128,27 @@ const ffmpeg = process.env.FFMPEG_PATH ?? "ffmpeg";
 const ffprobe = process.env.FFPROBE_PATH ?? "ffprobe";
 await mkdir(workspace, { recursive: true });
 const previewPath = resolve(workspace, "capture.html");
+const pocketPreviewPath = resolve(workspace, "pocket.html");
 const storePreviewPath = resolve(workspace, "stores.html");
 const cloudcoilPreviewPath = resolve(workspace, "cloudcoil.html");
 const pondPreviewPath = resolve(workspace, "pond.html");
 const isometricPreviewPath = resolve(workspace, "isometric-builds.html");
 const configPath = resolve(workspace, "webreel.config.json");
 if (!encodeOnly) {
+  if (captures.some(({ entry }) => entry.component.name === "pocket")) {
+    execFileSync("bun", ["build", "scripts/pocket-media-entry.tsx", "--external=/pocket-assets/*", "--target=browser", "--format=esm", "--production", "--outdir=" + bundle], { cwd: root });
+    const assets: Record<string, string> = JSON.parse(await readFile(resolve(root, "src/registry/pocket/art/assets.json"), "utf8"));
+    const directory = resolve(workspace, "pocket-assets");
+    await mkdir(directory, { recursive: true });
+    for (const [name, data] of Object.entries(assets)) {
+      if (!/^[\w-]+\.(webp|png|svg|woff2)$/.test(name)) throw new Error("Invalid Pocket asset");
+      await writeFile(resolve(directory, name), Buffer.from(data, "base64"));
+    }
+    const js = await readFile(resolve(bundle, "pocket-media-entry.js"), "utf8");
+    const css = await readFile(resolve(bundle, "pocket-media-entry.css"), "utf8");
+    const clock = await readFile(resolve(root, "scripts/media-capture-clock.js"), "utf8");
+    await writeFile(pocketPreviewPath, `<!doctype html><meta charset="utf-8"><style>${css.replaceAll("/pocket-assets/", "./pocket-assets/")}body{overflow:hidden}.pocket .hero .papers{top:60%;width:12vw}.pocket .hero .intro{bottom:3svh}</style><body><div id="root"></div><script>${clock}</script><script type="module">${js.replaceAll("/pocket-assets/", "./pocket-assets/").replaceAll("</script", "<\\/script")}</script></body>`);
+  }
   if (stores.length) {
     execFileSync("bun", ["build", "scripts/store-media-entry.tsx", "--target=browser", "--format=esm", "--production", "--outdir=" + bundle], { cwd: root, stdio: "inherit" });
     const javascript = await readFile(resolve(bundle, "store-media-entry.js"), "utf8");
@@ -202,7 +218,7 @@ if (!encodeOnly) {
     const safeScript = javascript.replaceAll("</script", "<\\/script");
     await writeFile(previewPath, `<!doctype html><html lang="en"><meta charset="utf-8"><title>Dithered slider capture</title><style>@font-face{font-family:Stack;src:url(data:font/woff2;base64,${font.toString("base64")});font-weight:200 700}html,body,#root{margin:0;width:100%;height:100%;overflow:hidden;--font-stack-notch:Stack;background:#f3e3c5}${css}</style><body><div id="root"></div><script>${clock}</script><script type="module">${safeScript}</script></body></html>`);
   }
-  if (stores.length !== captures.length && !referenceOnly && selectedComponent !== "cloudcoil" && selectedComponent !== "solas-tf" && selectedComponent !== "pond" && selectedComponent !== "leaf-light" && selectedComponent !== "dithered-slider" && selectedComponent !== "isometric-builds") {
+  if (selectedComponent !== "pocket" && stores.length !== captures.length && !referenceOnly && selectedComponent !== "cloudcoil" && selectedComponent !== "solas-tf" && selectedComponent !== "pond" && selectedComponent !== "leaf-light" && selectedComponent !== "dithered-slider" && selectedComponent !== "isometric-builds") {
   execFileSync("bun", ["build", "scripts/component-media-preview.tsx", "--target=browser", "--format=esm", "--production", `--outdir=${bundle}`], {
     cwd: root, stdio: "inherit",
   });
@@ -354,9 +370,9 @@ if (!encodeOnly) {
     defaultDelay: 0,
     theme: { cursor: { size: 1 } },
     videos: Object.fromEntries(captures.map(({ entry, specification }) => [specification.flow, {
-      url: `${pathToFileURL(isStore(entry.component.name) ? storePreviewPath : entry.component.name === "cloudcoil" ? cloudcoilPreviewPath : entry.component.name === "pond" ? pondPreviewPath : entry.component.name === "isometric-builds" ? isometricPreviewPath : previewPath).href}?component=${entry.component.name}`,
+      url: `${pathToFileURL(entry.component.name === "pocket" ? pocketPreviewPath : isStore(entry.component.name) ? storePreviewPath : entry.component.name === "cloudcoil" ? cloudcoilPreviewPath : entry.component.name === "pond" ? pondPreviewPath : entry.component.name === "isometric-builds" ? isometricPreviewPath : previewPath).href}?component=${entry.component.name}`,
       output: `${entry.component.name}.mp4`,
-      viewport: isStore(entry.component.name) ? { width: 1440, height: 900 } : { width: entry.media.video.width, height: entry.media.video.height },
+      viewport: entry.component.name === "pocket" || isStore(entry.component.name) ? { width: 1440, height: 900 } : { width: entry.media.video.width, height: entry.media.video.height },
       fps,
       waitFor: "body[data-ready=true]",
       steps: [

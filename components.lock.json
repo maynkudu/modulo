@@ -2228,6 +2228,117 @@
           "sha256": "11fd4ae125d97fb4cd6e391aa8f5cc1db214f42453c3b2c158cacfc20a7bf154"
         }
       ]
+    },
+    {
+      "name": "pocket",
+      "repository": "maynkudu/modulo-pocket",
+      "revision": "d381097850fa084d694378c1ba21f2d77811ede5",
+      "files": [
+        {
+          "path": "art/assets.json",
+          "sha256": "a8ca4efc436d7f00ab48044435ff972edc602fc46b52e75ed8f1709aa5d92565"
+        },
+        {
+          "path": "art/route.ts",
+          "sha256": "24214308af7430cf6f8f71868847c22ff54796cedb910a2a3a2fce53e767c502"
+        },
+        {
+          "path": "brush.tsx",
+          "sha256": "27fee17312aed94b5492bfd01534bfae033e65b7e145f0d4693e6e572fdd9af4"
+        },
+        {
+          "path": "client.tsx",
+          "sha256": "2b0ac26e3efdc61dbc3896a524802b139edba60ade9719d7bd012287c8659268"
+        },
+        {
+          "path": "controls.tsx",
+          "sha256": "49bf88d70ffeb760ffb48e494d941cfbe97b34dc08bd2cb5a5453f90609b6176"
+        },
+        {
+          "path": "cursor.tsx",
+          "sha256": "9c8181ad72e76ec4a9c08bb0ee000c92a894e37f53424696644a6f1be61e7c8f"
+        },
+        {
+          "path": "disc.ts",
+          "sha256": "4b029ffa0addddaaf4a9b77f9653bead59ab8ac89d0bda781f6c122e22de517f"
+        },
+        {
+          "path": "edit-sequence.ts",
+          "sha256": "e57cd3bcdde720f20e1c91f96b726a04a631e42013b8a5ba2a49790feb7b3c59"
+        },
+        {
+          "path": "eye-art.ts",
+          "sha256": "b927c95cab71ac427b45ef02c1fc01d6dd3988530232ec964d0d76a563a4f66c"
+        },
+        {
+          "path": "eye-edit.tsx",
+          "sha256": "d862f3b9eba5027839dc587464fed4cad08a2e86cf4613296ad8591a6cd393f8"
+        },
+        {
+          "path": "page.tsx",
+          "sha256": "99cec5ead033401829e9b38c30bd26e63e35f52afcf7cef88b7b3895e66c8de7"
+        },
+        {
+          "path": "photos.md",
+          "sha256": "7d97db733ab3f4eb6a372eb9d57d8bceb89b367fd19bc4295e2c5de3908a0112"
+        },
+        {
+          "path": "play.tsx",
+          "sha256": "9cbdd091d6762a7e02741b14c4656e64ed84f617f0821f0dfcb7a996c0871887"
+        },
+        {
+          "path": "playback.ts",
+          "sha256": "baba7e728c5b698ac61ec223d6ef0ec8b968e060d60c5c3a57d4a6f964d8b2cc"
+        },
+        {
+          "path": "player-motion.css",
+          "sha256": "9f1b1344ce54aa08583cc4b1de6290439f850a01554a0daf884b958a49884bfc"
+        },
+        {
+          "path": "player.tsx",
+          "sha256": "5f342313df5c69a48664a3e15e7604ae7a791536d707d005e7c24d87e7f39781"
+        },
+        {
+          "path": "pocket.css",
+          "sha256": "b42b6beb14e16df77862961df482c5725bfc587e1af62d6060a36dbaac400cff"
+        },
+        {
+          "path": "pocket.tsx",
+          "sha256": "d2296aba2a91abbf45b39046de6e484226960e491c78bfdc4de8ce07520b87e3"
+        },
+        {
+          "path": "print.ts",
+          "sha256": "6ca4f18d97bfb9b9ca8a70231c56305e8eec1f1762ceb7919fe99fadd18e8e84"
+        },
+        {
+          "path": "projects.tsx",
+          "sha256": "f8f8c72f4cf981b54c8661cb6693c0d2cd0ae11f42f54bd85f0d8882713e787d"
+        },
+        {
+          "path": "routes/page.tsx",
+          "sha256": "006357a63106439931fbb2d9e980d67e882ade3a17c2b0b51633b64b1ec69b2a"
+        },
+        {
+          "path": "score-worker.ts",
+          "sha256": "a5ae9d46af7830074e7cf787348eba45f9c4807483279a58f0d9da4599f73ce4"
+        },
+        {
+          "path": "sound-edit.ts",
+          "sha256": "d58162322f69103c52e5a819e547f0c48fd55a8882b34c738f57a42a66f2c5c2"
+        },
+        {
+          "path": "studio.css",
+          "sha256": "5a8e7d2d36d0f425463e093e65d267b8540330cd5085688927ac4feaf492d9f8"
+        },
+        {
+          "path": "studio.tsx",
+          "sha256": "c0b3ca891772aa8ea49d9430862b2b37d76d300112cd11d4504620d6fd22b4f2"
+        },
+        {
+          "path": "work.ts",
+          "sha256": "2dca1a0ab81065f346c6f7209f09e22f1e20bea128bd8d3912b3532173303f4d"
+        }
+      ]
     }
   ]
 }

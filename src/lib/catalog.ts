@@ -1,3 +1,4 @@
+import { pocket } from "./pocket-catalog";
 import { morphingReplyBar, pullToSearch, particleReveal, rippleTransition, pullThemeChanger } from "./reference-components";
 export { morphingReplyBar, pullToSearch, particleReveal, rippleTransition, pullThemeChanger } from "./reference-components";
 import type { RegistryItem } from "shadcn/schema";
@@ -810,6 +811,14 @@ export const catalogItems = [{
 }] satisfies CatalogItem[];
 
 export const pageCatalogItems = [
+  {
+    component: pocket,
+    group: "Portfolios",
+    addedAt: "2026-12-14",
+    keywords: ["page", "portfolio", "maynkudu", "player", "poster", "print studio", "illustration"],
+    seoDescription: "Browse Mayank's design and development projects, customize an illustrated poster and play a short animated edit in Pocket.",
+    media: componentMedia({ name: pocket.name, outputHeight: 450, duration: 5, alt: "The player switches from SETU to Modulo and back beside a stack of illustrated prints." }),
+  },
   {
     component: xernia,
     group: "Portfolios",
