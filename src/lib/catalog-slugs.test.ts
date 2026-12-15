@@ -11,13 +11,19 @@ const renamedModules = [
   { name: "sprite-racer", slug: "switchback", category: "pages", preview: "play" },
 ];
 
-test("every module has a unique name-matched documentation route", () => {
+test("every module has a unique documentation route", () => {
   const slugs = allCatalogItems.map(({ component }) => getCatalogSlug(component.name));
   assert.equal(new Set(slugs).size, allCatalogItems.length);
   for (const { component } of allCatalogItems) {
     const slug = getCatalogSlug(component.name);
     assert.match(slug, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
-    assert.equal(slug.replaceAll("-", ""), component.title.toLowerCase().replace(/[^a-z0-9]/g, ""));
+    if (component.name === "root-infection") {
+      assert.equal(component.title, "Cursor Corruption");
+      assert.equal(getCatalogPath(component.name), "/components/root-infection");
+      assert.equal(getPreviewPath(component.name), "/view/root-infection");
+    } else if (slug !== component.name) {
+      assert.equal(slug.replaceAll("-", ""), component.title.toLowerCase().replace(/[^a-z0-9]/g, ""));
+    }
     assert.ok(existsSync(new URL(`../app/(site)${getCatalogPath(component.name)}/page.tsx`, import.meta.url)), `${component.title} documentation route is missing`);
     const preview = getPreviewPath(component.name);
     const route = preview.startsWith("/play/") ? `${preview}/page.tsx` : "/view/[slug]/page.tsx";

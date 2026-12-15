@@ -12,7 +12,7 @@ import { createRoot } from "react-dom/client";
 import { GardenCanvas } from "../src/registry/interactive-art/examples/GardenCanvas";
 import { Nilkamal } from "../src/registry/nilkamal/Nilkamal";
 import { Diwali26, type Diwali26Controller, type FrameState } from "../src/registry/diwali-26/Diwali26";
-import { RootInfection } from "../src/registry/root-infection/RootInfection";
+import { CursorCorruptionShot } from "../src/registry/root-infection/CursorCorruptionShot";
 import { TexturedGlass } from "../src/registry/textured-glass/TexturedGlass";
 import { Game2048, type Game2048Controller } from "../src/registry/2048/Game2048";
 import { Harmonium, type HarmoniumController } from "../src/registry/harmonium/Harmonium";
@@ -572,7 +572,9 @@ function MediaPreview() {
     return <Diwali26 className="media-scene" enableAudio={false} onReady={diwaliReady} onFrame={diwaliFrame} />;
   }
   if (name === "root-infection") {
-    return <RootInfection className="media-scene" enableAudio={false} onReady={markReady} />;
+    return <section className="cursor-corruption-media">
+      <CursorCorruptionShot onReady={() => markReady(true)} />
+    </section>;
   }
   if (name === "nilkamal") {
     return <Nilkamal className="media-scene" weather="rain" enableAudio={false} onReady={markReady} />;

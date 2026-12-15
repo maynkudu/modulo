@@ -63,8 +63,8 @@ export const interactiveArt = {
 export const rootInfection = {
   name: "root-infection" as const,
   type: "registry:component",
-  title: "Root Infection",
-  description: "Stay still. Roots grow from your cursor and spread across the page.",
+  title: "Cursor Corruption",
+  description: "Leave your cursor still. Cut through roots, tear down webs or stitch the letters back together.",
   dependencies: [],
   registryDependencies: [],
   files: [
@@ -78,6 +78,11 @@ export const rootInfection = {
     { path: "src/registry/root-infection/rendering/renderer.ts", target: "components/root-infection/rendering/renderer.ts", type: "registry:lib" },
     { path: "src/registry/root-infection/rendering/root-geometry.ts", target: "components/root-infection/rendering/root-geometry.ts", type: "registry:lib" },
     { path: "src/registry/root-infection/audio/sound-engine.ts", target: "components/root-infection/audio/sound-engine.ts", type: "registry:lib" },
+    { path: "src/registry/root-infection/CursorCorruption.tsx", target: "components/root-infection/CursorCorruption.tsx", type: "registry:component" },
+    { path: "src/registry/root-infection/CursorCorruption.module.css", target: "components/root-infection/CursorCorruption.module.css", type: "registry:file" },
+    ...["engine/corruption.ts", "effects/scene.ts", "effects/roots.ts", "effects/webs.ts", "effects/surfaces.ts", "effects/colonies.ts", "effects/fabric.ts", "effects/digital.ts"].map(file => ({
+      path: `src/registry/root-infection/${file}`, target: `components/root-infection/${file}`, type: "registry:lib" as const,
+    })),
   ],
 } satisfies RegistryItem;
 
@@ -520,6 +525,12 @@ export const ditheredGlowTransition = {
 } satisfies RegistryItem;
 
 export const catalogItems = [{
+  component: rootInfection,
+  addedAt: "2026-12-15",
+  keywords: ["cursor", "idle", "root infection", "roots", "spiderwebs", "frostbite", "black mold", "ant colony", "ink spill", "pixel rot", "overgrowth", "termites", "rust", "gravity collapse", "wax", "static", "swarm", "cursor infestation", "unravelling", "canvas", "React"],
+  seoDescription: "Try 16 effects that spread from an idle cursor. Cut through roots, break spiderwebs or chase away the ants carrying off the letters.",
+  media: componentMedia({ name: rootInfection.name, alt: "Maroon roots wrap around the words \"Don't move.\" on a black background.", duration: 4.5 }),
+}, {
   component: ditheredGlowTransition,
   addedAt: "2026-12-13",
   keywords: ["dither", "glow", "transition", "card", "wave", "pixel", "button", "canvas", "React"],
@@ -644,12 +655,6 @@ export const catalogItems = [{
   keywords: ["lotus", "garden", "canvas", "growth", "day", "night", "elastic"],
   seoDescription: "An interactive lotus garden for React with elastic stems, a day and night cycle, keyboard controls, and PNG exports. Preview and install the TypeScript source.",
   media: componentMedia({ name: interactiveArt.name, alt: "White and purple lotus flowers growing above a pond in daylight.", height: 816 }),
-}, {
-  component: rootInfection,
-  addedAt: "2026-11-07",
-  keywords: ["roots", "horror", "infection", "worms", "physics", "verlet", "canvas", "webgl", "cursor", "audio"],
-  seoDescription: "Cursor-driven root growth for React with Verlet physics, WebGL rendering, retraction, and procedural audio. Try the demo and install the TypeScript source.",
-  media: componentMedia({ name: rootInfection.name, alt: "Maroon roots branching from the cursor across a dark page." }),
 }, {
   component: nilkamal,
   addedAt: "2026-11-07",
@@ -926,6 +931,8 @@ export const allCatalogItems = [...previewCatalogItems, ...pageCatalogItems, ...
 
 /** Derives a public URL slug from the display name, keeping source identifiers stable. */
 export function getCatalogSlug(name: string) {
+  // Keep published links working when a module changes its display name.
+  if (name === rootInfection.name) return name;
   const title = allCatalogItems.find(item => item.component.name === name)?.component.title ?? name;
   return title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 }

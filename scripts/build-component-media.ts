@@ -86,7 +86,7 @@ const specifications = [
   { name: "harmonium", flow: "harmonium-midi-lesson", pause: 5000, seek: 0, thumbnailSeek: 1.5, movePointer: false },
   { name: "textured-glass", flow: "textured-glass-light", pause: 6500, seek: 1, movePointer: false },
   { name: "diwali-26", flow: "diwali-skyshots", pause: 6500, seek: .75, movePointer: false },
-  { name: "root-infection", flow: "root-growth", pause: 13000, seek: 8, movePointer: true },
+  { name: "root-infection", flow: "root-growth", pause: 5000, seek: 0, thumbnailSeek: 100 / fps, movePointer: false },
   { name: "nilkamal", flow: "lotus-rain", pause: 8000, seek: 2, movePointer: false },
   { name: "interactive-art", flow: "garden-growth", pause: 8000, seek: 2, movePointer: false },
   { name: "liquid-glass", flow: "liquid-glass-corner-refraction", pause: 4000, seek: 0, thumbnailSeek: 2, movePointer: false },
@@ -106,7 +106,7 @@ const captures = selectedItems.map((entry) => {
 });
 const isStore = (name: string) => name === "xernia" || name === "episode";
 const stores = captures.filter(({ entry }) => isStore(entry.component.name));
-const ambient = new Set(["circe", "porsche-gt3rs", "dot-orb", "image-mosaic", "thermal-image", "halftone", "portrait-wave", "eyespice", "brick-noise", "sprite-racer", "logo-refraction", "textured-glass", "diwali-26", "root-infection", "nilkamal", "interactive-art"]);
+const ambient = new Set(["circe", "porsche-gt3rs", "dot-orb", "image-mosaic", "thermal-image", "halftone", "portrait-wave", "eyespice", "brick-noise", "sprite-racer", "logo-refraction", "textured-glass", "diwali-26", "nilkamal", "interactive-art"]);
 ambient.add("pond");
 ambient.add("cloudcoil");
 ambient.add("forma-visualizer");
@@ -278,6 +278,7 @@ if (!encodeOnly) {
   @font-face{font-family:Inter;src:url(data:font/woff2;base64,${sansFont.toString("base64")}) format("woff2");font-weight:100 900}
   @font-face{font-family:GeistSans;src:url(data:font/woff2;base64,${geistFont.toString("base64")}) format("woff2")}
   @font-face{font-family:GlassDisplay;src:url(data:font/woff2;base64,${glassDisplayFont.toString("base64")}) format("woff2");font-weight:200 700}
+  @font-face{font-family:Stack;src:url(data:font/woff2;base64,${glassDisplayFont.toString("base64")}) format("woff2");font-weight:100 900}
   @font-face{font-family:GlassSerif;src:url(data:font/woff2;base64,${glassSerifFont.toString("base64")}) format("woff2")}
   .reference-media{width:100%;height:100%;display:grid;place-items:center;overflow:hidden;font-family:Inter,Arial,sans-serif;background:#090909;color:#eee}
   .reference-media-morphing-reply-bar{background:#f1f1f1;color:#282828;padding:32px}
@@ -288,6 +289,9 @@ if (!encodeOnly) {
   .media-scene{width:100%!important;height:100%!important;min-height:0!important;aspect-ratio:auto!important}
   #root>.m5-studio{width:100%;height:100%;border-radius:0}
   .media-scene canvas{width:100%;height:100%}
+  .cursor-corruption-media{width:720px;height:378px;display:grid;place-items:center;overflow:hidden;background:#090909;color:#f4f4f2;font:700 90px/.93 Stack,Arial,sans-serif;letter-spacing:-.055em}
+  .cursor-corruption-media div{display:grid;justify-items:center}
+  .cursor-corruption-media canvas{position:fixed;inset:0}
   .liquid-media{height:100%;padding:32px;box-sizing:border-box;background:#000;color:#e8e8e8;font-family:Inter,sans-serif;--font-sans:Inter,sans-serif;--foreground:#e8e8e8;--background:#000;--muted-foreground:#999}
   .liquid-media .liquid-demo-tabs{display:none}
   .liquid-media .liquid-demo{height:100%}.liquid-media .liquid-demo-stage{height:100%;min-height:0}

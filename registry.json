@@ -4,6 +4,134 @@
   "homepage": "https://modulo-maynkudu.vercel.app",
   "items": [
     {
+      "name": "root-infection",
+      "title": "Cursor Corruption",
+      "description": "Leave your cursor still. Cut through roots, tear down webs or stitch the letters back together.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/root-infection/RootInfection.tsx",
+          "type": "registry:component",
+          "target": "components/root-infection/RootInfection.tsx"
+        },
+        {
+          "path": "src/registry/root-infection/types.ts",
+          "type": "registry:lib",
+          "target": "components/root-infection/types.ts"
+        },
+        {
+          "path": "src/registry/root-infection/engine/runtime.ts",
+          "type": "registry:lib",
+          "target": "components/root-infection/engine/runtime.ts"
+        },
+        {
+          "path": "src/registry/root-infection/engine/world.ts",
+          "type": "registry:lib",
+          "target": "components/root-infection/engine/world.ts"
+        },
+        {
+          "path": "src/registry/root-infection/engine/particles.ts",
+          "type": "registry:lib",
+          "target": "components/root-infection/engine/particles.ts"
+        },
+        {
+          "path": "src/registry/root-infection/engine/spatial-hash.ts",
+          "type": "registry:lib",
+          "target": "components/root-infection/engine/spatial-hash.ts"
+        },
+        {
+          "path": "src/registry/root-infection/engine/collision-field.ts",
+          "type": "registry:lib",
+          "target": "components/root-infection/engine/collision-field.ts"
+        },
+        {
+          "path": "src/registry/root-infection/rendering/renderer.ts",
+          "type": "registry:lib",
+          "target": "components/root-infection/rendering/renderer.ts"
+        },
+        {
+          "path": "src/registry/root-infection/rendering/root-geometry.ts",
+          "type": "registry:lib",
+          "target": "components/root-infection/rendering/root-geometry.ts"
+        },
+        {
+          "path": "src/registry/root-infection/audio/sound-engine.ts",
+          "type": "registry:lib",
+          "target": "components/root-infection/audio/sound-engine.ts"
+        },
+        {
+          "path": "src/registry/root-infection/CursorCorruption.tsx",
+          "type": "registry:component",
+          "target": "components/root-infection/CursorCorruption.tsx"
+        },
+        {
+          "path": "src/registry/root-infection/CursorCorruption.module.css",
+          "type": "registry:file",
+          "target": "components/root-infection/CursorCorruption.module.css"
+        },
+        {
+          "path": "src/registry/root-infection/engine/corruption.ts",
+          "type": "registry:lib",
+          "target": "components/root-infection/engine/corruption.ts"
+        },
+        {
+          "path": "src/registry/root-infection/effects/scene.ts",
+          "type": "registry:lib",
+          "target": "components/root-infection/effects/scene.ts"
+        },
+        {
+          "path": "src/registry/root-infection/effects/roots.ts",
+          "type": "registry:lib",
+          "target": "components/root-infection/effects/roots.ts"
+        },
+        {
+          "path": "src/registry/root-infection/effects/webs.ts",
+          "type": "registry:lib",
+          "target": "components/root-infection/effects/webs.ts"
+        },
+        {
+          "path": "src/registry/root-infection/effects/surfaces.ts",
+          "type": "registry:lib",
+          "target": "components/root-infection/effects/surfaces.ts"
+        },
+        {
+          "path": "src/registry/root-infection/effects/colonies.ts",
+          "type": "registry:lib",
+          "target": "components/root-infection/effects/colonies.ts"
+        },
+        {
+          "path": "src/registry/root-infection/effects/fabric.ts",
+          "type": "registry:lib",
+          "target": "components/root-infection/effects/fabric.ts"
+        },
+        {
+          "path": "src/registry/root-infection/effects/digital.ts",
+          "type": "registry:lib",
+          "target": "components/root-infection/effects/digital.ts"
+        }
+      ],
+      "meta": {
+        "media": {
+          "thumbnail": {
+            "alt": "Maroon roots wrap around the words \"Don't move.\" on a black background.",
+            "width": 720,
+            "height": 378,
+            "type": "image/jpeg",
+            "url": "https://modulo-maynkudu.vercel.app/media/root-infection.jpg"
+          },
+          "video": {
+            "width": 720,
+            "height": 378,
+            "type": "video/mp4",
+            "duration": 4.5,
+            "url": "https://modulo-maynkudu.vercel.app/media/root-infection.mp4"
+          }
+        }
+      },
+      "type": "registry:component"
+    },
+    {
       "name": "dithered-glow-transition",
       "title": "Dithered glow transition",
       "description": "A wave of colored dots spreads from a button to reveal the next state of a card.",
@@ -1573,84 +1701,6 @@
             "type": "video/mp4",
             "duration": 4,
             "url": "https://modulo-maynkudu.vercel.app/media/interactive-art.mp4"
-          }
-        }
-      },
-      "type": "registry:component"
-    },
-    {
-      "name": "root-infection",
-      "title": "Root Infection",
-      "description": "Stay still. Roots grow from your cursor and spread across the page.",
-      "dependencies": [],
-      "registryDependencies": [],
-      "files": [
-        {
-          "path": "src/registry/root-infection/RootInfection.tsx",
-          "type": "registry:component",
-          "target": "components/root-infection/RootInfection.tsx"
-        },
-        {
-          "path": "src/registry/root-infection/types.ts",
-          "type": "registry:lib",
-          "target": "components/root-infection/types.ts"
-        },
-        {
-          "path": "src/registry/root-infection/engine/runtime.ts",
-          "type": "registry:lib",
-          "target": "components/root-infection/engine/runtime.ts"
-        },
-        {
-          "path": "src/registry/root-infection/engine/world.ts",
-          "type": "registry:lib",
-          "target": "components/root-infection/engine/world.ts"
-        },
-        {
-          "path": "src/registry/root-infection/engine/particles.ts",
-          "type": "registry:lib",
-          "target": "components/root-infection/engine/particles.ts"
-        },
-        {
-          "path": "src/registry/root-infection/engine/spatial-hash.ts",
-          "type": "registry:lib",
-          "target": "components/root-infection/engine/spatial-hash.ts"
-        },
-        {
-          "path": "src/registry/root-infection/engine/collision-field.ts",
-          "type": "registry:lib",
-          "target": "components/root-infection/engine/collision-field.ts"
-        },
-        {
-          "path": "src/registry/root-infection/rendering/renderer.ts",
-          "type": "registry:lib",
-          "target": "components/root-infection/rendering/renderer.ts"
-        },
-        {
-          "path": "src/registry/root-infection/rendering/root-geometry.ts",
-          "type": "registry:lib",
-          "target": "components/root-infection/rendering/root-geometry.ts"
-        },
-        {
-          "path": "src/registry/root-infection/audio/sound-engine.ts",
-          "type": "registry:lib",
-          "target": "components/root-infection/audio/sound-engine.ts"
-        }
-      ],
-      "meta": {
-        "media": {
-          "thumbnail": {
-            "alt": "Maroon roots branching from the cursor across a dark page.",
-            "width": 720,
-            "height": 378,
-            "type": "image/jpeg",
-            "url": "https://modulo-maynkudu.vercel.app/media/root-infection.jpg"
-          },
-          "video": {
-            "width": 720,
-            "height": 378,
-            "type": "video/mp4",
-            "duration": 4,
-            "url": "https://modulo-maynkudu.vercel.app/media/root-infection.mp4"
           }
         }
       },

@@ -31,8 +31,8 @@ bun run build
 - `src/app/(site)/layout.tsx` supplies the site header, footer, fonts, and theme.
 - `src/app/(site)/components/interactive-art/page.tsx` contains the garden preview and controls.
 - `src/registry/interactive-art/` contains fetched source from its private component repository, including six installable garden files.
-- `src/app/(site)/components/root-infection/page.tsx` contains the text-only horror preview and controls.
-- `src/registry/root-infection/` contains fetched source from its private repository, including the ten installable files for the independent Verlet solver, mesh renderer, audio engine, and React lifecycle.
+- `src/app/(site)/components/root-infection/page.tsx` shows the Cursor Corruption preview and explains how to free covered controls.
+- `src/registry/root-infection/` contains the private source for Cursor Corruption and the original Root Infection component.
 - `src/lib/catalog.ts` contains separate `catalogItems`, `pageCatalogItems`, and `shaderCatalogItems` arrays and installation targets. `getCatalogPath` returns each module's documentation URL.
 - `src/app/view/[slug]/page.tsx` and `FullView` host standalone Component and Shader previews. `src/app/play/<slug>/page.tsx` hosts a complete Page preview.
 - `src/lib/seo.ts` and `src/lib/site.ts` set page metadata, structured data, and the site origin.
@@ -66,19 +66,27 @@ Inherit typography and colors from the shared site layout and CSS tokens. Follow
 
 Sound feedback starts after user interaction. The header's sound toggle mutes clicks, slider ticks, and drag feedback, and remembers the choice. Press motion stays small and stops under reduced motion.
 
-## Root Infection
+## Cursor Corruption
 
 ```sh
 bunx shadcn@latest add @modulo/root-infection
 ```
 
-Import `RootInfection` from `@/components/root-infection/RootInfection`. Keep the pointer still in the preview to start the infection. Moving retracts the roots along their paths. Clicking releases falling fragments. Hold Shift and drag a root to pull it, scroll to push it sideways, or press Escape to clear it. Roots spread breadth-first and wrap control edges. Later branches start thicker with wider segment spacing.
+Import `CursorCorruption` from `@/components/root-infection/CursorCorruption`. All 16 effects ship under the original `root-infection` registry name. Try them at `/components/root-infection` or open the full preview at `/view/root-infection`.
+
+Choose an effect and leave the pointer still for 2.4 seconds or tap a starting point. Move or tap during the first 25 seconds of growth to clear it. After that, cut through roots, break web supports or chase ants off their trails. A covered time button works again as soon as you free it. Clear and Escape reset the whole scene.
+
+The time buttons jump to 10 seconds, 30 seconds or 3 minutes. With reduced motion enabled, they show still previews and all controls stay available. Sound starts off.
+
+### Original Root Infection
+
+Existing installs can keep importing `RootInfection` from `@/components/root-infection/RootInfection`. In this version, moving retracts the roots along their paths. Clicking releases falling fragments. Hold Shift and drag a root to pull it, scroll to push it sideways, or press Escape to clear it. Roots spread breadth-first and wrap control edges. Later branches start thicker with wider segment spacing.
 
 Consolidation starts halfway through `fullInfectionDelay`, after at least eight seconds. It gradually absorbs older thin roots and detached worms while preserving substantial forks. New mature branches inherit at least 60% of their parent's radius before tapering. They target uncovered areas and keep pushing toward the edges after the viewport fills. Crowded leaves merge into their parents to reuse particles. Merges transfer new tissue without repeatedly counting inherited birth girth. Roots keep thickening without a size ceiling.
 
 Physics and rendering iterate active particles. Pools reuse released storage, and finite allocation budgets remain optional. Auto quality keeps full resolution, physics passes, and skin detail. It can advance consolidation when frame cost grows. Rounded WebGL 2 meshes share normals at their joints, and connected forks share a continuous skin field. A floating-point geometry pass keeps only visible tissue before calculating grain, veins, scars, and wet highlights. The same material renders directly when floating-point targets are unavailable. Canvas 2D provides a fallback. Geometry and GPU buffers are reused.
 
-The component requires React, WebGL 2 or Canvas 2D, and optional Web Audio. It ships no runtime dependency. The demo uses Modulo's sound preference, but the installable component owns its audio independently. Reduced motion disables automatic growth. Hidden tabs stop the clock, and unmount removes all temporary resources, including GPU objects.
+The original component requires React, WebGL 2 or Canvas 2D, and optional Web Audio. It ships no runtime dependency. Reduced motion disables automatic growth. Hidden tabs stop the clock, and unmount removes all temporary resources, including GPU objects.
 
 Run the focused solver checks and optional CPU benchmark:
 
@@ -106,7 +114,7 @@ The component page at `/components/nilkamal` includes a live preview and control
 Each module owns its original source in a separate private GitHub repository. `components.lock.json` lists every repository and pinned revision. Examples include:
 
 - [Interactive art](https://github.com/maynkudu/modulo-interactive-art).
-- [Root Infection](https://github.com/maynkudu/modulo-root-infection).
+- [Cursor Corruption](https://github.com/maynkudu/modulo-root-infection).
 - [Nilkamal](https://github.com/maynkudu/modulo-nilkamal).
 
 The main Modulo repository is public. Every new module stores its original implementation in a separate private repository. The website and live interactive previews remain public. See `AGENTS.md` for the module integration workflow.

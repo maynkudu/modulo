@@ -1,3 +1,6 @@
-.preview { grid-column: 1 / -1; min-width: 0; background:var(--state-surface); }
-.experience { min-height: 440px !important; padding: 24px; color:var(--state-text); }
-@media (max-width: 760px) { .experience { min-height: 360px !important; } }
+.preview { grid-column: 1 / -1; min-width: 0; height: clamp(540px, 65svh, 760px); }
+.full { width: 100%; height: 100%; }
+.full .experience { min-height: 0; }
+@media (max-width: 760px) {
+  .preview { height: clamp(560px, 73svh, 660px); }
+}

@@ -7,7 +7,7 @@ import { LiquidScrollbar } from "@/registry/liquid-animations/LiquidScrollbar";
 import { GardenCanvas } from "@/registry/interactive-art/examples/GardenCanvas";
 import { Nilkamal } from "@/registry/nilkamal/Nilkamal";
 import { Diwali26 } from "@/registry/diwali-26/Diwali26";
-import { RootInfection } from "@/registry/root-infection/RootInfection";
+import { RootInfectionDemo } from "./root-infection-demo";
 import { TexturedGlass } from "@/registry/textured-glass/TexturedGlass";
 import { LiquidAnimationsDemo } from "./liquid-animations-demo";
 import { LogoRefractionDemo } from "./logo-refraction-demo";
@@ -86,7 +86,7 @@ const views = {
   "interactive-art": () => <GardenCanvas className={styles.scene} fallback="/artwork/lotus-garden.png" />,
   "nilkamal": () => <Nilkamal className={styles.scene} fallback="/artwork/nilkamal.png" />,
   "diwali-26": () => <Diwali26 className={styles.scene} fallback="/artwork/diwali-26.png" />,
-  "root-infection": () => <RootInfection className={styles.scene} />,
+  "root-infection": () => <RootInfectionDemo full />,
   "textured-glass": () => <TexturedGlass className={styles.scene} src="/artwork/stay.jpeg" depthMap="/artwork/stay-depth.png" alt="A photograph through textured glass" />,
   "liquid-animations": () => <div className={styles.controls}><LiquidAnimationsDemo /></div>,
   "logo-refraction": () => <div className={styles.controls}><LogoRefractionDemo /></div>,

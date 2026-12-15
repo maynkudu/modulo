@@ -422,7 +422,7 @@
     {
       "name": "root-infection",
       "repository": "maynkudu/modulo-root-infection",
-      "revision": "28db4d8ed26a49fb4a77a02e1777bbd6e0ab6b0b",
+      "revision": "85a7155e420d0a8d2c7e215f5fd60d2556a6f9e3",
       "files": [
         {
           "path": "RootInfection.tsx",
@@ -463,6 +463,50 @@
         {
           "path": "types.ts",
           "sha256": "46db834742b30b1f6aa6fc1da78453ea528c595b9a69885ceb63ba26cd4964d1"
+        },
+        {
+          "path": "CursorCorruption.tsx",
+          "sha256": "11565f4fbe92dd5c84ee3c6e81f28d13c9d2b3c6ca4aa482ac32d1a73b8f5278"
+        },
+        {
+          "path": "CursorCorruption.module.css",
+          "sha256": "ff761b08426ca3fb3da090dc6b30a2b296e8e3426349d599a228955ab88ded38"
+        },
+        {
+          "path": "engine/corruption.ts",
+          "sha256": "d0aa93d041c1001d700d158c9d1b31e867ffe6652a7cb1ca3af83251c2b28203"
+        },
+        {
+          "path": "effects/scene.ts",
+          "sha256": "96e07fecf76632ff567dd8e78c5ecfeb706132cc630737d046f5a6ee891f336b"
+        },
+        {
+          "path": "effects/roots.ts",
+          "sha256": "3ebffc8eda2cda2a97a9ff19cf2484efc631954d3ba2511697d7f3ea3c3c9261"
+        },
+        {
+          "path": "effects/webs.ts",
+          "sha256": "0c6d4745f0ea0ad7fb468abb96cb40ea832aaffe4797dd810a6e59f51f087e9e"
+        },
+        {
+          "path": "effects/surfaces.ts",
+          "sha256": "331f9a6563ea1520c90f4ab8a9a54fbd0a382997ebd55fc2177f0ecb4ea1f97f"
+        },
+        {
+          "path": "effects/colonies.ts",
+          "sha256": "a9ef0f7595c663536e56bbc79a6893f3b0c4ad29d41ec842fc5a6e95dbef7779"
+        },
+        {
+          "path": "effects/fabric.ts",
+          "sha256": "61c6aabecb0c8e97809b1c7fbaaff1e402b0b049e4fd5e79de0f1dd1feff9c9f"
+        },
+        {
+          "path": "effects/digital.ts",
+          "sha256": "6182c008b075eb9fe2ed6b3912cac6fda235ea597b67a8fd0505bad173165e39"
+        },
+        {
+          "path": "CursorCorruptionShot.tsx",
+          "sha256": "121975739a0b650422184cc2b058a7436840852aab942c3c67c426b0f96bbbd4"
         }
       ]
     },
