@@ -1121,15 +1121,15 @@
     {
       "name": "harmonium",
       "repository": "maynkudu/modulo-harmonium",
-      "revision": "ba646ea2d68ebda1c28dd775f9c2126a26ef23e4",
+      "revision": "86b2db92030720ece316339036d5833917e1d9a1",
       "files": [
         {
           "path": "Harmonium.tsx",
-          "sha256": "39fce3ea8c169c2ced2860fb6d1a50c89abffe167822c800c38d7d57aa439e6d"
+          "sha256": "6efe12ebe38be1094a1b7cf9393e8278986a85dfc5fe548b0ac734123e4d5fb1"
         },
         {
           "path": "audio.ts",
-          "sha256": "c5d46f70f80762ca1764ec126f80ce011498c815e4d88f984d7f8be99bddbaa6"
+          "sha256": "6448fda70cd81bc7ec76fa9644acb8ed33d96d6f428e45d7591b8c48be384a72"
         },
         {
           "path": "reverb.ts",
