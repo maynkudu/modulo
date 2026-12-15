@@ -7,7 +7,7 @@ import { pocket } from "@/lib/pocket-catalog";
 
 const preview = getComponentMetadata(pocket);
 const url = absoluteUrl(getPreviewPath(pocket.name));
-const title = "Pocket portfolio preview";
+const title = `${pocket.title} preview`;
 
 export const metadata: Metadata = {
   ...preview, title,
