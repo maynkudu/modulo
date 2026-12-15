@@ -2095,6 +2095,93 @@
           "sha256": "2dca1a0ab81065f346c6f7209f09e22f1e20bea128bd8d3912b3532173303f4d"
         }
       ]
+    },
+    {
+      "name": "fallowlight",
+      "repository": "maynkudu/modulo-fallowlight",
+      "revision": "31ba456a8a4cc6439544c3e5e6b2f4e2d431eb0e",
+      "files": [
+        {
+          "path": "FallowlightPage.tsx",
+          "sha256": "f027042d4b96327a339ffcd5bf60ed71df0ded45ede60716221d0926a39e9875"
+        },
+        {
+          "path": "blooms.js",
+          "sha256": "7ecbe9c5e7d9992976d83de79ee9daf45522458852cad8b45040a377a6641819"
+        },
+        {
+          "path": "boats.js",
+          "sha256": "1cf6f175139b167d530f987500ddf0d6abce3ec910f865b2a34928a48c55a6b7"
+        },
+        {
+          "path": "chimes.js",
+          "sha256": "6b255018d03627d2423eeb4bb0ad1785d3c1fb8801d6859e30ed88fb7e0f6500"
+        },
+        {
+          "path": "cranes.js",
+          "sha256": "012695ae2d0700b3c42fc4939c4c708a25a702105f5ddb333f9b44b32eedadf6"
+        },
+        {
+          "path": "festival.js",
+          "sha256": "55fe27ca55a16ac344e999a00bef1238413c7873a3f1897b4a605210767fda1e"
+        },
+        {
+          "path": "fetch.js",
+          "sha256": "7378828472451f3c60ada16fcb6f0f581056204e8462c2500f077335f49b01a6"
+        },
+        {
+          "path": "fox.js",
+          "sha256": "ec43ef5084fb8f8bea0ffdce3ea7dba8838458dfbcd4b701bf22e5e3fbcd9382"
+        },
+        {
+          "path": "garden.css",
+          "sha256": "384231f135c5c3afbccce8a1fd0faf5f89d9c0263aeac150de827c14918cdf88"
+        },
+        {
+          "path": "garden.js",
+          "sha256": "87c3c1ad8cafd2965fcce4dba89641114f976bf7e807f16dd16d4f0bc6edfe89"
+        },
+        {
+          "path": "journal.js",
+          "sha256": "75655576e64febbae126f661f09f56553af449ebafc4d01ba895f77898236248"
+        },
+        {
+          "path": "landmarks.js",
+          "sha256": "299c235a32588c708a1c2f8d0e0d2f1babbace3497a19f54f5c35adc11dce523"
+        },
+        {
+          "path": "landscape.js",
+          "sha256": "74b24bc3102656771360a7fb0e8948f2821d8c2d711f7101b5608d1a24b44752"
+        },
+        {
+          "path": "maple.js",
+          "sha256": "0ffa23ab23fcdc7a21f560f80743a832719ccef295dd1ce0f4cc16af7ac09332"
+        },
+        {
+          "path": "page.tsx",
+          "sha256": "9c01dfedcc7f0375586c094e67849cf702928488887e53411a86df3d5ed4f107"
+        },
+        {
+          "path": "path.js",
+          "sha256": "fce7150976e96f7aa91ab4703f21054135687d7bd14f951419ca88deaf7565bd"
+        },
+        {
+          "path": "pond.js",
+          "sha256": "355bdf98c39aa10ab28c1c23b81deb1978ae0255569470af87bf010a383bb884"
+        },
+        {
+          "path": "skylight.js",
+          "sha256": "2371490c94d6bbf950bd28b3582b48a37fef573696240d2f50408a9a3ded6b89"
+        },
+        {
+          "path": "traveler.js",
+          "sha256": "ae5334be0e03a8c87c8f87cbf768d6354e7036b7193cbefbb7a7f5d25a4def92"
+        },
+        {
+          "path": "waves.js",
+          "sha256": "57c7622c317d566c515710b5d8d7b251980e292fed0840e1f105ee380fc1e3c4"
+        }
+      ]
     }
   ]
 }

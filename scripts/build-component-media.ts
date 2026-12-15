@@ -89,6 +89,7 @@ const specifications = [
   { name: "root-infection", flow: "root-growth", pause: 5000, seek: 0, thumbnailSeek: 100 / fps, movePointer: false },
   { name: "nilkamal", flow: "lotus-rain", pause: 8000, seek: 2, movePointer: false },
   { name: "interactive-art", flow: "garden-growth", pause: 8000, seek: 2, movePointer: false },
+  { name: "fallowlight", flow: "fallowlight-whistle-return", pause: 5000, seek: 0, thumbnailSeek: .2, movePointer: false },
   { name: "liquid-glass", flow: "liquid-glass-corner-refraction", pause: 4000, seek: 0, thumbnailSeek: 2, movePointer: false },
   { name: "liquid-input", flow: "liquid-input-fluid-type-erase", pause: 6000, seek: 0, thumbnailSeek: 2.7, movePointer: false },
   { name: "liquid-datepicker", flow: "liquid-datepicker-bubble-and-fluid", pause: 10000, seek: 0, thumbnailSeek: 1.2, movePointer: false },
@@ -114,6 +115,7 @@ ambient.add("particle-feature-cards");
 ambient.add("gemini-image-preloader");
 ambient.add("scenery-footer");
 ambient.add("isometric-builds");
+ambient.add("fallowlight");
 for (const { entry } of captures) verifyMediaMetadata(entry);
 
 const workspace = resolve(root, process.env.MODULO_MEDIA_WORKSPACE ?? resolve(homedir(), ".webreel/modulo-component-media"));

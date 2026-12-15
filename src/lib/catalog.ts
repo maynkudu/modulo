@@ -1,4 +1,5 @@
 import { pocket } from "./pocket-catalog";
+import { fallowlight } from "./fallowlight-catalog";
 import { morphingReplyBar, pullToSearch, particleReveal, rippleTransition, pullThemeChanger } from "./reference-components";
 export { morphingReplyBar, pullToSearch, particleReveal, rippleTransition, pullThemeChanger } from "./reference-components";
 import type { RegistryItem } from "shadcn/schema";
@@ -712,6 +713,14 @@ export const catalogItems = [{
 }] satisfies CatalogItem[];
 
 export const pageCatalogItems = [
+  {
+    component: fallowlight,
+    group: "Games",
+    addedAt: "2026-12-15",
+    keywords: ["page", "game", "exploration", "garden", "foxes", "Three.js", "WebGL", "journal", "moonlight", "keyboard", "touch"],
+    seoDescription: "Play Fallowlight, a 3D exploration game set on two islands. Find the lost fox cubs and earn six journal stamps to visit the garden by moonlight.",
+    media: componentMedia({ name: fallowlight.name, height: 750, duration: 4.5, alt: "A traveler looks across the water toward a garden of red maples at sunset." }),
+  },
   {
     component: pocket,
     group: "Portfolios",

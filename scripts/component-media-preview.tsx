@@ -31,6 +31,7 @@ import { ThinkingState, type ThinkingStateHandle } from "../src/registry/thinkin
 import { DotOrb } from "../src/registry/dot-orb/DotOrb";
 import { useDownloadPreview } from "../src/components/use-download-preview";
 import { SwitchbackPage, type SwitchbackPageProps } from "../src/registry/sprite-racer/SwitchbackPage";
+import { FallowlightPage } from "../src/registry/fallowlight/FallowlightPage";
 import { PorscheGT3RS } from "../src/registry/porsche-gt3rs/PorscheGT3RS";
 import { ThermalImage } from "../src/registry/thermal-image/thermal-image";
 import { CubeArchivePage } from "../src/registry/cube-archive/CubeArchivePage";
@@ -517,8 +518,42 @@ function DitheredGlowCapture() {
   return <section ref={root} className="glow-transition-media"><DitheredGlowTransition /></section>;
 }
 
+function FallowlightCapture() {
+  useEffect(() => {
+    function ready() {
+      if (!document.querySelector('#scene[data-ready="true"]')) return;
+      observer.disconnect();
+      void document.fonts.ready.then(() => markReady(true));
+    }
+    const observer = new MutationObserver(ready);
+    observer.observe(document.body, { subtree: true, attributes: true, attributeFilter: ["data-ready"] });
+    ready();
+
+    let whistled = false;
+    let returned = false;
+    function advance(event: Event) {
+      if (!(event instanceof CustomEvent) || typeof event.detail !== "number") return;
+      if (!whistled && event.detail >= .85) {
+        document.querySelector<HTMLButtonElement>("#call")?.click();
+        whistled = true;
+      }
+      if (!returned && event.detail >= 3.2) {
+        window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+        returned = true;
+      }
+    }
+    window.addEventListener("modulo-media-time", advance);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("modulo-media-time", advance);
+    };
+  }, []);
+  return <FallowlightPage />;
+}
+
 function MediaPreview() {
   const name = new URLSearchParams(location.search).get("component");
+  if (name === "fallowlight") return <FallowlightCapture />;
   if (name === "motion-controls" || name === "floating-action-dock" || name === "forma-visualizer") return <InteractionCapture name={name} />;
   if (name && ["refractive-edge-carousel", "ink-bleed", "summit-portfolio"].includes(name)) return <ReferenceModuleCapture name={name} />;
   if (name === "dithered-slider") return <DitheredSliderCapture />;

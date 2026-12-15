@@ -2828,6 +2828,136 @@
       "type": "registry:component"
     },
     {
+      "name": "fallowlight",
+      "title": "Fallowlight",
+      "description": "Find three lost fox cubs in a floating garden and lead them through the moon gate.",
+      "dependencies": [
+        "three@0.186.0"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/fallowlight/page.tsx",
+          "type": "registry:page",
+          "target": "app/fallowlight/page.tsx"
+        },
+        {
+          "path": "src/registry/fallowlight/FallowlightPage.tsx",
+          "type": "registry:component",
+          "target": "app/fallowlight/FallowlightPage.tsx"
+        },
+        {
+          "path": "src/registry/fallowlight/garden.js",
+          "type": "registry:file",
+          "target": "app/fallowlight/garden.js"
+        },
+        {
+          "path": "src/registry/fallowlight/garden.css",
+          "type": "registry:file",
+          "target": "app/fallowlight/garden.css"
+        },
+        {
+          "path": "src/registry/fallowlight/journal.js",
+          "type": "registry:file",
+          "target": "app/fallowlight/journal.js"
+        },
+        {
+          "path": "src/registry/fallowlight/blooms.js",
+          "type": "registry:file",
+          "target": "app/fallowlight/blooms.js"
+        },
+        {
+          "path": "src/registry/fallowlight/boats.js",
+          "type": "registry:file",
+          "target": "app/fallowlight/boats.js"
+        },
+        {
+          "path": "src/registry/fallowlight/chimes.js",
+          "type": "registry:file",
+          "target": "app/fallowlight/chimes.js"
+        },
+        {
+          "path": "src/registry/fallowlight/cranes.js",
+          "type": "registry:file",
+          "target": "app/fallowlight/cranes.js"
+        },
+        {
+          "path": "src/registry/fallowlight/festival.js",
+          "type": "registry:file",
+          "target": "app/fallowlight/festival.js"
+        },
+        {
+          "path": "src/registry/fallowlight/fetch.js",
+          "type": "registry:file",
+          "target": "app/fallowlight/fetch.js"
+        },
+        {
+          "path": "src/registry/fallowlight/fox.js",
+          "type": "registry:file",
+          "target": "app/fallowlight/fox.js"
+        },
+        {
+          "path": "src/registry/fallowlight/landmarks.js",
+          "type": "registry:file",
+          "target": "app/fallowlight/landmarks.js"
+        },
+        {
+          "path": "src/registry/fallowlight/landscape.js",
+          "type": "registry:file",
+          "target": "app/fallowlight/landscape.js"
+        },
+        {
+          "path": "src/registry/fallowlight/maple.js",
+          "type": "registry:file",
+          "target": "app/fallowlight/maple.js"
+        },
+        {
+          "path": "src/registry/fallowlight/path.js",
+          "type": "registry:file",
+          "target": "app/fallowlight/path.js"
+        },
+        {
+          "path": "src/registry/fallowlight/pond.js",
+          "type": "registry:file",
+          "target": "app/fallowlight/pond.js"
+        },
+        {
+          "path": "src/registry/fallowlight/skylight.js",
+          "type": "registry:file",
+          "target": "app/fallowlight/skylight.js"
+        },
+        {
+          "path": "src/registry/fallowlight/traveler.js",
+          "type": "registry:file",
+          "target": "app/fallowlight/traveler.js"
+        },
+        {
+          "path": "src/registry/fallowlight/waves.js",
+          "type": "registry:file",
+          "target": "app/fallowlight/waves.js"
+        }
+      ],
+      "meta": {
+        "media": {
+          "thumbnail": {
+            "alt": "A traveler looks across the water toward a garden of red maples at sunset.",
+            "width": 720,
+            "height": 450,
+            "type": "image/jpeg",
+            "url": "https://modulo-maynkudu.vercel.app/media/fallowlight.jpg"
+          },
+          "video": {
+            "width": 720,
+            "height": 450,
+            "type": "video/mp4",
+            "duration": 4.5,
+            "url": "https://modulo-maynkudu.vercel.app/media/fallowlight.mp4"
+          }
+        }
+      },
+      "type": "registry:page"
+    },
+    {
       "name": "pocket",
       "title": "Pocket",
       "description": "Explore Mayank's projects on a pocket player and make a poster in Print studio.",
