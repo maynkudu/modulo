@@ -6,6 +6,15 @@ const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
   {
+    files: ["src/registry/isometric-builds/verify-terrain.cjs"],
+    rules: {
+      "@typescript-eslint/no-require-imports": [
+        "error",
+        { allow: ["^node:fs$", "^node:vm$"] },
+      ],
+    },
+  },
+  {
     files: ["src/registry/**/examples/*.tsx", "src/registry/nilkamal/*.tsx"],
     rules: {
       "@next/next/no-img-element": "off",
