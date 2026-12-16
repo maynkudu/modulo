@@ -4,6 +4,44 @@
   "homepage": "https://modulo-maynkudu.vercel.app",
   "items": [
     {
+      "name": "range-brush",
+      "title": "Range Brush",
+      "description": "Filter paired numeric values by drawing a range directly over a particle chart.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/range-brush/RangeBrush.tsx",
+          "type": "registry:component",
+          "target": "components/range-brush/RangeBrush.tsx"
+        },
+        {
+          "path": "src/registry/range-brush/range-brush.module.css",
+          "type": "registry:file",
+          "target": "components/range-brush/range-brush.module.css"
+        }
+      ],
+      "meta": {
+        "media": {
+          "thumbnail": {
+            "alt": "A particle chart with scenario controls and a selected two-axis value range.",
+            "width": 720,
+            "height": 720,
+            "type": "image/jpeg",
+            "url": "https://modulo-maynkudu.vercel.app/media/range-brush.jpg"
+          },
+          "video": {
+            "width": 720,
+            "height": 720,
+            "type": "video/mp4",
+            "duration": 5,
+            "url": "https://modulo-maynkudu.vercel.app/media/range-brush.mp4"
+          }
+        }
+      },
+      "type": "registry:component"
+    },
+    {
       "name": "root-infection",
       "title": "Cursor Corruption",
       "description": "Leave your cursor still. Cut through roots, tear down webs or stitch the letters back together.",

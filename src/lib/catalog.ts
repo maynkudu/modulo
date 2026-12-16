@@ -292,6 +292,19 @@ export const stateButtons = {
   ],
 } satisfies RegistryItem;
 
+export const rangeBrush = {
+  name: "range-brush" as const,
+  type: "registry:component",
+  title: "Range Brush",
+  description: "Filter paired numeric values by drawing a range directly over a particle chart.",
+  dependencies: [],
+  registryDependencies: [],
+  files: [
+    { path: "src/registry/range-brush/RangeBrush.tsx", target: "components/range-brush/RangeBrush.tsx", type: "registry:component" },
+    { path: "src/registry/range-brush/range-brush.module.css", target: "components/range-brush/range-brush.module.css", type: "registry:file" },
+  ],
+} satisfies RegistryItem;
+
 export const particleFeatureCards = {
   name: "particle-feature-cards" as const,
   type: "registry:component",
@@ -526,6 +539,13 @@ export const ditheredGlowTransition = {
 } satisfies RegistryItem;
 
 export const catalogItems = [{
+  component: rangeBrush,
+  addedAt: "2026-12-16",
+  keywords: ["range", "brush", "scatter", "chart", "filter", "canvas", "selection", "keyboard", "React"],
+  seoDescription: "Filter paired numeric data by brushing across a particle chart. Adjust all four bounds with a keyboard, compare scenarios, and read statistics calculated from the selected points.",
+  attribution: { name: "UXzadriel", url: "https://x.com/UXzadriel", source: "https://x.com/UXzadriel/status/2132864395357442438" },
+  media: componentMedia({ name: rangeBrush.name, alt: "A particle chart with scenario controls and a selected two-axis value range.", height: 1200, duration: 5 }),
+}, {
   component: rootInfection,
   addedAt: "2026-12-15",
   keywords: ["cursor", "idle", "root infection", "roots", "spiderwebs", "frostbite", "black mold", "ant colony", "ink spill", "pixel rot", "overgrowth", "termites", "rust", "gravity collapse", "wax", "static", "swarm", "cursor infestation", "unravelling", "canvas", "React"],

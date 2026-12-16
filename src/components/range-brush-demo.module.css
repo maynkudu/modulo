@@ -1,0 +1,78 @@
+.root {
+  width: min(100%, 944px);
+  min-height: 100%;
+  margin: 0 auto;
+  padding: clamp(26px, 4vw, 48px) clamp(18px, 4vw, 32px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: var(--butter);
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 32px;
+  margin-bottom: 48px;
+}
+
+.intro { min-width: 0; }
+
+.intro h1 {
+  margin: 0;
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 620;
+  letter-spacing: -0.055em;
+  line-height: 1.08;
+}
+
+.intro p {
+  margin: 12px 0 0;
+  color: #a2a2a0;
+  font-size: 12px;
+}
+
+.caseControl {
+  display: grid;
+  justify-items: end;
+  gap: 8px;
+  color: #a2a2a0;
+  font-size: 11px;
+}
+
+.caseButtons {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: #171717;
+}
+
+.caseButtons button {
+  min-height: 38px;
+  padding: 0 14px;
+  border: 0;
+  background: transparent;
+  color: #a2a2a0;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.caseButtons button[aria-pressed="true"] {
+  background: var(--butter);
+  color: var(--cherry);
+  font-weight: 600;
+}
+
+.caseButtons button:focus-visible {
+  outline: 2px solid var(--butter);
+  outline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+  .root { justify-content: flex-start; }
+  .header { display: grid; gap: 24px; margin-bottom: 32px; }
+  .caseControl { justify-items: start; }
+}

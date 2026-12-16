@@ -2318,6 +2318,21 @@
           "sha256": "57c7622c317d566c515710b5d8d7b251980e292fed0840e1f105ee380fc1e3c4"
         }
       ]
+    },
+    {
+      "name": "range-brush",
+      "repository": "maynkudu/modulo-range-brush",
+      "revision": "5dae1fe966b33d7cd93cd6312f9131825a49acf3",
+      "files": [
+        {
+          "path": "RangeBrush.tsx",
+          "sha256": "0d81dcb9670f24da8716fb968ec4cf9a572e2db3e182e54388a18b1754ffefba"
+        },
+        {
+          "path": "range-brush.module.css",
+          "sha256": "dabc074589b10d4d41170e7ea8e5c14a7e3eaf235ad78c6c2a416cd73880b136"
+        }
+      ]
     }
   ]
 }

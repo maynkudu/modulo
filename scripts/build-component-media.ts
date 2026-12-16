@@ -93,6 +93,7 @@ const specifications = [
   { name: "liquid-glass", flow: "liquid-glass-corner-refraction", pause: 4000, seek: 0, thumbnailSeek: 2, movePointer: false },
   { name: "liquid-input", flow: "liquid-input-fluid-type-erase", pause: 6000, seek: 0, thumbnailSeek: 2.7, movePointer: false },
   { name: "liquid-datepicker", flow: "liquid-datepicker-bubble-and-fluid", pause: 10000, seek: 0, thumbnailSeek: 1.2, movePointer: false },
+  { name: "range-brush", flow: "range-brush-two-axis-brush", pause: 5000, seek: 0, thumbnailSeek: 2.3, movePointer: false },
 ];
 const selectedNames = selectedComponent?.split(",");
 const referenceOnly = selectedNames?.every(name => ["refractive-edge-carousel", "ink-bleed", "summit-portfolio"].includes(name)) ?? false;
@@ -341,6 +342,14 @@ if (!encodeOnly) {
   .datepicker-media{display:grid;width:100%;height:100%;place-items:center;overflow:hidden;background:#090909;color:#f4f4f2;font-family:Inter,sans-serif}
   .datepicker-media .ld-viewport{height:100%;min-height:100%;font-size:20px}
   .datepicker-media .ld-root{transform-origin:50% 0;margin-top:97px}
+  .range-brush-media{width:100%;height:100%;overflow:hidden;display:grid;place-items:center;background:#090909;--butter:#f4f4f2;--cherry:#090909;--site-body-font:Inter,sans-serif}
+  .range-brush-media>main{width:100%;height:100%;max-width:none;min-height:0;padding:24px 40px;justify-content:center}
+  .range-brush-media>main>header{margin-bottom:20px}
+  .range-brush-media [class*="chartLayout"]{grid-template-rows:minmax(220px,270px) 22px 22px}
+  .range-brush-media [class*="metrics"]{margin-top:18px}
+  .range-brush-media [class*="instructions"]{margin-top:10px}
+  .range-brush-media [class*="rangeSummary"]{margin-bottom:12px}
+  .range-brush-media [class*="caseButtons"] button{min-height:30px}
   </style></head><body><main id="root"></main><script>${captureClock}</script><script type="module">${captureJavaScript.replaceAll("__TEXTURED_GLASS_IMAGE__", `data:image/jpeg;base64,${glassImage.toString("base64")}`).replaceAll("__TEXTURED_GLASS_DEPTH__", `data:image/png;base64,${glassDepth.toString("base64")}`).replaceAll("__LOGO_REFRACTION_IMAGE__", `data:image/png;base64,${logoImage.toString("base64")}`).replaceAll("__PORTRAIT_WAVE_A__", `data:image/jpeg;base64,${portraitA.toString("base64")}`).replaceAll("__PORTRAIT_WAVE_B__", `data:image/jpeg;base64,${portraitB.toString("base64")}`).replaceAll("__IMAGE_MOSAIC_IMAGE__", `data:image/jpeg;base64,${mosaicImage.toString("base64")}`).replaceAll("__THERMAL_MODEL__", `data:model/gltf-binary;base64,${thermalModel.toString("base64")}`).replaceAll("</script", "<\\/script")}</script></body></html>`);
 
   }

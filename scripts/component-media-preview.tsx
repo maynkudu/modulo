@@ -45,6 +45,7 @@ import { CdCollection, cdAlbums, type CdLayout } from "../src/registry/cd-collec
 import { SceneryFooterCapture } from "./scenery-footer-media";
 import { LeafLightCapture } from "./leaf-light-media";
 import { DitheredSliderCapture } from "./dithered-slider-media";
+import { RangeBrushDemo } from "../src/components/range-brush-demo";
 
 const cubeArchiveCaptureSources = new Map([
   ["india-main.avif", "__CUBE_ARCHIVE_INDIA_MAIN__"],
@@ -551,9 +552,80 @@ function FallowlightCapture() {
   return <FallowlightPage />;
 }
 
+function RangeBrushCapture() {
+  useEffect(() => {
+    let brushed = false;
+    let upside = false;
+    let downside = false;
+    let base = false;
+    let returned = false;
+
+    function brush(start: [number, number], end: [number, number]) {
+      const plot = document.querySelector<HTMLDivElement>('[aria-label="Illustrative value per share by discount rate"]');
+      if (!plot) throw new Error("Range brush capture plot is missing.");
+      const bounds = plot.getBoundingClientRect();
+      const pointerId = 73;
+      const pointer = (type: "pointerdown" | "pointermove" | "pointerup", position: [number, number]) => {
+        plot.dispatchEvent(new PointerEvent(type, {
+          bubbles: true,
+          pointerId,
+          pointerType: "mouse",
+          isPrimary: true,
+          button: type === "pointermove" ? -1 : 0,
+          buttons: type === "pointerup" ? 0 : 1,
+          clientX: bounds.left + bounds.width * position[0],
+          clientY: bounds.top + bounds.height * position[1],
+        }));
+      };
+      pointer("pointerdown", start);
+      pointer("pointermove", end);
+      pointer("pointerup", end);
+    }
+
+    function chooseCase(name: "Base" | "Downside" | "Upside") {
+      const button = [...document.querySelectorAll<HTMLButtonElement>(".range-brush-media button")]
+        .find(candidate => candidate.textContent?.trim() === name);
+      if (!button) throw new Error(`Range brush capture case is missing: ${name}.`);
+      button.click();
+    }
+
+    function advance(event: Event) {
+      if (!(event instanceof CustomEvent) || typeof event.detail !== "number") return;
+      const seconds = event.detail;
+      if (!brushed && seconds >= .55) {
+        brush([.18, .82], [.68, .25]);
+        brushed = true;
+      }
+      if (!upside && seconds >= 1.55) {
+        chooseCase("Upside");
+        upside = true;
+      }
+      if (!downside && seconds >= 2.55) {
+        chooseCase("Downside");
+        downside = true;
+      }
+      if (!base && seconds >= 3.55) {
+        chooseCase("Base");
+        base = true;
+      }
+      if (!returned && seconds >= 4.2) {
+        brush([.25, 5 / 6], [.5, 55 / 180]);
+        returned = true;
+      }
+    }
+
+    window.addEventListener("modulo-media-time", advance);
+    void document.fonts.ready.then(() => requestAnimationFrame(() => requestAnimationFrame(() => markReady(true))));
+    return () => window.removeEventListener("modulo-media-time", advance);
+  }, []);
+
+  return <section className="range-brush-media"><RangeBrushDemo /></section>;
+}
+
 function MediaPreview() {
   const name = new URLSearchParams(location.search).get("component");
   if (name === "fallowlight") return <FallowlightCapture />;
+  if (name === "range-brush") return <RangeBrushCapture />;
   if (name === "motion-controls" || name === "floating-action-dock" || name === "forma-visualizer") return <InteractionCapture name={name} />;
   if (name && ["refractive-edge-carousel", "ink-bleed", "summit-portfolio"].includes(name)) return <ReferenceModuleCapture name={name} />;
   if (name === "dithered-slider") return <DitheredSliderCapture />;
