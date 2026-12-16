@@ -80,3 +80,21 @@ export const cloudcoil = {
     })),
   ],
 } satisfies RegistryItem;
+
+/** Metadata and install paths only. Implementation comes from the private source pin. */
+export const lowSeason = {
+  name: "low-season",
+  type: "registry:page",
+  title: "Low Season",
+  description: "An imagined listening bar with a record selector and a scroll-lit wine cellar.",
+  dependencies: ["three@^0.186.0", "@types/three@^0.186.0", "gsap@^3.15.1", "lenis@^1.3.27"],
+  registryDependencies: [],
+  files: [
+    { path: "src/registry/low-season/page.tsx", target: "app/low-season/page.tsx", type: "registry:page" },
+    { path: "src/registry/low-season/LowSeasonPage.tsx", target: "app/low-season/LowSeasonPage.tsx", type: "registry:component" },
+    { path: "src/registry/low-season/cellar.ts", target: "app/low-season/cellar.ts", type: "registry:lib" },
+    { path: "src/registry/low-season/low-season.css", target: "app/low-season/low-season.css", type: "registry:file" },
+    { path: "src/registry/low-season/README.md", target: "app/low-season/README.md", type: "registry:file" },
+    { path: "src/registry/low-season/CREDITS.md", target: "app/low-season/CREDITS.md", type: "registry:file" },
+  ],
+} satisfies RegistryItem;

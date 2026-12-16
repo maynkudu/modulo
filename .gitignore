@@ -58,3 +58,11 @@ next-env.d.ts
 /.data/
 /public/artwork/*.glb
 /public/artwork/cd-collection-*.jpg
+/public/artwork/low-season-room.webp
+/public/artwork/cellar-still-refined.webp
+/public/artwork/low-season-label.png
+/public/artwork/cellar-backdrop.svg
+/public/artwork/cayley-interior-1k.hdr
+/public/artwork/cover-after-rain.svg
+/public/artwork/cover-a-little-closer.svg
+/public/artwork/cover-long-way-home.svg

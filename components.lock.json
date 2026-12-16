@@ -2333,6 +2333,87 @@
           "sha256": "dabc074589b10d4d41170e7ea8e5c14a7e3eaf235ad78c6c2a416cd73880b136"
         }
       ]
+    },
+    {
+      "name": "low-season",
+      "repository": "maynkudu/modulo-low-season",
+      "revision": "bee268eef01274a883ed93b915f41bdcf1870a45",
+      "files": [
+        {
+          "path": "page.tsx",
+          "sha256": "effeecade41a44957c15a37b79ac9065e2f19bc3da3d131e8ef8585a57377715"
+        },
+        {
+          "path": "LowSeasonPage.tsx",
+          "sha256": "cb1cfe77e55696c892618ee1261e6316bc305f97ddc1bd6428633e73fc92355c"
+        },
+        {
+          "path": "cellar.ts",
+          "sha256": "32a67e49303658c3afadc6fe4ca5b0bf63dc47c8daf06c2ac4b76b4cc9367abd"
+        },
+        {
+          "path": "low-season.css",
+          "sha256": "b76c9eb251e62ecb60bd7f208edd49fd65d1b788a79b964fa6b1ff80b6917533"
+        },
+        {
+          "path": "README.md",
+          "sha256": "4d6d3a436cd7272a0831c96cdd2b6161eb2abd6ed8cb3561fe68065f81faf9ce"
+        },
+        {
+          "path": "CREDITS.md",
+          "sha256": "c2e39c39e65851aea25fd2370983eb041ad2226e854d48c009db452d78f21766"
+        },
+        {
+          "path": "assets/low-season-room.webp",
+          "sha256": "5956baf9622ae1584b94669c5ab377054c6adef92dacfdb7049ee2e4de8dbace",
+          "publicAsset": "artwork/low-season-room.webp"
+        },
+        {
+          "path": "assets/cellar-still-refined.webp",
+          "sha256": "14f8bb39294f39a3ba31abb510838cb140bedb81d61ae3ccb34b2b9cb4279de3",
+          "publicAsset": "artwork/cellar-still-refined.webp"
+        },
+        {
+          "path": "assets/low-season-label.png",
+          "sha256": "9d7b70bb1fa1f6c70f4c1513e1ca18ddd2ceea2a380366783eee691f09d401d5",
+          "publicAsset": "artwork/low-season-label.png"
+        },
+        {
+          "path": "assets/cellar-backdrop.svg",
+          "sha256": "abf054a255aa9851e96610d05d0e61c089ca953911c14c92ae1b82a82a39b9c3",
+          "publicAsset": "artwork/cellar-backdrop.svg"
+        },
+        {
+          "path": "assets/cayley-interior-1k.hdr",
+          "sha256": "520615f4a3345eafbec764d5898afc56191b84424cc09aae16192ec2762ac334",
+          "publicAsset": "artwork/cayley-interior-1k.hdr"
+        },
+        {
+          "path": "assets/low-season-bottle.glb",
+          "sha256": "0c007b9915fddca52ab12da2569c8784703a3ab6b9d475b1e1275dbf61688585",
+          "publicAsset": "artwork/low-season-bottle.glb"
+        },
+        {
+          "path": "assets/low-season-glass.glb",
+          "sha256": "78d1d8411a9343d45ebebcf5862239330c505c4122ef176f8d34255c1e2c161a",
+          "publicAsset": "artwork/low-season-glass.glb"
+        },
+        {
+          "path": "assets/cover-after-rain.svg",
+          "sha256": "dab065b1b92ef75f52dcf17c2dc7e625e0301f84da45fb4a20c9b19549b4748c",
+          "publicAsset": "artwork/cover-after-rain.svg"
+        },
+        {
+          "path": "assets/cover-a-little-closer.svg",
+          "sha256": "764090d28697edd66f8605c98b0dcbee8557b30055cb127683a4ab41e6950fe5",
+          "publicAsset": "artwork/cover-a-little-closer.svg"
+        },
+        {
+          "path": "assets/cover-long-way-home.svg",
+          "sha256": "025267a795cd3c1011a15c3e60c4b04b5407f2bea546d0af16af2bf41fa18cf8",
+          "publicAsset": "artwork/cover-long-way-home.svg"
+        }
+      ]
     }
   ]
 }

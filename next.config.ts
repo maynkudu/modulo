@@ -12,7 +12,13 @@ const nextConfig: NextConfig = {
     return [{
       source: "/artwork/porsche-gt3rs.glb",
       headers: [{ key: "Access-Control-Allow-Origin", value: "*" }, { key: "Content-Type", value: "model/gltf-binary" }],
-    }, {
+    }, ...[
+      "low-season-bottle.glb", "low-season-glass.glb", "low-season-label.png",
+      "cayley-interior-1k.hdr", "cellar-backdrop.svg",
+    ].map(file => ({
+      source: `/artwork/${file}`,
+      headers: [{ key: "Access-Control-Allow-Origin", value: "*" }],
+    })), {
       source: "/r/:path*",
       headers: [{ key: "X-Robots-Tag", value: "noindex" }],
     }];

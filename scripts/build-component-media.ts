@@ -94,6 +94,7 @@ const specifications = [
   { name: "liquid-input", flow: "liquid-input-fluid-type-erase", pause: 6000, seek: 0, thumbnailSeek: 2.7, movePointer: false },
   { name: "liquid-datepicker", flow: "liquid-datepicker-bubble-and-fluid", pause: 10000, seek: 0, thumbnailSeek: 1.2, movePointer: false },
   { name: "range-brush", flow: "range-brush-two-axis-brush", pause: 5000, seek: 0, thumbnailSeek: 2.3, movePointer: false },
+  { name: "low-season", flow: "low-season-records-cellar-return", pause: 6500, seek: 0, thumbnailSeek: 2.5, movePointer: false },
 ];
 const selectedNames = selectedComponent?.split(",");
 const referenceOnly = selectedNames?.every(name => ["refractive-edge-carousel", "ink-bleed", "summit-portfolio"].includes(name)) ?? false;
@@ -117,6 +118,7 @@ ambient.add("gemini-image-preloader");
 ambient.add("scenery-footer");
 ambient.add("isometric-builds");
 ambient.add("fallowlight");
+ambient.add("low-season");
 for (const { entry } of captures) verifyMediaMetadata(entry);
 
 const workspace = resolve(root, process.env.MODULO_MEDIA_WORKSPACE ?? resolve(homedir(), ".webreel/modulo-component-media"));
@@ -252,6 +254,24 @@ if (!encodeOnly) {
     value: `data:${mime};base64,${(await readFile(resolve(root, "public/artwork/cube-archive", filename))).toString("base64")}`,
   })));
   let captureJavaScript = javascript;
+  if (captures.some(({ entry }) => entry.component.name === "low-season")) {
+    const lowSeasonAssets = [
+      ["__LOW_SEASON_ROOM__", "low-season-room.webp", "image/webp"],
+      ["__LOW_SEASON_POSTER__", "cellar-still-refined.webp", "image/webp"],
+      ["__LOW_SEASON_LABEL__", "low-season-label.png", "image/png"],
+      ["__LOW_SEASON_BACKDROP__", "cellar-backdrop.svg", "image/svg+xml"],
+      ["__LOW_SEASON_HDR__", "cayley-interior-1k.hdr", "application/octet-stream"],
+      ["__LOW_SEASON_BOTTLE__", "low-season-bottle.glb", "model/gltf-binary"],
+      ["__LOW_SEASON_GLASS__", "low-season-glass.glb", "model/gltf-binary"],
+      ["__LOW_SEASON_COVER_RAIN__", "cover-after-rain.svg", "image/svg+xml"],
+      ["__LOW_SEASON_COVER_CLOSER__", "cover-a-little-closer.svg", "image/svg+xml"],
+      ["__LOW_SEASON_COVER_HOME__", "cover-long-way-home.svg", "image/svg+xml"],
+    ] as const;
+    for (const [token, filename, mime] of lowSeasonAssets) {
+      const bytes = await readFile(resolve(root, "public/artwork", filename));
+      captureJavaScript = captureJavaScript.replaceAll(token, `data:${mime};base64,${bytes.toString("base64")}`);
+    }
+  }
   if (!selectedNames || selectedNames.includes("cd-collection")) {
     const albumAssets = [
       ["__CD_COLLECTION_COVER_0__", "pablo-honey-cover.jpg"],
@@ -275,6 +295,9 @@ if (!encodeOnly) {
   }
   for (const { token, value } of cubeArchiveDataUrls) captureJavaScript = captureJavaScript.replaceAll(token, value);
   const captureCss = css.replace(/url\(\.\/InterVariable-[^)]+\)/g, `url(data:font/woff2;base64,${sansFont.toString("base64")})`);
+  const lowSeasonCaptureCss = captures.some(({ entry }) => entry.component.name === "low-season")
+    ? `html:has(.low-season-media),body:has(.low-season-media),#root:has(.low-season-media){height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-y:auto!important}.low-season-media{width:100%;height:auto;min-height:100%;overflow:hidden;background:#f0eadd}.low-season-media .low-season{width:100%;height:auto;min-width:320px}`
+    : "";
   const captureClock = await readFile(resolve(root, "scripts/media-capture-clock.js"), "utf8");
   await writeFile(previewPath, `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Modulo component media</title><style>${captureCss}
   @font-face{font-family:GeistMono;src:url(data:font/woff2;base64,${font.toString("base64")}) format("woff2")}
@@ -350,6 +373,7 @@ if (!encodeOnly) {
   .range-brush-media [class*="instructions"]{margin-top:10px}
   .range-brush-media [class*="rangeSummary"]{margin-bottom:12px}
   .range-brush-media [class*="caseButtons"] button{min-height:30px}
+  ${lowSeasonCaptureCss}
   </style></head><body><main id="root"></main><script>${captureClock}</script><script type="module">${captureJavaScript.replaceAll("__TEXTURED_GLASS_IMAGE__", `data:image/jpeg;base64,${glassImage.toString("base64")}`).replaceAll("__TEXTURED_GLASS_DEPTH__", `data:image/png;base64,${glassDepth.toString("base64")}`).replaceAll("__LOGO_REFRACTION_IMAGE__", `data:image/png;base64,${logoImage.toString("base64")}`).replaceAll("__PORTRAIT_WAVE_A__", `data:image/jpeg;base64,${portraitA.toString("base64")}`).replaceAll("__PORTRAIT_WAVE_B__", `data:image/jpeg;base64,${portraitB.toString("base64")}`).replaceAll("__IMAGE_MOSAIC_IMAGE__", `data:image/jpeg;base64,${mosaicImage.toString("base64")}`).replaceAll("__THERMAL_MODEL__", `data:model/gltf-binary;base64,${thermalModel.toString("base64")}`).replaceAll("</script", "<\\/script")}</script></body></html>`);
 
   }

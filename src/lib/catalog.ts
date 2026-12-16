@@ -11,12 +11,12 @@ import { ditheredSliderCatalogItem } from "./dithered-slider-catalog";
 export { ditheredSlider } from "./dithered-slider-catalog";
 import { sceneryFooter } from "./scenery-footer-catalog";
 export { sceneryFooter } from "./scenery-footer-catalog";
-import { cubeArchive, spriteRacer, pond, cloudcoil } from "./page-catalog";
+import { cubeArchive, spriteRacer, pond, cloudcoil, lowSeason } from "./page-catalog";
 import { motionCatalogItems } from "./motion-catalog";
 import { fontCatalogItems } from "./font-catalog";
 export { fontCatalogItems, solasTF } from "./font-catalog";
 import { isometricBuildsCatalogItems } from "./isometric-builds-catalog";
-export { cubeArchive, spriteRacer, pond, cloudcoil } from "./page-catalog";
+export { cubeArchive, spriteRacer, pond, cloudcoil, lowSeason } from "./page-catalog";
 export { circe, motionCatalogItems } from "./motion-catalog";
 
 export const interactiveArt = {
@@ -772,6 +772,13 @@ export const pageCatalogItems = [
   seoDescription: "Play Cloudcoil, a climbing game where a cloud dragon reaches between lantern-lit ledges. Drag either end, switch to keyboard controls, and climb the valley.",
   attribution: { name: "Jung Que", url: "https://x.com/Jung_Que", source: "https://x.com/Jung_Que/status/2131811889135112443" },
   media: componentMedia({ name: cloudcoil.name, outputHeight: 480, duration: 6, alt: "A cloud dragon stretches toward a glowing lantern above a misty valley." }),
+}, {
+  component: lowSeason,
+  group: "Landing pages",
+  addedAt: "2026-12-16",
+  keywords: ["page", "listening bar", "records", "wine", "cellar", "WebGL", "Three.js", "reduced motion", "responsive"],
+  seoDescription: "Explore Low Season, an imagined listening bar with three record selections, a bottle cellar scene, and a static fallback for reduced motion.",
+  media: componentMedia({ name: lowSeason.name, outputHeight: 480, duration: 6, alt: "Low Season's listening room, record selection, and warm-lit bottle cellar." }),
 }, {
   component: pond,
   group: "Portfolios",

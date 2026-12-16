@@ -14,9 +14,17 @@ const relativePath = z.string().regex(/^[a-zA-Z0-9._/-]+$/).refine(path =>
 const lock = z.object({ components: z.array(z.object({
   name: z.string().regex(/^[a-z0-9-]+$/), repository: z.string().regex(/^[a-zA-Z0-9_-]+\/[a-zA-Z0-9_.-]+$/),
   revision: z.string().regex(/^[a-f0-9]{40}$/),
-  files: z.array(z.object({ path: relativePath, publicAsset: z.string().regex(/^artwork\/[a-z0-9-]+\.(?:glb|jpe?g|png|webp|avif)$/).optional(), sha256: z.string().regex(/^[a-f0-9]{64}$/) })),
+  files: z.array(z.object({ path: relativePath, publicAsset: z.string().regex(/^artwork\/[a-z0-9-]+\.(?:glb|hdr|jpe?g|png|svg|webp|avif)$/).optional(), sha256: z.string().regex(/^[a-f0-9]{64}$/) })),
 })) }).parse(JSON.parse(await readFile(resolve(root, "components.lock.json"), "utf8")));
-const force = process.argv.includes("--force");
+const args = process.argv.slice(2);
+const force = args.includes("--force");
+const componentIndex = args.indexOf("--component");
+const selectedName = componentIndex < 0 ? undefined : args[componentIndex + 1];
+if (componentIndex >= 0 && (!selectedName || selectedName.startsWith("--"))) {
+  throw new Error("--component requires a module name.");
+}
+const components = selectedName ? lock.components.filter(component => component.name === selectedName) : lock.components;
+if (selectedName && components.length === 0) throw new Error(`Unknown component: ${selectedName}`);
 let token = process.env.MODULO_COMPONENTS_TOKEN;
 const hash = (bytes: Uint8Array) => createHash("sha256").update(bytes).digest("hex");
 async function writeAtomically(target: string, bytes: Buffer) {
@@ -36,7 +44,7 @@ async function publishPreview(path: string | undefined, bytes: Buffer, checksum:
   await writeAtomically(target, bytes);
 }
 
-for (const component of lock.components) {
+for (const component of components) {
   let fetched = 0;
   for (const file of component.files) {
     const target = resolve(root, "src/registry", component.name, file.path);

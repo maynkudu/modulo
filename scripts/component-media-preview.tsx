@@ -46,6 +46,7 @@ import { SceneryFooterCapture } from "./scenery-footer-media";
 import { LeafLightCapture } from "./leaf-light-media";
 import { DitheredSliderCapture } from "./dithered-slider-media";
 import { RangeBrushDemo } from "../src/components/range-brush-demo";
+import { LowSeasonMediaCapture } from "./low-season-media";
 
 const cubeArchiveCaptureSources = new Map([
   ["india-main.avif", "__CUBE_ARCHIVE_INDIA_MAIN__"],
@@ -624,6 +625,7 @@ function RangeBrushCapture() {
 
 function MediaPreview() {
   const name = new URLSearchParams(location.search).get("component");
+  if (name === "low-season") return <LowSeasonMediaCapture />;
   if (name === "fallowlight") return <FallowlightCapture />;
   if (name === "range-brush") return <RangeBrushCapture />;
   if (name === "motion-controls" || name === "floating-action-dock" || name === "forma-visualizer") return <InteractionCapture name={name} />;
