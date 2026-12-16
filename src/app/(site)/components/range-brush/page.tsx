@@ -10,8 +10,8 @@ export default function RangeBrushPage() {
     item={rangeBrush}
     layout="split"
     fullHref="/view/range-brush"
-    idea={<p>Range Brush selects paired numeric values directly on a particle chart. Points inside the range stay bright while the rest recede.</p>}
-    interaction={<><p>Drag across both axes to select a region. Use the four range handles and arrow keys to refine it, or clear the range and draw another. The selected value span, median and point count are calculated from the points inside the selection.</p><p>Change the case to compare distributions. Pointer cancellation or Escape restores the selection from before the drag. The example values are illustrative.</p></>}
+    idea={<p>Compare Shopify DCF scenarios on a particle chart. Each case shows the estimated value per share across a range of discount rates.</p>}
+    interaction={<><p>Choose Downside, Base or Upside to compare the curves and metrics. Drag across the plot to select a range of values. The chart zooms into that range so the selected outcomes are easier to inspect.</p><p>Use the arrow keys to move a selected range. Press Home or Escape to return to the full chart. The example values are illustrative.</p></>}
   >
     <RangeBrushDemo />
   </ComponentDetail>;

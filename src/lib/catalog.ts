@@ -296,7 +296,7 @@ export const rangeBrush = {
   name: "range-brush" as const,
   type: "registry:component",
   title: "Range Brush",
-  description: "Filter paired numeric values by drawing a range directly over a particle chart.",
+  description: "Compare valuation scenarios and zoom into a selected range on a particle chart.",
   dependencies: [],
   registryDependencies: [],
   files: [
@@ -541,10 +541,10 @@ export const ditheredGlowTransition = {
 export const catalogItems = [{
   component: rangeBrush,
   addedAt: "2026-12-16",
-  keywords: ["range", "brush", "scatter", "chart", "filter", "canvas", "selection", "keyboard", "React"],
-  seoDescription: "Filter paired numeric data by brushing across a particle chart. Adjust all four bounds with a keyboard, compare scenarios, and read statistics calculated from the selected points.",
+  keywords: ["range", "brush", "particles", "chart", "filter", "canvas", "selection", "zoom", "DCF", "valuation", "React"],
+  seoDescription: "Compare Shopify DCF scenarios on a React particle chart. Drag over the chart to filter outcomes and zoom into the selected range.",
   attribution: { name: "UXzadriel", url: "https://x.com/UXzadriel", source: "https://x.com/UXzadriel/status/2132864395357442438" },
-  media: componentMedia({ name: rangeBrush.name, alt: "A particle chart with scenario controls and a selected two-axis value range.", height: 1200, duration: 5 }),
+  media: componentMedia({ name: rangeBrush.name, alt: "A Shopify DCF particle chart with three valuation scenarios and a selected value range.", height: 1200, duration: 5 }),
 }, {
   component: rootInfection,
   addedAt: "2026-12-15",

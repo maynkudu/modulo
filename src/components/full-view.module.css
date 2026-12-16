@@ -14,3 +14,7 @@
 @media(max-width:860px){.controlViewport .controls{grid-template-columns:minmax(0,1fr);gap:16px}.controls{padding:20px}}
 
 .controlViewport .controls.single{grid-template-columns:minmax(0,1fr)}
+@media(min-width:701px){
+  .controlViewport .controls.single:has(>[aria-label="Shopify DCF particle chart"]){width:100%;padding:0}
+  .controlViewport .controls.single:has(>[aria-label="Shopify DCF particle chart"])>[aria-label="Shopify DCF particle chart"]{transform:translateY(-28px)}
+}

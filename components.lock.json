@@ -2322,15 +2322,15 @@
     {
       "name": "range-brush",
       "repository": "maynkudu/modulo-range-brush",
-      "revision": "5dae1fe966b33d7cd93cd6312f9131825a49acf3",
+      "revision": "a0e9c104e50cabe4e5603206eb2f7d396bef1212",
       "files": [
         {
           "path": "RangeBrush.tsx",
-          "sha256": "0d81dcb9670f24da8716fb968ec4cf9a572e2db3e182e54388a18b1754ffefba"
+          "sha256": "5d7cb70dc3e6ab1d29ef5843c793bf14b62fc90ce46393ac6f54a6ad5e60707e"
         },
         {
           "path": "range-brush.module.css",
-          "sha256": "dabc074589b10d4d41170e7ea8e5c14a7e3eaf235ad78c6c2a416cd73880b136"
+          "sha256": "75c15556d0e5c6efd188c990cb2cede210a46f6ee14b29fc404cc6c45fd40a8b"
         }
       ]
     },

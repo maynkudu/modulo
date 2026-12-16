@@ -6,7 +6,7 @@
     {
       "name": "range-brush",
       "title": "Range Brush",
-      "description": "Filter paired numeric values by drawing a range directly over a particle chart.",
+      "description": "Compare valuation scenarios and zoom into a selected range on a particle chart.",
       "dependencies": [],
       "registryDependencies": [],
       "files": [
@@ -24,7 +24,7 @@
       "meta": {
         "media": {
           "thumbnail": {
-            "alt": "A particle chart with scenario controls and a selected two-axis value range.",
+            "alt": "A Shopify DCF particle chart with three valuation scenarios and a selected value range.",
             "width": 720,
             "height": 720,
             "type": "image/jpeg",
